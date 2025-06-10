@@ -325,7 +325,7 @@ void Game::gameLoop()
 
         // Vérifie si le piège doit faire des dégâts
         QPointF playerCenter = itsPlayer->player.center();
-        trap->use(playerCenter, *itsPlayer);
+        trap->use(playerCenter, *itsPlayer,itsEnemy);
     }
 
     for (Enemy* enemy : *itsEnemy)

@@ -90,40 +90,72 @@ void Trap::updateTrap()
 
 
 
-bool Trap::use(QPointF playerCoordinates, Player& player)
+bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemies)
 {
+    bool didDamage = false;
+
     QRect playerRect(player.playerCoordinates.coordinateX, player.playerCoordinates.coordinateY, player.width, player.height);
-    QRect trapRect(trapCoordinatesX, trapCoordinatesY, width-10, height-10);
+    QRect trapRect(trapCoordinatesX, trapCoordinatesY, width - 10, height - 10);
 
-    // Pas de collision → pas de dégâts
-    if (!trapRect.intersects(playerRect))
-        return false;
-
-    // Flamethrower actif sauf à la frame 4
-    if (type == Flamethrower) {
-        if (currentFrameTrapF < 4 && cooldownDamage <= 0) {
-            player.life -= damage;
-            cooldownDamage = cooldownMax;  // recharge des dégâts
-            qDebug() << "Dégâts subis ! PV restants :" << player.life;
-            return true;
-        }
-    }
-    else if (type == Spikes)
-    {
-        if (currentFrameTrapS > 2 && cooldownDamage <= 0) {
-            player.life -= damage;
-            cooldownDamage = cooldownMax;  // recharge des dégâts
-            qDebug() << "Dégâts subis ! PV restants :" << player.life;
-            return true;
-        }
-    }
-
-    // Réduction du cooldown (séparément, mais tu pourrais aussi le mettre dans updateTrap)
     if (cooldownDamage > 0)
+    {
         cooldownDamage--;
+        return false;
+    }
 
-    return false;
+    // Flamethrower actif (frames 0–3)
+    if (type == Flamethrower && currentFrameTrapF < 4)
+    {
+        if (trapRect.intersects(playerRect)) {
+            player.life -= damage;
+            qDebug() << "Dégâts sur joueur par flamethrower. PV restants :" << player.life;
+            didDamage = true;
+        }
+
+        for (Enemy* enemy : *enemies) {
+            QRect enemyRect(enemy->enemyCoordinates.coordinateX, enemy->enemyCoordinates.coordinateY, enemy->width, enemy->height);
+            if (trapRect.intersects(enemyRect)) {
+                enemy->life -= damage;
+                if(enemy->life <= 0)
+                {
+                    enemy->isDead = true;
+                }
+                qDebug() << "Dégâts sur ennemi par flamethrower. PV restants :" << enemy->life;
+                didDamage = true;
+            }
+        }
+    }
+
+    // Spikes actifs (frames > 2)
+    else if (type == Spikes && currentFrameTrapS > 2)
+    {
+        if (trapRect.intersects(playerRect)) {
+            player.life -= damage;
+            qDebug() << "Dégâts sur joueur par spikes. PV restants :" << player.life;
+            didDamage = true;
+        }
+
+        for (Enemy* enemy : *enemies) {
+            QRect enemyRect(enemy->enemyCoordinates.coordinateX, enemy->enemyCoordinates.coordinateY, enemy->width, enemy->height);
+            if (trapRect.intersects(enemyRect)) {
+                enemy->life -= damage;
+                if(enemy->life <= 0)
+                {
+                    enemy->isDead = true;
+                }
+                qDebug() << "Dégâts sur ennemi par spikes. PV restants :" << enemy->life;
+                didDamage = true;
+            }
+        }
+    }
+
+    if (didDamage) {
+        cooldownDamage = cooldownMax;
+    }
+
+    return didDamage;
 }
+
 
 
 void Trap::SpriteTrap(QPixmap sprite) {

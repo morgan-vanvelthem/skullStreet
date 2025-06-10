@@ -33,7 +33,7 @@ public:
     Trap(int Tx, int Ty, int height, int width, TrapType type, int damage, int cooldownDamage);
 
     void tick();
-    bool use(QPointF playerCoordinates, Player &player);
+    bool use(QPointF playerCoordinates, Player &player,vector<Enemy*>* enemies);
 
     // Met à jour l'animation des frames et le cooldown
     void updateTrap();
