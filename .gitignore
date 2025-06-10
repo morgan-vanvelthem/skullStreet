@@ -1,0 +1,20 @@
+# Qt Creator user-specific files
+*.pro.user*
+*.qbs.user*
+*.qmlproject.user*
+*.autosave
+
+# Build folders
+build*/
+.qtc/
+
+# QMake cache and build system files
+*.moc
+*.qmake.cache
+*.qmake.stash
+
+# MinGW build artifacts
+*.Debug
+*.Release
+*.DS_Store
+.DS_Store
