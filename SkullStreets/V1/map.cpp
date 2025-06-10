@@ -13,7 +13,8 @@ Map::Map(const QString& filePath)
     nbItems = 0;
     nbTrap = 0;
     nbEnemys = 0;
-    //itsPlayer = nullptr;
+
+    itsPlayer = nullptr;
 
     currentMapPath = filePath;
     initMapFromFile(filePath);
@@ -117,6 +118,11 @@ void Map::initMapFromFile(const QString& filePath)
             Trap* t = new Trap(x, y, 40, 40, Trapdoor, 20, 60);
             itsTraps.push_back(t);
             nbTrap++;
+        }
+        else if (id == "PlayerSpawn")
+        {
+            Coordinates PosPlayer(x, y);
+            itsPlayer = new Player(PosPlayer, 48, 66);
         }
     }
 

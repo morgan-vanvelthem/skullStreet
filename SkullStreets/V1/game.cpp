@@ -27,18 +27,9 @@ Game::Game(QObject *parent)
     isGameWon(false)
 
 {
-
-
-    Coordinates PosPlayer(150, 150);
-    itsPlayer = new Player(PosPlayer, 48, 66);
-    itsPlayer->moveSpeed = 18;
-    itsPlayer->PLayerkey = false;
-
     itsItems = new std::vector<Item *>();
     // //itsItems->push_back(new Item(300, 300, Helmet, 1, 0, 0.0));
     itsItems->push_back(new Item(-1, -1, None, 0, 0, 0.0));
-
-    itsPlayer->HitBoxAtk = QRect(itsPlayer->playerCoordinates.coordinateX,itsPlayer->playerCoordinates.coordinateY,0,0);
 
 
     // Coordinates PosEnemy(150 , 150);
@@ -54,6 +45,11 @@ Game::Game(QObject *parent)
     itsEnemy = &(map->itsEnemys);
     itsTraps = &(map->itsTraps);
     itsObstacle = &(map->itsObstacles);
+
+    itsPlayer = (map->itsPlayer);
+    itsPlayer->moveSpeed = 15;
+    itsPlayer->PLayerkey = false;
+    itsPlayer->HitBoxAtk = QRect(itsPlayer->playerCoordinates.coordinateX,itsPlayer->playerCoordinates.coordinateY,0,0);
 
 
 
@@ -292,14 +288,16 @@ void Game::nextLevel()
                     itsTraps = &(map->itsTraps);
                     itsObstacle = &(map->itsObstacles);
 
+                    itsPlayer = (map->itsPlayer);
+                    itsPlayer->moveSpeed = 15;
+                    itsPlayer->HitBoxAtk = QRect(itsPlayer->playerCoordinates.coordinateX,itsPlayer->playerCoordinates.coordinateY,0,0);
                     itsPlayer->PLayerkey = false;
+
                     helmetGiven = false;
                     keyGiven = false;
                     speedGiven = false;
                     swordGiven = false;
                     currentLevel++;
-
-                    itsPlayer->playerCoordinates = Coordinates(150, 150);
                 }
 
                 break;
@@ -327,7 +325,6 @@ void Game::gameLoop()
         QPointF playerCenter = itsPlayer->player.center();
         trap->use(playerCenter, *itsPlayer,itsEnemy);
     }
-
     for (Enemy* enemy : *itsEnemy)
     {
         enemy->updateEnemy(itsObstacle, itsPlayer);
