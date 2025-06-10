@@ -24,6 +24,7 @@ public:
 
     // Variables animation piège
     int currentFrameTrapF = 0;
+    int currentFrameTrapS = 0;
     int cooldownCounter = 0;
     bool cooldownActive = false;
     int frameTickCount = 0;

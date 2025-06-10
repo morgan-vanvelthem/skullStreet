@@ -59,18 +59,18 @@ Game::Game(QObject *parent)
 
     currentLevel = 1;
 
-    audioPlayer->setAudioOutput(audioOutput);
-    audioPlayer->setSource(QUrl("qrc:/divers/sfx/mossySewer.wav"));
-    audioOutput->setVolume(0.5);  // volume 0 à 1
-    audioPlayer->setLoops(QMediaPlayer::Infinite);
+    // audioPlayer->setAudioOutput(audioOutput);
+    // audioPlayer->setSource(QUrl("qrc:/divers/sfx/mossySewer.wav"));
+    // audioOutput->setVolume(0.5);  // volume 0 à 1
+    // audioPlayer->setLoops(QMediaPlayer::Infinite);
 
-    audioPlayer->play();
+    // audioPlayer->play();
 
-    sound = new QSoundEffect(this);
-    sound->setSource(QUrl("qrc:/divers/sfx/mossySewer.wav"));
-    sound->setLoopCount(QSoundEffect::Infinite);
-    sound->setVolume(0.5);
-    sound->play();
+    // sound = new QSoundEffect(this);
+    // sound->setSource(QUrl("qrc:/divers/sfx/mossySewer.wav"));
+    // sound->setLoopCount(QSoundEffect::Infinite);
+    // sound->setVolume(0.5);
+    // sound->play();
 
 
     // itsObstacle = new std::vector<Obstacle *>();

@@ -118,28 +118,28 @@ Menu::Menu(QWidget* parent)
     showFullScreen();
     this->setStyleSheet("background: transparent;");
 
-    // 🎵 Musique de fond
-    sound = new QSoundEffect(this);
-    sound->setSource(QUrl("qrc:/divers/sfx/menuMusic.wav"));
-    sound->setLoopCount(QSoundEffect::Infinite);
-    sound->setVolume(0.5);
-    sound->play();
+    // // 🎵 Musique de fond
+    // sound = new QSoundEffect(this);
+    // sound->setSource(QUrl("qrc:/divers/sfx/menuMusic.wav"));
+    // sound->setLoopCount(QSoundEffect::Infinite);
+    // sound->setVolume(0.5);
+    // sound->play();
 
 
-    player = new QMediaPlayer(this);
-    audioOutput = new QAudioOutput(this);
-    player->setAudioOutput(audioOutput);
-    player->setSource(QUrl("qrc:/divers/sfx/menuMusic.wav"));
-    audioOutput->setVolume(0.5);  // volume 0 à 1
-    player->play();
+    // player = new QMediaPlayer(this);
+    // audioOutput = new QAudioOutput(this);
+    // player->setAudioOutput(audioOutput);
+    // player->setSource(QUrl("qrc:/divers/sfx/menuMusic.wav"));
+    // audioOutput->setVolume(0.5);  // volume 0 à 1
+    // player->play();
 
     // Boucle manuelle
-    connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
-        if (status == QMediaPlayer::EndOfMedia) {
-            player->setPosition(0);
-            player->play();
-        }
-    });
+    // connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
+    //     if (status == QMediaPlayer::EndOfMedia) {
+    //         player->setPosition(0);
+    //         player->play();
+    //     }
+    // });s
 
     connect(startButton, &QPushButton::clicked, this, &Menu::handleStartClicked);
     connect(quitButton, &QPushButton::clicked, this, &Menu::handleQuitClicked);
@@ -172,10 +172,10 @@ void Menu::applyButtonStyle(QPushButton* button, const QString& iconPath) {
 
 
 void Menu::handleStartClicked() {
-    if (player) {
-        player->stop();
-        sound->stop();        // ⛔ Arrêter la musique
-    }
+    // if (player) {
+    //     player->stop();
+    //     sound->stop();        // ⛔ Arrêter la musique
+    // }
 
     this->close();
     Game *game = new Game();    // Création de l’instance

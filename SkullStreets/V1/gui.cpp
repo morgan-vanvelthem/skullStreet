@@ -78,12 +78,12 @@ void GUI::paintEvent(QPaintEvent *event)
 
     // 🕹️ DESSIN DE LA SCÈNE
     drawObstacles(&painter);
-    drawPlayer(&painter);
     drawEnemies(&painter);
     drawTraps(&painter);
     drawTestitem(&painter);
     //DrawHitBox(&painter);
     // 🔄 RESTAURE POUR LE HUD
+    drawPlayer(&painter);
     painter.restore();
 
     // 🧾 HUD (sans zoom)
@@ -330,7 +330,7 @@ void GUI::drawTraps(QPainter* painter)
                 trap->sprite.load(":/divers/images/Sprite_TrapFire.png");
                 break;
             case Spikes:
-                trap->sprite.load(":/traps/images/spikes.png");
+                trap->sprite.load(":/divers/images/spriteSpikes.png");
                 break;
             case Trapdoor:
                 trap->sprite.load(":/traps/images/trapdoor.png");
@@ -342,16 +342,24 @@ void GUI::drawTraps(QPainter* painter)
 
         QRect dest(trap->trapCoordinatesX, trap->trapCoordinatesY, trap->width, trap->height);
 
+
+        int frameCount = 8;
+        int frameWidth = trap->sprite.width() / frameCount;
+        int frameHeight = trap->sprite.height();
+
         if (trap->type == Flamethrower)
         {
-            int frameCount = 8;
-            int frameWidth = trap->sprite.width() / frameCount;
-            int frameHeight = trap->sprite.height();
 
             // Ne PAS incrémenter ici !
             // trap->currentFrameTrapF = (trap->currentFrameTrapF + 1) % frameCount;
 
             QRect src(trap->currentFrameTrapF * frameWidth, 0, frameWidth, frameHeight);
+            QPixmap frame = trap->sprite.copy(src).scaled(dest.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(dest.topLeft(), frame);
+        }
+        else if (trap->type == Spikes)
+        {
+            QRect src(trap->currentFrameTrapS * frameWidth, 0, frameWidth, frameHeight);
             QPixmap frame = trap->sprite.copy(src).scaled(dest.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
             painter->drawPixmap(dest.topLeft(), frame);
         }

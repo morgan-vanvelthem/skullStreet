@@ -102,7 +102,7 @@ void Map::initMapFromFile(const QString& filePath)
         // ----- TRAPS -----
         else if (id == "Spikes")
         {
-            Trap* t = new Trap(x, y, 30, 30, Spikes, 10, 30);
+            Trap* t = new Trap(x, y, 100, 100, Spikes, 1, 15);
             itsTraps.push_back(t);
             nbTrap++;
         }

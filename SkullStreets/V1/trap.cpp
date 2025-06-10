@@ -32,27 +32,56 @@ void Trap::tick() {
 
 void Trap::updateTrap()
 {
-    if (type != Flamethrower)
+    if (type == NoTrap)
         return;
 
     frameTickCount++;
 
     if (!cooldownActive) {
-        if (frameTickCount >= 2) {  // change ce nombre pour ralentir/accélérer
+        if (frameTickCount >= 2) {  // ralentit l'animation
             frameTickCount = 0;
-            currentFrameTrapF++;
 
-            if (currentFrameTrapF >= 4) {  // quand on atteint la frame 4
-                currentFrameTrapF = 4;
-                cooldownActive = true;
-                cooldownCounter = 0;
+            switch (type)
+            {
+            case Flamethrower:
+                currentFrameTrapF++;
+                if (currentFrameTrapF >= 4) {  // Suppose 8 frames (0 à 7)
+                    currentFrameTrapF = 4;    // reste figé à la dernière frame
+                    cooldownActive = true;
+                    cooldownCounter = 0;
+                }
+                break;
+
+            case Spikes:
+                currentFrameTrapS++;
+                if (currentFrameTrapS >= 8) {  // Suppose 8 frames aussi
+                    currentFrameTrapS = 1;
+                    cooldownActive = true;
+                    cooldownCounter = 0;
+                }
+                break;
+
+            default:
+                break;
             }
         }
     } else {
         cooldownCounter++;
         if (cooldownCounter >= cooldownDuration) {
             cooldownActive = false;
-            currentFrameTrapF = 0;
+
+            // Réinitialisation aux frames de départ
+            switch (type)
+            {
+            case Flamethrower:
+                currentFrameTrapF =0;
+                break;
+            case Spikes:
+                currentFrameTrapS =0;
+                break;
+            default:
+                break;
+            }
         }
     }
 }
@@ -60,10 +89,11 @@ void Trap::updateTrap()
 
 
 
+
 bool Trap::use(QPointF playerCoordinates, Player& player)
 {
     QRect playerRect(player.playerCoordinates.coordinateX, player.playerCoordinates.coordinateY, player.width, player.height);
-    QRect trapRect(trapCoordinatesX, trapCoordinatesY, width, height);
+    QRect trapRect(trapCoordinatesX, trapCoordinatesY, width-10, height-10);
 
     // Pas de collision → pas de dégâts
     if (!trapRect.intersects(playerRect))
@@ -72,6 +102,15 @@ bool Trap::use(QPointF playerCoordinates, Player& player)
     // Flamethrower actif sauf à la frame 4
     if (type == Flamethrower) {
         if (currentFrameTrapF < 4 && cooldownDamage <= 0) {
+            player.life -= damage;
+            cooldownDamage = cooldownMax;  // recharge des dégâts
+            qDebug() << "Dégâts subis ! PV restants :" << player.life;
+            return true;
+        }
+    }
+    else if (type == Spikes)
+    {
+        if (currentFrameTrapS > 2 && cooldownDamage <= 0) {
             player.life -= damage;
             cooldownDamage = cooldownMax;  // recharge des dégâts
             qDebug() << "Dégâts subis ! PV restants :" << player.life;
