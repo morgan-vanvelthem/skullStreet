@@ -1,0 +1,125 @@
+    //================================================================================
+// Titre : map.cpp
+// Description : Constructeur et méthode de Map
+//================================================================================
+
+#include "map.h"
+#include <QFile>
+#include <QTextStream>
+
+Map::Map(const QString& filePath)
+{
+    nbObstacles = 0;
+    nbItems = 0;
+    nbTrap = 0;
+    nbEnemys = 0;
+    //itsPlayer = nullptr;
+
+    currentMapPath = filePath;
+    initMapFromFile(filePath);
+}
+
+void Map::initMapFromFile(const QString& filePath)
+{
+    QFile file(filePath);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+    {
+        qWarning("Impossible d'ouvrir le fichier de carte.");
+        return;
+    }
+
+    QTextStream in(&file);
+    while (!in.atEnd())
+    {
+        QString line = in.readLine().trimmed();
+        if (line.isEmpty()) continue;
+
+        QStringList tokens = line.split(' ');
+        if (tokens.size() < 3) continue;
+
+        QString id = tokens[0];
+        int x = tokens[1].toInt();
+        int y = tokens[2].toInt();
+
+        if (id == "Wall")
+        {
+            Obstacle* obs = new Obstacle(x, y, 100, 100, Wall);
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        else if (id == "Barrel")
+        {
+            Obstacle* obs = new Obstacle(x, y, 50, 50, Barrel);
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        else if (id == "Door")
+        {
+            Obstacle* obs = new Obstacle(x, y, 100, 200, Door);
+            obs->sprite.load(":/divers/images/spriteDoorClosed.png");
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        else if (id == "Win")
+        {
+            Obstacle* obs = new Obstacle(x, y, 0, 0, Win);
+            obs->sprite.load(":/divers/gameOverWin/YouWin.png");
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        else if (id == "Lose")
+        {
+            Obstacle* obs = new Obstacle(x, y, 0, 0, Lose);
+            obs->sprite.load(":/divers/gameOverWin/GameOver.png");
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        else if (id == "NoObstacle")
+        {
+            Obstacle* obs = new Obstacle(x, y, 0, 0, NoObstacle);
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        // ----- ENEMY -----
+        else if (id == "Enemy1")
+        {
+            Enemy* e = new Enemy({x, y}, 16, 22, Enemy1);
+            itsEnemys.push_back(e);
+            nbEnemys++;
+        }
+        else if (id == "Enemy2")
+        {
+            Enemy* e = new Enemy({x, y}, 60, 60, Enemy2);
+            itsEnemys.push_back(e);
+            nbEnemys++;
+        }
+        else if (id == "Boss")
+        {
+            Enemy* e = new Enemy({x, y}, 100, 100, Boss);
+            itsEnemys.push_back(e);
+            nbEnemys++;
+        }
+        // ----- TRAPS -----
+        else if (id == "Spikes")
+        {
+            Trap* t = new Trap(x, y, 30, 30, Spikes, 10, 30);
+            itsTraps.push_back(t);
+            nbTrap++;
+        }
+        else if (id == "Flamethrower")
+        {
+            Trap* t = new Trap(x, y, 100, 100, Flamethrower, 1, 8);
+            itsTraps.push_back(t);
+            nbTrap++;
+        }
+        else if (id == "Trapdoor")
+        {
+            Trap* t = new Trap(x, y, 40, 40, Trapdoor, 20, 60);
+            itsTraps.push_back(t);
+            nbTrap++;
+        }
+    }
+
+    file.close();
+}
+

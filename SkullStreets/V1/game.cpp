@@ -1,0 +1,367 @@
+#include "game.h"
+#include "qdialog.h"
+// #include <string>
+// #include <fstream>
+// #include <iostream>
+// #include <sstream>
+#include <QDebug>
+#include <QSoundEffect>
+
+
+using namespace std;
+
+#include <QDebug>
+
+Game::Game(QObject *parent)
+    : QObject(parent),
+    itsTimer(new QTimer(this)),
+    currentLevel(0),
+    itsLevelWidth(2000),
+    itsLevelBottom(1200),
+    itsPlayerScore(300),
+    itsPlayer(nullptr),
+    itsEnemy(nullptr),
+    audioPlayer(new QMediaPlayer(this)),
+    audioOutput(new QAudioOutput(this)),
+    isGameOver(false),
+    isGameWon(false)
+
+{
+
+
+    Coordinates PosPlayer(150, 150);
+    itsPlayer = new Player(PosPlayer, 48, 66);
+    itsPlayer->moveSpeed = 18;
+    itsPlayer->PLayerkey = false;
+
+    itsItems = new std::vector<Item *>();
+    // //itsItems->push_back(new Item(300, 300, Helmet, 1, 0, 0.0));
+    itsItems->push_back(new Item(-1, -1, None, 0, 0, 0.0));
+
+    itsPlayer->HitBoxAtk = QRect(itsPlayer->playerCoordinates.coordinateX,itsPlayer->playerCoordinates.coordinateY,0,0);
+
+
+    // Coordinates PosEnemy(150 , 150);
+    // itsEnemy = new std::vector<Enemy * >();
+    // itsEnemy->push_back(new Enemy(PosEnemy,50,50,Enemy1));
+
+    // itsTraps = new std::vector<Trap *>();
+    // itsTraps->push_back(new Trap(900,500,100,100,Flamethrower,1,2));
+    itsEnemy = new std::vector<Enemy *>();
+
+
+    map = new Map(":/divers/map1.txt");
+    itsEnemy = &(map->itsEnemys);
+    itsTraps = &(map->itsTraps);
+    itsObstacle = &(map->itsObstacles);
+
+
+
+    currentLevel = 1;
+
+    audioPlayer->setAudioOutput(audioOutput);
+    audioPlayer->setSource(QUrl("qrc:/divers/sfx/mossySewer.wav"));
+    audioOutput->setVolume(0.5);  // volume 0 à 1
+    audioPlayer->setLoops(QMediaPlayer::Infinite);
+
+    audioPlayer->play();
+
+    sound = new QSoundEffect(this);
+    sound->setSource(QUrl("qrc:/divers/sfx/mossySewer.wav"));
+    sound->setLoopCount(QSoundEffect::Infinite);
+    sound->setVolume(0.5);
+    sound->play();
+
+
+    // itsObstacle = new std::vector<Obstacle *>();
+    // itsObstacle->push_back(new Obstacle(5, 10, 50, 50, Wall));
+
+    connect(itsTimer, &QTimer::timeout, this, &Game::gameLoop);
+    itsTimer->start(50);
+}
+
+void Game::replaceBarilItem() {
+    QRect playerRect(itsPlayer->playerCoordinates.coordinateX,
+                     itsPlayer->playerCoordinates.coordinateY,
+                     itsPlayer->width,
+                     itsPlayer->height);
+
+    for (size_t i = 0; i < map->itsObstacles.size(); ++i) {
+        Obstacle* obst = map->itsObstacles[i];
+
+        if (obst->itsType == Barrel) {
+            QRect barrelRect(obst->obstacleCoordinatesX - 10,
+                             obst->obstacleCoordinatesY - 10,
+                             obst->itsWidth + 20,
+                             obst->itsHeight + 20);
+
+            if (itsPlayer->HitBoxAtk.intersects(barrelRect)) {
+                ItemType itemType = NoItem;
+                qDebug() << "baril chétou";
+                if (!helmetGiven) {
+                    itemType = Helmet;
+                    helmetGiven = true;
+                } else if (!keyGiven) {
+                    itemType = Key;
+                    keyGiven = true;
+                } else if (!speedGiven) {
+                    itemType = SpeedBuff;
+                    speedGiven = true;
+                }
+                else if(!swordGiven)
+                {
+                    itemType = Sword;
+                    swordGiven = true;
+                }
+                else {
+                    helmetGiven = false;
+                    speedGiven = false;
+                    swordGiven = false;
+                    return;
+                }
+
+
+                // Sauvegarder la position du baril avant suppression
+                int barrelX = obst->obstacleCoordinatesX;
+                int barrelY = obst->obstacleCoordinatesY;
+
+                delete obst;
+                map->itsObstacles.erase(map->itsObstacles.begin() + i);
+
+                // Ajouter l’item à l’endroit du baril
+                itsItems->push_back(new Item(barrelX, barrelY, itemType, 0, 0, 0.0));
+
+                // Repousser le joueur dans la direction opposée
+                const int pushAmount = 15;
+                switch (itsPlayer->direction) {
+                case Left:
+                    itsPlayer->playerCoordinates.coordinateX += pushAmount;
+                    break;
+                case Right:
+                    itsPlayer->playerCoordinates.coordinateX -= pushAmount;
+                    break;
+                case Up:
+                    itsPlayer->playerCoordinates.coordinateY += pushAmount;
+                    break;
+                case Down:
+                    itsPlayer->playerCoordinates.coordinateY -= pushAmount;
+                    break;
+                default:
+                    break;
+                }
+
+                itsPlayer->player.moveTo(itsPlayer->playerCoordinates.coordinateX,
+                                         itsPlayer->playerCoordinates.coordinateY);
+
+                break;
+            }
+
+        }
+    }
+}
+
+
+
+
+void Game::updateItems(Player& player) {
+    for (size_t i = 0; i < itsItems->size(); /* pas d'incrément ici */) {
+        Item* item = itsItems->at(i);
+        item->CollisionPlayer(player);
+
+        if (item->type == ItemType::NoItem) {
+            delete item;
+            itsItems->erase(itsItems->begin() + i);
+            // Pas d'incrément, car on a supprimé l'élément courant, les suivants décalent à gauche
+        } else {
+            ++i; // On incrémente seulement si on n'a pas supprimé
+        }
+    }
+}
+
+
+/*
+
+void Game::readLeaderboard(const string& filename) {
+    leaderboard.clear();  // on vide avant de lire
+
+    ifstream file(filename);
+    if (!file.is_open()) {
+        cerr << "Erreur ouverture" << endl;
+        return;
+    }
+
+    string line;
+    while (getline(file, line)) {
+        istringstream iss(line);
+        LeaderboardEntry entry;
+        if (iss >> entry.playerName >> entry.score) {
+            leaderboard.push_back(entry);
+        }
+    }
+
+    file.close();
+}
+
+void Game::writeLeaderboard(const string& filename) const {
+    ofstream file(filename);
+    if (!file.is_open()) {
+        cerr << "Erreur écriture" << endl;
+        return;
+    }
+
+    for (const auto& entry : leaderboard) {
+        file << entry.playerName << " " << entry.score << "\n";
+    }
+}
+
+
+void Game::verifName(const vector<LeaderboardEntry>& leaderboard) {
+    for (const auto& entry : leaderboard) {
+        if (entry.playerName.length() != 4) {
+            std::cerr << "Nom invalide : " << entry.playerName
+                      << " (doit faire exactement 4 lettres)" << std::endl;
+        }
+    }
+}
+
+*/
+
+
+void Game::resetEntities()
+{
+    if (itsEnemy)
+    {
+        for (Enemy* e : *itsEnemy) delete e;
+        itsEnemy->clear();
+    }
+    if (itsTraps)
+    {
+        for (Trap* t : *itsTraps) delete t;
+        itsTraps->clear();
+    }
+    if (itsObstacle)
+    {
+        for (Obstacle* o : *itsObstacle) delete o;
+        itsObstacle->clear();
+    }
+}
+
+
+
+void Game::nextLevel()
+{
+    QRect playerRect(itsPlayer->playerCoordinates.coordinateX,
+                     itsPlayer->playerCoordinates.coordinateY,
+                     itsPlayer->width,
+                     itsPlayer->height);
+
+    for (Obstacle* obst : map->itsObstacles)
+    {
+        if (obst->itsType != Door)
+            continue;
+
+        int extraWidthLeft = 20;
+        QRect doorHitbox(obst->obstacleCoordinatesX - extraWidthLeft,
+                         obst->obstacleCoordinatesY,
+                         obst->itsWidth + extraWidthLeft,
+                         obst->itsHeight);
+
+        QPixmap openedPixmap(":/divers/images/spriteDoorOpened.png");
+        if (obst->sprite.cacheKey() == openedPixmap.cacheKey())
+        {
+            if (playerRect.intersects(doorHitbox))
+            {
+
+                QString currentMapPath = map->getMapPath();
+                QString nextMapPath;
+
+                if (currentMapPath == ":/divers/map1.txt")
+                    nextMapPath = ":/divers/map2.txt";
+                else if (currentMapPath == ":/divers/map2.txt")
+                    nextMapPath = ":/divers/map3.txt";
+                else if (currentMapPath == ":/divers/map3.txt")
+                    nextMapPath = ":/divers/mapWin.txt";
+
+                if (!nextMapPath.isEmpty())
+                {
+                    resetEntities();
+                    delete map;
+                    map = new Map(nextMapPath);
+
+                    itsEnemy = &(map->itsEnemys);
+                    itsTraps = &(map->itsTraps);
+                    itsObstacle = &(map->itsObstacles);
+
+                    itsPlayer->PLayerkey = false;
+                    helmetGiven = false;
+                    keyGiven = false;
+                    speedGiven = false;
+                    swordGiven = false;
+                    currentLevel++;
+
+                    itsPlayer->playerCoordinates = Coordinates(150, 150);
+                }
+
+                break;
+            }
+        }
+    }
+}
+
+
+void Game::computeScore()
+{
+    itsPlayerScore--; // pour l'instant on décrémente avec le temps puisqu'on a pas les ennemis
+}
+
+Game::~Game()
+{
+}
+
+void Game::gameLoop()
+{
+    for (Trap* trap : *itsTraps) {
+        trap->updateTrap();  // décrémente le cooldown
+
+        // Vérifie si le piège doit faire des dégâts
+        QPointF playerCenter = itsPlayer->player.center();
+        trap->use(playerCenter, *itsPlayer);
+    }
+
+    for (Enemy* enemy : *itsEnemy)
+    {
+        enemy->updateEnemy(itsObstacle, itsPlayer);
+    }
+
+
+    if (isGameOver) {
+        return;
+    }
+
+    if (itsPlayerScore <= 0 || itsPlayer->life <= 0) {
+        delete map;
+        map = new Map(":/divers/mapGameOver.txt");
+        itsPlayer->PLayerkey = false;
+        helmetGiven = false;
+        keyGiven = true;
+        speedGiven = true;
+        itsPlayer->playerCoordinates = Coordinates(150, 150);
+        isGameOver = true;
+        return;
+    }
+
+    updateItems(*itsPlayer);
+
+    itsPlayer->updateLives();
+
+    replaceBarilItem();
+
+
+
+    loopCounter++;
+
+    if (loopCounter >= 20) { // toutes les 1 seconde (10 x 100ms)
+        computeScore();
+        loopCounter = 0;
+    }
+}

@@ -1,0 +1,121 @@
+Wall 0 0
+Wall 100 0
+Wall 200 0
+Wall 300 0
+Wall 400 0
+Wall 500 0
+Wall 600 0
+Wall 700 0
+Wall 800 0
+Wall 900 0
+Wall 1000 0
+Wall 1100 0
+Wall 1200 0
+Wall 1300 0
+Wall 1400 0
+Wall 1500 0
+Wall 1600 0
+Wall 1700 0
+Wall 1800 0
+Wall 1900 0
+Wall 2000 0
+Wall 2100 0
+Wall 2200 0
+
+Wall 0 1000
+Wall 100 1000
+Wall 200 1000
+Wall 300 1000
+Wall 400 1000
+Wall 500 1000
+Wall 600 1000
+Wall 700 1000
+Wall 800 1000
+Wall 900 1000
+Wall 1000 1000
+Wall 1100 1000
+Wall 1200 1000
+Wall 1300 1000
+Wall 1400 1000
+Wall 1500 1000
+Wall 1600 1000
+Wall 1700 1000
+Wall 1800 1000
+
+Wall 0 100
+Wall 0 200
+Wall 0 300
+Wall 0 400
+Wall 0 700
+Wall 0 800
+Wall 0 900
+
+Wall 1800 100
+Wall 1800 200
+Wall 1800 300
+Wall 1800 400
+Wall 1800 500
+Wall 1800 600
+Wall 1800 700
+
+Wall 100 400
+Wall 300 400
+Wall 400 400
+Wall 500 400
+Wall 600 400
+Wall 700 400
+Wall 800 400
+
+Wall 100 700
+Wall 200 700
+Wall 300 700
+Wall 400 700
+Wall 500 700
+Wall 600 700
+Wall 700 700
+
+Wall 900 100
+Wall 900 300
+Wall 900 400
+Wall 900 500
+Wall 900 600
+Wall 900 700
+Wall 900 800
+Wall 900 900
+
+Wall 1300 300
+Wall 1400 300
+Wall 1500 300
+Wall 1600 300
+Wall 1700 300
+
+Wall 1300 700
+Wall 1400 700
+Wall 1500 700
+Wall 1600 700
+Wall 1700 700
+
+Wall 1400 400
+Wall 1400 600
+
+Door 1800 800
+
+Barrel 100 100
+Barrel 100 875
+Barrel 1750 175
+Barrel 1750 525
+
+
+Enemy1 725 225
+Enemy1 625 525
+Enemy1 625 625
+Enemy1 250 825
+Enemy1 250 925
+Enemy1 1325 425
+Enemy1 1325 625
+Enemy1 1325 175
+Enemy1 1525 825
+Enemy1 1525 925
+
+Flamethrower 800 700
+

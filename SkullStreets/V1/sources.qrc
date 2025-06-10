@@ -1,0 +1,43 @@
+<RCC>
+    <qresource prefix="/">
+        <file>divers/images/spriteWall.png</file>
+        <file>divers/images/spriteBarrel.png</file>
+        <file>divers/images/spriteDoorClosed.png</file>
+        <file>divers/images/spriteDoorOpened.png</file>
+        <file>divers/map1.txt</file>
+        <file>divers/map2.txt</file>
+        <file>divers/map3.txt</file>
+        <file>divers/perso/aveccasque/grand/aveccasque_grand_poing.png</file>
+        <file>divers/perso/aveccasque/petit/aveccasque_petit_poing-3.png</file>
+        <file>divers/perso/sanscasque/grand/sanscasque_grand_poing.png</file>
+        <file>divers/perso/sanscasque/petit/sanscasque_petit_poing.png</file>
+        <file>divers/screenTitle/LeaveHolding.png</file>
+        <file>divers/screenTitle/PlayHolding.png</file>
+        <file>divers/screenTitle/SkullStreetsTitle.png</file>
+        <file>divers/screenTitle/PlayButton.png</file>
+        <file>divers/screenTitle/LeaveButton.png</file>
+        <file>divers/screenTitle/background.png</file>
+        <file>divers/sfx/menuMusic.mp3</file>
+        <file>divers/sfx/menuMusic.wav</file>
+        <file>divers/perso/aveccasque/petit/aveccasque_petit.png</file>
+        <file>divers/perso/sanscasque/grand/sanscasque_grand.png</file>
+        <file>divers/perso/aveccasque/grand/aveccasque_grand.png</file>
+        <file>divers/images/Sprite_TrapFire.png</file>
+        <file>divers/images/skeleton.png</file>
+        <file>divers/perso/sanscasque/petit/sanscasque_petit.png</file>
+        <file>divers/images/helmet.png</file>
+        <file>divers/images/Key.png</file>
+        <file>divers/images/Nike.png</file>
+        <file>divers/images/Heart.png</file>
+        <file>divers/mapWin.txt</file>
+        <file>divers/sfx/mossySewer.mp3</file>
+        <file>divers/sfx/mossySewer.wav</file>
+        <file>divers/gameOverWin/GameOver.png</file>
+        <file>divers/gameOverWin/YouWin.png</file>
+        <file>divers/images/spriteSpikes.png</file>
+        <file>divers/mapGameOver.txt</file>
+        <file>divers/images/sword.png</file>
+        <file>divers/perso/sanscasque/petit/sanscasque_petit_sword.png</file>
+        <file>divers/screenTitle/background_sol.png</file>
+    </qresource>
+</RCC>
