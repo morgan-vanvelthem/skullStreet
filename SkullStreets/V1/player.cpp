@@ -14,7 +14,7 @@ Player::Player(Coordinates player, int width, int height)
     cooldown(0),
     cooldownDamage(0),
     damage(1),
-    life(2),          // Exemple : 3 vies pour changer sprites
+    life(1),          // Exemple : 3 vies pour changer sprites
     moveSpeed(5.0f),
     width(width),
     height(height),
@@ -170,15 +170,12 @@ void Player::updatePlayer(Enemy* enemy) {
 
 void Player::updateLives() { // Assigne un sprite selon la vie du joueur
     switch (life) {
-    case 6:
-    case 5:
+    case 3:
         sprite = spriteFull;
         break;
-    case 4:
-    case 3:
+    case 2:
         sprite = spriteMidHealth;
         break;
-    case 2:
     case 1:
         sprite = spriteLowHealth;
         break;

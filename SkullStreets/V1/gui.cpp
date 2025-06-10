@@ -164,8 +164,7 @@ void GUI::mousePressEvent(QMouseEvent *event) {
         qDebug() << "HitBoxAtk modifiée:" << game->itsPlayer->HitBoxAtk;
 
         switch (game->itsPlayer->life) {
-        case 6:
-        case 5:
+        case 3:
             if(game->itsPlayer->damage >=3)
             {
                  game->itsPlayer->sprite.load(":/divers/perso/sanscasque/petit/sanscasque_petit_sword.png");
@@ -175,16 +174,13 @@ void GUI::mousePressEvent(QMouseEvent *event) {
                 game->itsPlayer->sprite.load(":/divers/perso/aveccasque/grand/aveccasque_grand_poing.png");
             }
             break;
-        case 4:
-        case 3:
+        case 2:
             if(game->itsPlayer->damage >=3)
             {
                 game->itsPlayer->sprite.load(":/divers/perso/sanscasque/petit/sanscasque_petit_sword.png");
             }
             else {
                 game->itsPlayer->sprite.load(":/divers/perso/sanscasque/grand/sanscasque_grand_poing.png");}
-            break;
-        case 2:
         case 1:
             if(game->itsPlayer->damage >=3)
             {

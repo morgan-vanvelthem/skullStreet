@@ -35,13 +35,12 @@ void Item::use(Player& player) {
     case ItemType::Helmet:
         damage = 0;
         moveSpeed = 0;
-        player.life = 6;
-        if (player.life == 6)
+        player.life += 1;
+        if (player.life >= 3)
         {
             cout << "No healing needed." << endl;
             break;
         }
-        player.life += health;
         cout << "You have gained " << health << " point of health from the helmet. You now have "
               << player.life << " points of health." << endl;
         health = 0;
