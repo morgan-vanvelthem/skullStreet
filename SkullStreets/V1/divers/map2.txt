@@ -119,3 +119,4 @@ Enemy1 1525 925
 
 Flamethrower 800 700
 
+PlayerSpawn 100 575

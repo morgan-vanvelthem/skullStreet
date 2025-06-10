@@ -117,3 +117,5 @@ Enemy1 175 650
 Enemy1 525 650
 Enemy1 250 550
 Enemy1 450 550
+
+PlayerSpawn 100 175
