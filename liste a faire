@@ -1,0 +1,18 @@
+- [x] stopper le score à la fin	
+- [x] Gérer le fait de garder la vie / power up quand on passe un niveau	
+- [ ] Gérer les sprintes du joueur, on ne les as pas tous	
+- [ ] Créer nouvel ennemi	
+- [ ] Placer les spike sur la map	
+- [ ] Fonctionnalité on se protège de Evans
+- [ ] Mettre a jour hum quand on avance de niveau
+- [ ] Ajuster vitesse joueur et zoom
+
+Pour la V2 : 
+- [x] Ajout arme / système combat
+- [x] Plusieurs niveaux / salles connectées
+- [x] Powers ps fonctionnels
+- [ ] Deuxième type d’ennemi
+- [ ] Écrans game over/win
+- [ ] Menu option :
+- [ ] Son
+- [ ] Touches
