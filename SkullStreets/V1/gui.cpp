@@ -272,56 +272,81 @@ void GUI::drawObstacles(QPainter* painter)
 
 void GUI::drawEnemies(QPainter* painter)
 {
+    // Vérification de la validité du pointeur de jeu et de la liste des ennemis
+    if (!game || !game->itsEnemy || !painter)
+        return; // Si l'un des pointeurs est nul, on ne fait rien pour éviter un crash
+
+    // Parcourir tous les ennemis dans la liste
     for (Enemy* enemy : *game->itsEnemy) {
+        // Vérifie que le pointeur de l'ennemi est valide
+        if (!enemy)
+            continue;
+
+        // Vérifie que c'est bien un ennemi du type Enemy1 et qu'il n'est pas mort
         if (enemy->type == Enemy1 && !enemy->isDead) {
-            static QPixmap spriteSheet(":/divers/images/skeleton.png"); // Sprite 4 lignes (Down, Up, Left, Right)
+
+            // Chargement du spritesheet (image contenant toutes les animations)
+            static QPixmap spriteSheet(":/divers/images/skeleton.png");
 
             int frameWidth = enemy->width;
             int frameHeight = enemy->height;
 
-            // Déterminer la ligne en fonction de la direction
+            // Éviter les divisions ou accès invalides si les tailles sont nulles
+            if (frameWidth <= 0 || frameHeight <= 0)
+                continue;
+
+            // Ligne du spritesheet à utiliser selon la direction de l'ennemi
             int row = 0;
             if (abs(enemy->directionX) > abs(enemy->directionY)) {
-                row = (enemy->directionX > 0) ? 3 : 2;
+                row = (enemy->directionX > 0) ? 3 : 2; // droite ou gauche
             } else {
-                row = (enemy->directionY > 0) ? 0 : 1;
+                row = (enemy->directionY > 0) ? 0 : 1; // bas ou haut
             }
 
+            // Numéro de la colonne (frame d'animation en cours)
             int column = enemy->currentFrame;
 
-            // Extraire la bonne frame
+            // Vérifie que la frame demandée n'est pas en dehors de l'image (optionnel)
+            if (column < 0 || column * frameWidth >= spriteSheet.width())
+                continue;
+
+            // Crée un rectangle de découpe pour la frame dans le spritesheet
             QRect sourceRect(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
+
+            // Découpe la frame depuis le spritesheet
             QPixmap frame = spriteSheet.copy(sourceRect);
 
-            // Agrandir la frame x3
-            QPixmap scaledFrame = frame.scaled(frameWidth * 3, frameHeight * 3, Qt::KeepAspectRatio, Qt::FastTransformation);
+            // Agrandir l'image pour qu'elle soit visible à l'écran (x3)
+            QPixmap scaledFrame = frame.scaled(
+                frameWidth * 3, frameHeight * 3,
+                Qt::KeepAspectRatio,
+                Qt::FastTransformation
+                );
 
-            // Centrer le sprite autour de la position d'origine
+            // Calculer la position pour centrer l'image sur l'ennemi
             int x = enemy->enemyCoordinates.coordinateX - (scaledFrame.width() - frameWidth) / 2;
             int y = enemy->enemyCoordinates.coordinateY - (scaledFrame.height() - frameHeight) / 2;
 
-            // Dessiner
+            // Afficher l'image à l'écran
             painter->drawPixmap(x, y, scaledFrame);
         }
     }
 }
 
-
-
-
-
-
-
-
 void GUI::drawTraps(QPainter* painter)
 {
-    if (!game->itsTraps) {
-        qDebug() << "itsTraps is null!";
-        return;
-    }
+    if (!game || !game->itsTraps)
+        return; // Vérifie que le jeu et la liste de pièges existent
 
     for (Trap* trap : *game->itsTraps)
     {
+        if (!trap)
+            continue; // Ignore les pièges nuls
+
+        if (trap->width <= 0 || trap->height <= 0)
+            continue; // Ignore les pièges avec des dimensions invalides
+
+        // Chargement du sprite selon le type, si nécessaire
         if (trap->sprite.isNull())
         {
             switch (trap->type)
@@ -336,23 +361,23 @@ void GUI::drawTraps(QPainter* painter)
                 trap->sprite.load(":/traps/images/trapdoor.png");
                 break;
             default:
-                continue;
+                continue; // Type inconnu, on ignore
             }
         }
 
+        // Définition de la zone de dessin
         QRect dest(trap->trapCoordinatesX, trap->trapCoordinatesY, trap->width, trap->height);
 
-
+        // Dimensions d'une frame (pour les animations)
         int frameCount = 8;
         int frameWidth = trap->sprite.width() / frameCount;
         int frameHeight = trap->sprite.height();
 
+        if (frameWidth <= 0 || frameHeight <= 0)
+            continue; // Dimensions invalides
+
         if (trap->type == Flamethrower)
         {
-
-            // Ne PAS incrémenter ici !
-            // trap->currentFrameTrapF = (trap->currentFrameTrapF + 1) % frameCount;
-
             QRect src(trap->currentFrameTrapF * frameWidth, 0, frameWidth, frameHeight);
             QPixmap frame = trap->sprite.copy(src).scaled(dest.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
             painter->drawPixmap(dest.topLeft(), frame);
@@ -365,11 +390,14 @@ void GUI::drawTraps(QPainter* painter)
         }
         else
         {
+            // Piège statique
             QPixmap scaled = trap->sprite.scaled(dest.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
             painter->drawPixmap(dest.topLeft(), scaled);
         }
     }
 }
+
+
 
 
 
