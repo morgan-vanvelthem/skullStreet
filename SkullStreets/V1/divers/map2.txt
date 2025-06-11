@@ -110,10 +110,10 @@ Wall 1400 600
 
 Door 1800 800
 
-Barrel 100 100
-Barrel 100 875
-Barrel 1750 175
-Barrel 1750 525
+Barrel 100 100 HealthBuff
+Barrel 100 875 Sword
+Barrel 1750 175 SpeedBuff
+Barrel 1750 525 Key
 
 
 Enemy1 725 225

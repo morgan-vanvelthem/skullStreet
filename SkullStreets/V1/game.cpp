@@ -91,45 +91,25 @@ void Game::replaceBarilItem() {
                              obst->itsWidth + 20,
                              obst->itsHeight + 20);
 
-            if (itsPlayer->HitBoxAtk.intersects(barrelRect)) {
-                ItemType itemType = NoItem;
-                qDebug() << "baril chétou";
-                if (!helmetGiven) {
-                    itemType = Helmet;
-                    helmetGiven = true;
-                } else if (!keyGiven) {
-                    itemType = Key;
-                    keyGiven = true;
-                } else if (!speedGiven) {
-                    itemType = SpeedBuff;
-                    speedGiven = true;
-                }
-                else if(!swordGiven)
-                {
-                    itemType = Sword;
-                    swordGiven = true;
-                }
-                else {
-                    helmetGiven = false;
-                    speedGiven = false;
-                    swordGiven = false;
-                    return;
-                }
-
-
+            if (itsPlayer->HitBoxAtk.intersects(barrelRect))
+            {
                 // Sauvegarder la position du baril avant suppression
                 int barrelX = obst->obstacleCoordinatesX;
                 int barrelY = obst->obstacleCoordinatesY;
 
+                ItemType itemType = obst->contenu;
+
+                // Supprimer le baril
                 delete obst;
                 map->itsObstacles.erase(map->itsObstacles.begin() + i);
 
-                // Ajouter l’item à l’endroit du baril
+                // Même si c'est None ou NoItem, on crée l'item (il sera ignoré après collision si besoin)
                 itsItems->push_back(new Item(barrelX, barrelY, itemType, 0, 0, 0.0));
 
-                // Repousser le joueur dans la direction opposée
+                // Repousser le joueur
                 const int pushAmount = 15;
-                switch (itsPlayer->direction) {
+                switch (itsPlayer->direction)
+                {
                 case Left:
                     itsPlayer->playerCoordinates.coordinateX += pushAmount;
                     break;
@@ -151,7 +131,6 @@ void Game::replaceBarilItem() {
 
                 break;
             }
-
         }
     }
 }
