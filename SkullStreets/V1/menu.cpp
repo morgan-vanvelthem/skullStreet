@@ -89,14 +89,19 @@ Menu::Menu(QWidget* parent)
     // Création des boutons custom
     startButton = new ImageButton(this);
     quitButton = new ImageButton(this);
+    creditsButton = new ImageButton(this);
+
 
     // Définir les icônes normal et hover
     startButton->setIcons(":/divers/screenTitle/PlayButton.png", ":/divers/screenTitle/PlayHolding.png");
     quitButton->setIcons(":/divers/screenTitle/LeaveButton.png", ":/divers/screenTitle/LeaveHolding.png");
+    creditsButton->setIcons(":/divers/screenTitle/CreditsButton.png", ":/divers/screenTitle/CreditsHolding.png");
+
 
     // Fixer la taille des boutons
     startButton->setFixedSize(170, 90);
     quitButton->setFixedSize(180, 90);
+    creditsButton->setFixedSize(240, 90);
 
     // Boutons centrés horizontalement
     QHBoxLayout* startButtonLayout = new QHBoxLayout();
@@ -109,7 +114,13 @@ Menu::Menu(QWidget* parent)
     quitButtonLayout->addWidget(quitButton);
     quitButtonLayout->addStretch();
 
+    QHBoxLayout* creditsButtonLayout = new QHBoxLayout();
+    creditsButtonLayout->addStretch();
+    creditsButtonLayout->addWidget(creditsButton);
+    creditsButtonLayout->addStretch();
+
     layout->addLayout(startButtonLayout);
+    layout->addLayout(creditsButtonLayout);
     layout->addLayout(quitButtonLayout);
 
     layout->setAlignment(Qt::AlignCenter);
@@ -118,31 +129,23 @@ Menu::Menu(QWidget* parent)
     showFullScreen();
     this->setStyleSheet("background: transparent;");
 
-    // // 🎵 Musique de fond
-    // sound = new QSoundEffect(this);
-    // sound->setSource(QUrl("qrc:/divers/sfx/menuMusic.wav"));
-    // sound->setLoopCount(QSoundEffect::Infinite);
-    // sound->setVolume(0.5);
-    // sound->play();
+    player = new QMediaPlayer(this);
+    audioOutput = new QAudioOutput(this);
+    player->setAudioOutput(audioOutput);
+    player->setSource(QUrl("qrc:/divers/sfx/menuMusic.mp3"));
+    audioOutput->setVolume(0.5);
+    player->play();
 
-
-    // player = new QMediaPlayer(this);
-    // audioOutput = new QAudioOutput(this);
-    // player->setAudioOutput(audioOutput);
-    // player->setSource(QUrl("qrc:/divers/sfx/menuMusic.wav"));
-    // audioOutput->setVolume(0.5);  // volume 0 à 1
-    // player->play();
-
-    // Boucle manuelle
-    // connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
-    //     if (status == QMediaPlayer::EndOfMedia) {
-    //         player->setPosition(0);
-    //         player->play();
-    //     }
-    // });s
+    connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
+        if (status == QMediaPlayer::EndOfMedia) {
+            player->setPosition(0);
+            player->play();
+        }
+    });
 
     connect(startButton, &QPushButton::clicked, this, &Menu::handleStartClicked);
     connect(quitButton, &QPushButton::clicked, this, &Menu::handleQuitClicked);
+
 
 }
 
@@ -172,15 +175,16 @@ void Menu::applyButtonStyle(QPushButton* button, const QString& iconPath) {
 
 
 void Menu::handleStartClicked() {
-    // if (player) {
-    //     player->stop();
-    //     sound->stop();        // ⛔ Arrêter la musique
-    // }
+    if (player) {
+        player->stop();
+    }
 
     this->close();
-    Game *game = new Game();    // Création de l’instance
-    GUI *gui = new GUI(game);   // On passe l’instance à GUI
+    Game *game = new Game(this);
+    GUI *gui = new GUI(game);
+    game->setGUI(gui);
     gui->show();
+
 }
 
 

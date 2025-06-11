@@ -18,7 +18,6 @@
         <file>divers/screenTitle/LeaveButton.png</file>
         <file>divers/screenTitle/background.png</file>
         <file>divers/sfx/menuMusic.mp3</file>
-        <file>divers/sfx/menuMusic.wav</file>
         <file>divers/perso/aveccasque/petit/aveccasque_petit.png</file>
         <file>divers/perso/sanscasque/grand/sanscasque_grand.png</file>
         <file>divers/perso/aveccasque/grand/aveccasque_grand.png</file>
@@ -30,14 +29,24 @@
         <file>divers/images/Heart.png</file>
         <file>divers/mapWin.txt</file>
         <file>divers/sfx/mossySewer.mp3</file>
-        <file>divers/sfx/mossySewer.wav</file>
         <file>divers/gameOverWin/GameOver.png</file>
         <file>divers/gameOverWin/YouWin.png</file>
         <file>divers/images/spriteSpikes.png</file>
-        <file>divers/mapGameOver.txt</file>
+        <file>divers/mapLeaderboard.txt</file>
         <file>divers/images/sword.png</file>
         <file>divers/perso/sanscasque/petit/sanscasque_petit_sword.png</file>
         <file>divers/screenTitle/background_sol.png</file>
+        <file>divers/screenTitle/CreditsButton.png</file>
+        <file>divers/screenTitle/CreditsHolding.png</file>
+        <file>divers/images/spriteFinalDoorOpened.png</file>
+        <file>divers/images/spriteFinalReversedDoorOpened.png</file>
+        <file>divers/gameOverWin/EndScreenArrow.png</file>
+        <file>divers/gameOverWin/LeaderboardText.png</file>
+        <file>divers/gameOverWin/MenuArrow.png</file>
+        <file>divers/sfx/gameOverMusic.mp3</file>
+        <file>divers/screenTitle/MenuButton.png</file>
+        <file>divers/screenTitle/MenuHolding.png</file>
+        <file>divers/gameOverWin/LoseBackground.png</file>
         <file>divers/images/Spriteboss.png</file>
         <file>divers/images/Carnoboss.png</file>
         <file>divers/images/Sprite_TrapFireLeft.png</file>
@@ -49,3 +58,7 @@
         <file>divers/perso/sanscasque/grand/sanscasque_grand_sword.png</file>
     </qresource>
 </RCC>
+
+
+
+

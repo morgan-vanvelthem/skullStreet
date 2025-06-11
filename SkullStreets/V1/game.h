@@ -4,16 +4,17 @@
 #include <QObject>
 #include <QTimer>
 #include <vector>
-#include "level.h"
 #include "player.h"
 #include "enemy.h"
 #include "obstacle.h"
 #include "map.h"
-#include "qsoundeffect.h"
 #include <QMediaPlayer>
 #include <QAudioOutput>
 
 using namespace std;
+
+
+class GUI;
 
 
 class Game : public QObject {
@@ -41,8 +42,9 @@ public:
     QAudioOutput* audioOutput;
     bool isGameOver;
     bool isGameWon;
-    QSoundEffect* sound;
     QWidget* uiParent = nullptr;
+    GUI* gui = nullptr;
+
 
     vector<Obstacle * >* itsObstacle;
     vector<LeaderboardEntry> leaderboard;
@@ -55,6 +57,7 @@ public:
     void updateItems(Player& player);
     void replaceBarilItem();
     void computeScore(); // calcul du score
+    void setGUI(GUI* aGui);
     const vector<LeaderboardEntry>& getLeaderboard() const { return leaderboard; }
     /*
     void checkTime(); // en gros quand le temps atteint 0 game over
