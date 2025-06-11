@@ -101,7 +101,7 @@ Enemy1 1700 850
 Enemy1 1000 250
 Enemy1 850 250
 
-Flamethrower 900 500
+FlamethrowerRight 900 500
 
 Spikes 1200 200
 Spikes 1200 250

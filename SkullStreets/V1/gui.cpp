@@ -358,8 +358,17 @@ void GUI::drawTraps(QPainter* painter)
         {
             switch (trap->type)
             {
-            case Flamethrower:
-                trap->sprite.load(":/divers/images/Sprite_TrapFire.png");
+            case FlamethrowerLeft:
+                trap->sprite.load(":/divers/images/Sprite_TrapFireLeft.png");
+                break;
+            case FlamethrowerRight:
+                trap->sprite.load(":/divers/images/Sprite_TrapFireRight.png");
+                break;
+            case FlamethrowerUp:
+                trap->sprite.load(":/divers/images/Sprite_TrapFireUp.png");
+                break;
+            case FlamethrowerDown:
+                trap->sprite.load(":/divers/images/Sprite_TrapFireDown.png");
                 break;
             case Spikes:
                 trap->sprite.load(":/divers/images/spriteSpikes.png");
@@ -383,7 +392,8 @@ void GUI::drawTraps(QPainter* painter)
         if (frameWidth <= 0 || frameHeight <= 0)
             continue; // Dimensions invalides
 
-        if (trap->type == Flamethrower)
+        if (trap->type == FlamethrowerRight || trap->type == FlamethrowerLeft
+            || trap->type == FlamethrowerUp || trap->type == FlamethrowerDown)
         {
             QRect src(trap->currentFrameTrapF * frameWidth, 0, frameWidth, frameHeight);
             QPixmap frame = trap->sprite.copy(src).scaled(dest.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);

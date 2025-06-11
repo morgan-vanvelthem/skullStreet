@@ -68,7 +68,10 @@ enum EnemyType
 enum TrapType
 {
     Trapdoor,
-    Flamethrower,
+    FlamethrowerLeft,
+    FlamethrowerRight,
+    FlamethrowerUp,
+    FlamethrowerDown,
     Spikes,
     NoTrap
 };

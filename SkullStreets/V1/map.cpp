@@ -109,9 +109,27 @@ void Map::initMapFromFile(const QString& filePath)
             itsTraps.push_back(t);
             nbTrap++;
         }
-        else if (id == "Flamethrower")
+        else if (id == "FlamethrowerLeft")
         {
-            Trap* t = new Trap(x, y, 100, 100, Flamethrower, 1, 8);
+            Trap* t = new Trap(x, y, 100, 100, FlamethrowerLeft, 1, 8);
+            itsTraps.push_back(t);
+            nbTrap++;
+        }
+        else if (id == "FlamethrowerRight")
+        {
+            Trap* t = new Trap(x, y, 100, 100, FlamethrowerRight, 1, 8);
+            itsTraps.push_back(t);
+            nbTrap++;
+        }
+        else if (id == "FlamethrowerUp")
+        {
+            Trap* t = new Trap(x, y, 100, 100, FlamethrowerUp, 1, 8);
+            itsTraps.push_back(t);
+            nbTrap++;
+        }
+        else if (id == "FlamethrowerDown")
+        {
+            Trap* t = new Trap(x, y, 100, 100, FlamethrowerDown, 1, 8);
             itsTraps.push_back(t);
             nbTrap++;
         }
