@@ -104,5 +104,6 @@ Enemy1 850 250
 Flamethrower 900 500
 
 Spikes 1200 200
+Spikes 1200 250
 
 PlayerSpawn 300 800

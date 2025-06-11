@@ -76,4 +76,4 @@ Barrel 1000 150
 
 Lose 20 0
 
-PlayerSpawn 200 200
+PlayerSpawn 900 450
