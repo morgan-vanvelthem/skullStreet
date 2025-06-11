@@ -1,4 +1,5 @@
 #include "gui.h"
+#include "game.h"
 
 GUI::GUI(Game* aGame, QWidget *parent)
     : QWidget(parent), game(aGame),
@@ -7,6 +8,8 @@ GUI::GUI(Game* aGame, QWidget *parent)
 {
     // Au lieu de setFixedSize(), on affiche en plein écran
     this->showFullScreen();
+    qDebug() << "[GUI::GUI] game pointer =" << game;
+    Q_ASSERT(game != nullptr);
 
 
 
@@ -168,7 +171,7 @@ void GUI::mousePressEvent(QMouseEvent *event) {
         case 3:
             if(game->itsPlayer->damage >=3)
             {
-                 game->itsPlayer->sprite.load(":/divers/perso/sanscasque/petit/sanscasque_petit_sword.png");
+                 game->itsPlayer->sprite.load(":/divers/perso/aveccasque/grand/aveccasque_grand_sword.png");
             }
             else
             {
@@ -178,7 +181,7 @@ void GUI::mousePressEvent(QMouseEvent *event) {
         case 2:
             if(game->itsPlayer->damage >=3)
             {
-                game->itsPlayer->sprite.load(":/divers/perso/sanscasque/petit/sanscasque_petit_sword.png");
+                game->itsPlayer->sprite.load(":/divers/perso/sanscasque/grand/sanscasque_grand_sword.png");
             }
             else {
                 game->itsPlayer->sprite.load(":/divers/perso/sanscasque/grand/sanscasque_grand_poing.png");}
@@ -238,7 +241,13 @@ void GUI::DrawHitBox(QPainter *painter){
 
 void GUI::drawObstacles(QPainter* painter)
 {
+
+    if (!game) return;
+    if (!game->itsObstacle) return;
+    if (!game->map) return;  // <-- Protection supplémentaire
+
     for (Obstacle* obst : game->map->itsObstacles) {
+        if (!obst) continue;
         if (obst->itsType == Wall) {
             obst->sprite.load(":/divers/images/spriteWall.png");
             QRect obstacleRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 100, 100);
@@ -256,6 +265,18 @@ void GUI::drawObstacles(QPainter* painter)
             QPixmap scaled = obst->sprite.scaled(obstacleRect2.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
             painter->drawPixmap(obstacleRect2.topLeft(), scaled);
         }
+        else if(obst->itsType == FDoor)
+        {
+            QRect finalDoorRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 100, 200);
+            QPixmap scaled = obst->sprite.scaled(finalDoorRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(finalDoorRect.topLeft(), scaled);
+        }
+        else if(obst->itsType == ReversedFDoor)
+        {
+            QRect reversedFinalDoorRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 100, 200);
+            QPixmap scaled = obst->sprite.scaled(reversedFinalDoorRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(reversedFinalDoorRect.topLeft(), scaled);
+        }
         else if(obst->itsType == Win)
         {
             QRect youWinRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1920, 1080);
@@ -268,17 +289,35 @@ void GUI::drawObstacles(QPainter* painter)
             QPixmap scaled = obst->sprite.scaled(youLoseRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
             painter->drawPixmap(youLoseRect.topLeft(), scaled);
         }
+        else if(obst->itsType == LeaderboardArrow)
+        {
+            QRect leaderboardArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
+            QPixmap scaled = obst->sprite.scaled(leaderboardArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(leaderboardArrowRect.topLeft(), scaled);
+        }
+        else if(obst->itsType == MenuArrow)
+        {
+            QRect menuArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
+            QPixmap scaled = obst->sprite.scaled(menuArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(menuArrowRect.topLeft(), scaled);
+        }
+        else if(obst->itsType == EndScreenArrow)
+        {
+            QRect endScreenArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
+            QPixmap scaled = obst->sprite.scaled(endScreenArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(endScreenArrowRect.topLeft(), scaled);
+        }
     }
 }
 
 void GUI::drawEnemies(QPainter* painter)
 {
-    // Vérification de la validité du pointeur de jeu et de la liste des ennemis
-    if (!game || !game->itsEnemy || !painter)
-        return; // Si l'un des pointeurs est nul, on ne fait rien pour éviter un crash
+    if (!game || !game->itsEnemy || !painter || game->isGameOver || game->itsEnemy->empty())
+        return;
 
-    // Parcourir tous les ennemis dans la liste
-    for (Enemy* enemy : *game->itsEnemy) {
+    qDebug() << "drawEnemies called with" << game->itsEnemy->size() << "enemies";
+
+   for (Enemy* enemy : *game->itsEnemy) {
         // Vérifie que le pointeur de l'ennemi est valide
         if (!enemy)
             continue;
@@ -341,15 +380,19 @@ void GUI::drawEnemies(QPainter* painter)
     }
 }
 
+
+
+
 void GUI::drawTraps(QPainter* painter)
 {
-    if (!game || !game->itsTraps)
-        return; // Vérifie que le jeu et la liste de pièges existent
 
-    for (Trap* trap : *game->itsTraps)
+    if (gameOverShown) return;
+    if (!game || !game->map || game->map->itsTraps.empty()) return;
+
+    for (Trap* trap : game->map->itsTraps)
     {
-        if (!trap)
-            continue; // Ignore les pièges nuls
+        if (!trap) continue;
+
 
         if (trap->width <= 0 || trap->height <= 0)
             continue; // Ignore les pièges avec des dimensions invalides
@@ -567,6 +610,9 @@ void GUI::drawTestitem(QPainter *painter)
 
 void GUI::updateScreen()
 {
+    if (gameOverShown) return;
+    update();
+
     if (keysPressed.isEmpty())
         return;
 
@@ -597,7 +643,8 @@ void GUI::updateScreen()
     case NoDirection:break;
     }
 
-    if ((game->map->getMapPath() == ":/divers/mapWin.txt" || game->isGameOver) && !zoomEnabled)
+
+    if ((game->map->getMapPath() == ":/divers/mapWin.txt") && !zoomEnabled)
     {
         zoomEnabled = !zoomEnabled;
     }

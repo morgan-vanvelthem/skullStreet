@@ -1,4 +1,4 @@
-zWall 0 0
+WWall 0 0
 Wall 100 0
 Wall 200 0
 Wall 300 0
@@ -56,24 +56,50 @@ Wall 1800 700
 Wall 1800 800
 Wall 1800 900
 
-Door 1800 100
 
-Barrel 200 200
-Barrel 400 250
-Barrel 600 150
-Barrel 950 300
-Barrel 1050 650
-Barrel 1150 550
-Barrel 1300 750
-Barrel 1450 900
-Barrel 1650 700
-Barrel 1600 200
-Barrel 1750 400
-Barrel 1700 950
-Barrel 700 800
-Barrel 850 900
-Barrel 1000 150
+Wall 1900 0
+Wall 1900 100
+Wall 1900 200
+Wall 1900 300
+Wall 1900 400
+Wall 1900 500
+Wall 1900 600
+Wall 1900 700
+Wall 1900 800
+Wall 1900 900
+Wall 1900 1000
+
+
+Wall 0 1100
+Wall 100 1100
+Wall 200 1100
+Wall 300 1100
+Wall 400 1100
+Wall 500 1100
+Wall 600 1100
+Wall 700 1100
+Wall 800 1100
+Wall 900 1100
+Wall 1000 1100
+Wall 1100 1100
+Wall 1200 1100
+Wall 1300 1100
+Wall 1400 1100
+Wall 1500 1100
+Wall 1600 1100
+Wall 1700 1100
+Wall 1800 1100
+Wall 1900 1100
+
+FDoor 1800 100
+
+
 
 Lose 20 0
+
+
+LeaderboardArrow 550 20
+
+
 
 PlayerSpawn 900 450

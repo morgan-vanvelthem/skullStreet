@@ -6,13 +6,15 @@
 #ifndef GUI_H
 #define GUI_H
 
-#include "game.h"
 #include "QWidget"
 #include <QPainter>
 #include <QKeyEvent>
 #include <QTimer>
 #include <qdebug.h>
 
+
+class Game;
+class Map;
 
 class GUI : public QWidget{
     Q_OBJECT
@@ -24,7 +26,7 @@ public:
     Map *istMap;
     int currentFramePlayer;
     int currentDirectionPlayer;
-    bool zoomEnabled;
+    bool zoomEnabled;    
 
     void startGame();
     void drawPlayer(QPainter*);
@@ -38,6 +40,7 @@ public:
     void drawPlayerScore(QPainter *painter);
     void updateScreen();
     void DrawHitBox(QPainter *);
+    bool gameOverShown = false;
     GUI(Game* aGame, QWidget *parent = nullptr);
 protected :
     void paintEvent(QPaintEvent *event) override;

@@ -49,8 +49,8 @@ public:
 
     ImageButton* startButton;
     ImageButton* quitButton;
+    ImageButton* creditsButton;
     QLabel* titleImage;
-    QSoundEffect* sound;
 
     void setupButtons();
     void paintEvent(QPaintEvent *event) override;

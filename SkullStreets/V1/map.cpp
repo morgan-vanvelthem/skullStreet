@@ -76,17 +76,52 @@ void Map::initMapFromFile(const QString& filePath)
             itsObstacles.push_back(obs);
             nbObstacles++;
         }
+        else if (id == "FDoor")
+        {
+            Obstacle* obs = new Obstacle(x, y, 100, 200, FDoor);
+            obs->sprite.load(":/divers/images/spriteFinalDoorOpened.png");
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        else if (id == "ReversedFDoor")
+        {
+            Obstacle* obs = new Obstacle(x, y, 100, 200, ReversedFDoor);
+            obs->sprite.load(":/divers/images/spriteFinalReversedDoorOpened.png");
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        else if (id == "LeaderboardArrow")
+        {
+            Obstacle* obs = new Obstacle(x, y, 0, 0, LeaderboardArrow);
+            obs->sprite.load(":/divers/gameOverWin/LeaderboardText.png");
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        else if (id == "ReversedLeaderboardArrow")
+        {
+            Obstacle* obs = new Obstacle(x, y, 0, 0, ReversedLeaderboardArrow);
+            obs->sprite.load(":/divers/gameOverWin/LeaderboardText.png");
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        else if (id == "MenuArrow")
+        {
+            Obstacle* obs = new Obstacle(x, y, 0, 0, MenuArrow);
+            obs->sprite.load(":/divers/gameOverWin/MenuArrow.png");
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        else if (id == "EndScreenArrow")
+        {
+            Obstacle* obs = new Obstacle(x, y, 0, 0, EndScreenArrow);
+            obs->sprite.load(":/divers/gameOverWin/EndScreenArrow.png");
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
         else if (id == "Win")
         {
             Obstacle* obs = new Obstacle(x, y, 0, 0, Win);
             obs->sprite.load(":/divers/gameOverWin/YouWin.png");
-            itsObstacles.push_back(obs);
-            nbObstacles++;
-        }
-        else if (id == "Lose")
-        {
-            Obstacle* obs = new Obstacle(x, y, 0, 0, Lose);
-            obs->sprite.load(":/divers/gameOverWin/GameOver.png");
             itsObstacles.push_back(obs);
             nbObstacles++;
         }

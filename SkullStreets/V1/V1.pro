@@ -13,6 +13,7 @@ CONFIG += c++17
 SOURCES += \
     enemy.cpp \
     game.cpp \
+    gameover.cpp \
     gui.cpp \
     item.cpp \
     level.cpp \
@@ -26,6 +27,7 @@ SOURCES += \
 HEADERS += \
     enemy.h \
     game.h \
+    gameover.h \
     gui.h \
     item.h \
     level.h \
