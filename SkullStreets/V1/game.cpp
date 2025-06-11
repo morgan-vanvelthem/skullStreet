@@ -276,7 +276,10 @@ void Game::nextLevel()
                 else if (currentMapPath == ":/divers/map2.txt")
                     nextMapPath = ":/divers/map3.txt";
                 else if (currentMapPath == ":/divers/map3.txt")
+                {
                     nextMapPath = ":/divers/mapWin.txt";
+                    isGameWon = true;
+                }
 
                 if (!nextMapPath.isEmpty())
                 {
