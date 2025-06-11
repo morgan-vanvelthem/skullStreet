@@ -21,7 +21,6 @@
         <file>divers/perso/aveccasque/petit/aveccasque_petit.png</file>
         <file>divers/perso/sanscasque/grand/sanscasque_grand.png</file>
         <file>divers/perso/aveccasque/grand/aveccasque_grand.png</file>
-        <file>divers/images/Sprite_TrapFire.png</file>
         <file>divers/images/skeleton.png</file>
         <file>divers/perso/sanscasque/petit/sanscasque_petit.png</file>
         <file>divers/images/helmet.png</file>
@@ -48,5 +47,18 @@
         <file>divers/screenTitle/MenuButton.png</file>
         <file>divers/screenTitle/MenuHolding.png</file>
         <file>divers/gameOverWin/LoseBackground.png</file>
+        <file>divers/images/Spriteboss.png</file>
+        <file>divers/images/Carnoboss.png</file>
+        <file>divers/images/Sprite_TrapFireLeft.png</file>
+        <file>divers/images/Sprite_TrapFireRight.png</file>
+        <file>divers/images/Sprite_TrapFireUp.png</file>
+        <file>divers/images/Sprite_TrapFireDown.png</file>
+        <file>divers/perso/aveccasque/grand/aveccasque_grand_sword.png</file>
+        <file>divers/perso/aveccasque/petit/aveccasque_petit_sword-3.png</file>
+        <file>divers/perso/sanscasque/grand/sanscasque_grand_sword.png</file>
     </qresource>
 </RCC>
+
+
+
+

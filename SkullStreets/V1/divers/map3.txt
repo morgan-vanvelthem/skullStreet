@@ -76,6 +76,17 @@ Wall 1200 600
 Wall 1300 600
 Wall 1400 600
 
+Spikes 900 500
+Spikes 1000 550
+Spikes 1200 550
+Spikes 1200 500
+Spikes 1300 500
+
+
+Spikes 1200 700
+Spikes 1200 750
+
+
 Wall 1400 500
 Wall 1400 400
 Wall 1400 300
@@ -109,13 +120,12 @@ Barrel 1750 100
 Barrel 1750 950
 Barrel 325 400
 
-Enemy1 650 175
-Enemy1 1050 225
-Enemy1 1650 225
-Enemy1 1650 825
-Enemy1 175 650
-Enemy1 525 650
-Enemy1 250 550
-Enemy1 450 550
+Enemy1 950 200
+Enemy1 1150 200
+Enemy1 1350 250
+Enemy1 1450 700
+Enemy1 1100 850
 
-PlayerSpawn 100 175
+Boss 450 550
+
+PlayerSpawn 100 200
