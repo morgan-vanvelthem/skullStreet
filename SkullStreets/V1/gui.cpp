@@ -78,11 +78,12 @@ void GUI::paintEvent(QPaintEvent *event)
 
     // 🕹️ DESSIN DE LA SCÈNE
     drawObstacles(&painter);
-    drawEnemies(&painter);
+
     drawTraps(&painter);
     drawTestitem(&painter);
     //DrawHitBox(&painter);
-    // 🔄 RESTAURE POUR LE HUD
+
+    drawEnemies(&painter);
     drawPlayer(&painter);
     painter.restore();
 
