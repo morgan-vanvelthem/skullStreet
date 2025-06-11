@@ -283,11 +283,18 @@ void GUI::drawEnemies(QPainter* painter)
             continue;
 
         // Vérifie que c'est bien un ennemi du type Enemy1 et qu'il n'est pas mort
-        if (enemy->type == Enemy1 && !enemy->isDead) {
+        if (!enemy->isDead) {
+            static QPixmap spriteSheet;
 
             // Chargement du spritesheet (image contenant toutes les animations)
-            static QPixmap spriteSheet(":/divers/images/skeleton.png");
-
+            if (enemy->type == Enemy1)
+            {
+                spriteSheet.load(":/divers/images/skeleton.png");
+            }
+            else if (enemy->type == Boss)
+            {
+                spriteSheet.load(":/divers/images/Carnoboss.png");
+            }
             int frameWidth = enemy->width;
             int frameHeight = enemy->height;
 

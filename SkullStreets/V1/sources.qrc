@@ -39,5 +39,7 @@
         <file>divers/images/sword.png</file>
         <file>divers/perso/sanscasque/petit/sanscasque_petit_sword.png</file>
         <file>divers/screenTitle/background_sol.png</file>
+        <file>divers/images/Spriteboss.png</file>
+        <file>divers/images/Carnoboss.png</file>
     </qresource>
 </RCC>
