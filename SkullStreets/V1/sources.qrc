@@ -38,14 +38,11 @@
         <file>divers/images/sword.png</file>
         <file>divers/perso/sanscasque/petit/sanscasque_petit_sword.png</file>
         <file>divers/screenTitle/background_sol.png</file>
-<<<<<<< HEAD
         <file>divers/images/Spriteboss.png</file>
         <file>divers/images/Carnoboss.png</file>
-=======
         <file>divers/images/Sprite_TrapFireLeft.png</file>
         <file>divers/images/Sprite_TrapFireRight.png</file>
         <file>divers/images/Sprite_TrapFireUp.png</file>
         <file>divers/images/Sprite_TrapFireDown.png</file>
->>>>>>> lance-flamme
     </qresource>
 </RCC>
