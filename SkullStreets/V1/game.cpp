@@ -1,4 +1,6 @@
 #include "game.h"
+#include "gui.h"
+#include "gameover.h"
 #include "qdialog.h"
 // #include <string>
 // #include <fstream>
@@ -14,6 +16,7 @@ using namespace std;
 
 Game::Game(QObject *parent)
     : QObject(parent),
+
     itsTimer(new QTimer(this)),
     currentLevel(0),
     itsLevelWidth(2000),
@@ -27,6 +30,8 @@ Game::Game(QObject *parent)
     isGameWon(false)
 
 {
+
+    uiParent = qobject_cast<QWidget*>(parent); // safe cast vers QWidget
     itsItems = new std::vector<Item *>();
     // //itsItems->push_back(new Item(300, 300, Helmet, 1, 0, 0.0));
     itsItems->push_back(new Item(-1, -1, None, 0, 0, 0.0));
@@ -55,28 +60,26 @@ Game::Game(QObject *parent)
 
     currentLevel = 1;
 
-    // audioPlayer->setAudioOutput(audioOutput);
-    // audioPlayer->setSource(QUrl("qrc:/divers/sfx/mossySewer.wav"));
-    // audioOutput->setVolume(0.5);  // volume 0 à 1
-    // audioPlayer->setLoops(QMediaPlayer::Infinite);
 
-    // audioPlayer->play();
-
-    // sound = new QSoundEffect(this);
-    // sound->setSource(QUrl("qrc:/divers/sfx/mossySewer.wav"));
-    // sound->setLoopCount(QSoundEffect::Infinite);
-    // sound->setVolume(0.5);
-    // sound->play();
-
-
-    // itsObstacle = new std::vector<Obstacle *>();
-    // itsObstacle->push_back(new Obstacle(5, 10, 50, 50, Wall));
+    audioPlayer->setAudioOutput(audioOutput);
+    audioPlayer->setSource(QUrl("qrc:/divers/sfx/mossySewer.mp3"));
+    audioOutput->setVolume(0.5);
+    audioPlayer->setLoops(QMediaPlayer::Infinite);
+    audioPlayer->play();
 
     connect(itsTimer, &QTimer::timeout, this, &Game::gameLoop);
     itsTimer->start(50);
+
+}
+
+void Game::setGUI(GUI* aGui) {
+    gui = aGui;
 }
 
 void Game::replaceBarilItem() {
+
+    if (!map || map->itsObstacles.empty() || !itsPlayer) return;
+
     QRect playerRect(itsPlayer->playerCoordinates.coordinateX,
                      itsPlayer->playerCoordinates.coordinateY,
                      itsPlayer->width,
@@ -84,6 +87,7 @@ void Game::replaceBarilItem() {
 
     for (size_t i = 0; i < map->itsObstacles.size(); ++i) {
         Obstacle* obst = map->itsObstacles[i];
+        if (!obst) continue;
 
         if (obst->itsType == Barrel) {
             QRect barrelRect(obst->obstacleCoordinatesX - 10,
@@ -277,9 +281,20 @@ void Game::nextLevel()
                     nextMapPath = ":/divers/map3.txt";
                 else if (currentMapPath == ":/divers/map3.txt")
                 {
+                    for (Enemy* enemy : *itsEnemy)
+                    {
+                        delete enemy;
+                        itsEnemy->clear();
+                    }
+                    for (Trap* trap : *itsTraps) {
+                         delete trap;
+                         itsTraps->clear();
+                    }
                     nextMapPath = ":/divers/mapWin.txt";
                     isGameWon = true;
                 }
+                else if (currentMapPath == ":/divers/mapWin.txt")
+                    nextMapPath = ":/divers/mapLeaderboard.txt";
 
                 if (!nextMapPath.isEmpty())
                 {
@@ -321,12 +336,51 @@ void Game::computeScore()
     itsPlayerScore--; // pour l'instant on décrémente avec le temps puisqu'on a pas les ennemis
 }
 
-Game::~Game()
-{
-}
+
 
 void Game::gameLoop()
 {
+
+    if (!map || !itsPlayer) return;
+
+    if (isGameOver) {
+
+
+        // gérer une collision avec l'obstacle LeaderboardTP
+        // si une collision s'effectue, téléporter l'utilisateur dans la salle Leaderboard et mettre TRUE le booléen
+
+        return;
+    }
+
+    if (itsPlayerScore <= 0 || itsPlayer->life <= 0) {
+        if (gui && !gui->gameOverShown) {
+            gui->gameOverShown = true;
+
+            qDebug() << "Début destruction map";
+            if (map) {
+                delete map;
+                map = nullptr;
+            }
+
+            qDebug() << "Début destruction enemies";
+            if (itsEnemy) {
+                for (Enemy* enemy : *itsEnemy) {
+                    if (enemy) delete enemy;
+                }
+                itsEnemy->clear();
+            }
+            qDebug() << "Fin destruction enemies";
+
+            QTimer::singleShot(100, this, [](){
+                GameOver* gameOver = new GameOver();
+                gameOver->show();
+            });
+
+            return;
+        }
+    }
+
+
     for (Trap* trap : *itsTraps) {
         trap->updateTrap();  // décrémente le cooldown
 
@@ -337,23 +391,6 @@ void Game::gameLoop()
     for (Enemy* enemy : *itsEnemy)
     {
         enemy->updateEnemy(itsObstacle, itsPlayer);
-    }
-
-
-    if (isGameOver) {
-        return;
-    }
-
-    if (itsPlayerScore <= 0 || itsPlayer->life <= 0) {
-        delete map;
-        map = new Map(":/divers/mapGameOver.txt");
-        itsPlayer->PLayerkey = false;
-        helmetGiven = false;
-        keyGiven = true;
-        speedGiven = true;
-        itsPlayer->playerCoordinates = Coordinates(150, 150);
-        isGameOver = true;
-        return;
     }
 
     updateItems(*itsPlayer);
@@ -374,3 +411,6 @@ void Game::gameLoop()
         }
     }
 }
+
+Game::~Game()
+{}

@@ -118,20 +118,27 @@ void Player::move(Direction direction, std::vector<Obstacle*> someObstacles) {
 
 
 void Player::attack(std::vector<Enemy*>* enemies) {
+    if (!enemies || enemies->empty())
+        return;
+
     for (Enemy* enemy : *enemies) {
-        if (this->HitBoxAtk.intersects(enemy->getRect()))
-        {  // getHitBox() doit retourner la hitbox de l'ennemi
+        if (!enemy)
+            continue;
+
+        if (this->HitBoxAtk.intersects(enemy->getRect())) {
             qDebug() << "Collision attaque";
             enemy->life -= this->damage;
             qDebug() << "Ennemi vie" << enemy->life;
+
             if (enemy->life <= 0) {
                 enemy->life = 0;
                 enemy->isDead = true;
-                cout << "mort" << endl;
+                qDebug() << "Ennemi mort";
             }
         }
     }
 }
+
 
 
 void Player::updatePlayer(Enemy* enemy) {

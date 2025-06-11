@@ -1,4 +1,5 @@
 #include "gui.h"
+#include "game.h"
 
 GUI::GUI(Game* aGame, QWidget *parent)
     : QWidget(parent), game(aGame),
@@ -7,6 +8,8 @@ GUI::GUI(Game* aGame, QWidget *parent)
 {
     // Au lieu de setFixedSize(), on affiche en plein écran
     this->showFullScreen();
+    qDebug() << "[GUI::GUI] game pointer =" << game;
+    Q_ASSERT(game != nullptr);
 
 
 
@@ -237,7 +240,13 @@ void GUI::DrawHitBox(QPainter *painter){
 
 void GUI::drawObstacles(QPainter* painter)
 {
+
+    if (!game) return;
+    if (!game->itsObstacle) return;
+    if (!game->map) return;  // <-- Protection supplémentaire
+
     for (Obstacle* obst : game->map->itsObstacles) {
+        if (!obst) continue;
         if (obst->itsType == Wall) {
             obst->sprite.load(":/divers/images/spriteWall.png");
             QRect obstacleRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 100, 100);
@@ -255,6 +264,18 @@ void GUI::drawObstacles(QPainter* painter)
             QPixmap scaled = obst->sprite.scaled(obstacleRect2.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
             painter->drawPixmap(obstacleRect2.topLeft(), scaled);
         }
+        else if(obst->itsType == FDoor)
+        {
+            QRect finalDoorRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 100, 200);
+            QPixmap scaled = obst->sprite.scaled(finalDoorRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(finalDoorRect.topLeft(), scaled);
+        }
+        else if(obst->itsType == ReversedFDoor)
+        {
+            QRect reversedFinalDoorRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 100, 200);
+            QPixmap scaled = obst->sprite.scaled(reversedFinalDoorRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(reversedFinalDoorRect.topLeft(), scaled);
+        }
         else if(obst->itsType == Win)
         {
             QRect youWinRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1920, 1080);
@@ -267,81 +288,109 @@ void GUI::drawObstacles(QPainter* painter)
             QPixmap scaled = obst->sprite.scaled(youLoseRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
             painter->drawPixmap(youLoseRect.topLeft(), scaled);
         }
+        else if(obst->itsType == LeaderboardArrow)
+        {
+            QRect leaderboardArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
+            QPixmap scaled = obst->sprite.scaled(leaderboardArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(leaderboardArrowRect.topLeft(), scaled);
+        }
+        else if(obst->itsType == MenuArrow)
+        {
+            QRect menuArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
+            QPixmap scaled = obst->sprite.scaled(menuArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(menuArrowRect.topLeft(), scaled);
+        }
+        else if(obst->itsType == EndScreenArrow)
+        {
+            QRect endScreenArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
+            QPixmap scaled = obst->sprite.scaled(endScreenArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(endScreenArrowRect.topLeft(), scaled);
+        }
     }
 }
 
 void GUI::drawEnemies(QPainter* painter)
 {
-    // Vérification de la validité du pointeur de jeu et de la liste des ennemis
-    if (!game || !game->itsEnemy || !painter)
-        return; // Si l'un des pointeurs est nul, on ne fait rien pour éviter un crash
+    if (!game || !game->itsEnemy || !painter || game->isGameOver || game->itsEnemy->empty())
+        return;
 
-    // Parcourir tous les ennemis dans la liste
+    qDebug() << "drawEnemies called with" << game->itsEnemy->size() << "enemies";
+
+    static QPixmap spriteSheet(":/divers/images/skeleton.png");
+    if (spriteSheet.isNull()) {
+        qDebug() << "spriteSheet is null!";
+        return;
+    }
+
+    int i = 0;
     for (Enemy* enemy : *game->itsEnemy) {
-        // Vérifie que le pointeur de l'ennemi est valide
-        if (!enemy)
+        qDebug() << "Enemy #" << i << (enemy ? "valid" : "nullptr");
+        if (!enemy) {
+            i++;
             continue;
+        }
 
-        // Vérifie que c'est bien un ennemi du type Enemy1 et qu'il n'est pas mort
         if (enemy->type == Enemy1 && !enemy->isDead) {
-
-            // Chargement du spritesheet (image contenant toutes les animations)
-            static QPixmap spriteSheet(":/divers/images/skeleton.png");
-
             int frameWidth = enemy->width;
             int frameHeight = enemy->height;
-
-            // Éviter les divisions ou accès invalides si les tailles sont nulles
-            if (frameWidth <= 0 || frameHeight <= 0)
+            if (frameWidth <= 0 || frameHeight <= 0) {
+                i++;
                 continue;
-
-            // Ligne du spritesheet à utiliser selon la direction de l'ennemi
-            int row = 0;
-            if (abs(enemy->directionX) > abs(enemy->directionY)) {
-                row = (enemy->directionX > 0) ? 3 : 2; // droite ou gauche
-            } else {
-                row = (enemy->directionY > 0) ? 0 : 1; // bas ou haut
             }
 
-            // Numéro de la colonne (frame d'animation en cours)
+            int row = 0;
+            if (abs(enemy->directionX) > abs(enemy->directionY)) {
+                row = (enemy->directionX > 0) ? 3 : 2;
+            } else {
+                row = (enemy->directionY > 0) ? 0 : 1;
+            }
+
             int column = enemy->currentFrame;
-
-            // Vérifie que la frame demandée n'est pas en dehors de l'image (optionnel)
-            if (column < 0 || column * frameWidth >= spriteSheet.width())
+            if (column < 0 || column * frameWidth >= spriteSheet.width()) {
+                i++;
                 continue;
+            }
 
-            // Crée un rectangle de découpe pour la frame dans le spritesheet
             QRect sourceRect(column * frameWidth, row * frameHeight, frameWidth, frameHeight);
+            if (!spriteSheet.rect().contains(sourceRect)) {
+                qDebug() << "sourceRect out of bounds:" << sourceRect;
+                i++;
+                continue;
+            }
 
-            // Découpe la frame depuis le spritesheet
             QPixmap frame = spriteSheet.copy(sourceRect);
-
-            // Agrandir l'image pour qu'elle soit visible à l'écran (x3)
             QPixmap scaledFrame = frame.scaled(
                 frameWidth * 3, frameHeight * 3,
                 Qt::KeepAspectRatio,
                 Qt::FastTransformation
                 );
 
-            // Calculer la position pour centrer l'image sur l'ennemi
+            // Vérifie que les coordonnées ne sont pas folles (ex: négatives)
             int x = enemy->enemyCoordinates.coordinateX - (scaledFrame.width() - frameWidth) / 2;
             int y = enemy->enemyCoordinates.coordinateY - (scaledFrame.height() - frameHeight) / 2;
+            if (x < -1000 || y < -1000) { // seuil arbitraire pour détection coords aberrantes
+                qDebug() << "Enemy coordinates suspicious:" << x << y;
+                i++;
+                continue;
+            }
 
-            // Afficher l'image à l'écran
             painter->drawPixmap(x, y, scaledFrame);
         }
+        i++;
     }
 }
 
+
 void GUI::drawTraps(QPainter* painter)
 {
-    if (!game || !game->itsTraps)
-        return; // Vérifie que le jeu et la liste de pièges existent
 
-    for (Trap* trap : *game->itsTraps)
+    if (gameOverShown) return;
+    if (!game || !game->map || game->map->itsTraps.empty()) return;
+
+    for (Trap* trap : game->map->itsTraps)
     {
-        if (!trap)
-            continue; // Ignore les pièges nuls
+        if (!trap) continue;
+
 
         if (trap->width <= 0 || trap->height <= 0)
             continue; // Ignore les pièges avec des dimensions invalides
@@ -538,6 +587,9 @@ void GUI::drawTestitem(QPainter *painter) {
 
 void GUI::updateScreen()
 {
+    if (gameOverShown) return;
+    update();
+
     if (keysPressed.isEmpty())
         return;
 
@@ -566,7 +618,8 @@ void GUI::updateScreen()
     case NoDirection:break;
     }
 
-    if ((game->map->getMapPath() == ":/divers/mapWin.txt" || game->isGameOver) && !zoomEnabled)
+
+    if ((game->map->getMapPath() == ":/divers/mapWin.txt") && !zoomEnabled)
     {
         zoomEnabled = !zoomEnabled;
     }

@@ -42,8 +42,14 @@ enum ObstacleType
     Wall,
     Barrel,
     Door,
+    FDoor,
+    ReversedFDoor,
     Win,
     Lose,
+    LeaderboardArrow,
+    ReversedLeaderboardArrow,
+    MenuArrow,
+    EndScreenArrow,
     NoObstacle
 };
 
