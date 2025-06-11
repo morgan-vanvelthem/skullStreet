@@ -22,7 +22,6 @@
         <file>divers/perso/aveccasque/petit/aveccasque_petit.png</file>
         <file>divers/perso/sanscasque/grand/sanscasque_grand.png</file>
         <file>divers/perso/aveccasque/grand/aveccasque_grand.png</file>
-        <file>divers/images/Sprite_TrapFire.png</file>
         <file>divers/images/skeleton.png</file>
         <file>divers/perso/sanscasque/petit/sanscasque_petit.png</file>
         <file>divers/images/helmet.png</file>
@@ -39,5 +38,9 @@
         <file>divers/images/sword.png</file>
         <file>divers/perso/sanscasque/petit/sanscasque_petit_sword.png</file>
         <file>divers/screenTitle/background_sol.png</file>
+        <file>divers/images/Sprite_TrapFireLeft.png</file>
+        <file>divers/images/Sprite_TrapFireRight.png</file>
+        <file>divers/images/Sprite_TrapFireUp.png</file>
+        <file>divers/images/Sprite_TrapFireDown.png</file>
     </qresource>
 </RCC>

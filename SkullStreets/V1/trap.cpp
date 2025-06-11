@@ -43,10 +43,13 @@ void Trap::updateTrap()
 
             switch (type)
             {
-            case Flamethrower:
+            case FlamethrowerLeft:
+            case FlamethrowerRight:
+            case FlamethrowerUp:
+            case FlamethrowerDown:
                 currentFrameTrapF++;
-                if (currentFrameTrapF >= 4) {  // Suppose 8 frames (0 à 7)
-                    currentFrameTrapF = 4;    // reste figé à la dernière frame
+                if (currentFrameTrapF >= 4) {
+                    currentFrameTrapF = 4;  // rester figé sur la dernière frame
                     cooldownActive = true;
                     cooldownCounter = 0;
                 }
@@ -54,7 +57,7 @@ void Trap::updateTrap()
 
             case Spikes:
                 currentFrameTrapS++;
-                if (currentFrameTrapS >= 8) {  // Suppose 8 frames aussi
+                if (currentFrameTrapS >= 8) {
                     currentFrameTrapS = 1;
                     cooldownActive = true;
                     cooldownCounter = 0;
@@ -64,6 +67,7 @@ void Trap::updateTrap()
             default:
                 break;
             }
+
         }
     } else {
         cooldownCounter++;
@@ -73,15 +77,17 @@ void Trap::updateTrap()
             // Réinitialisation aux frames de départ
             switch (type)
             {
-            case Flamethrower:
-                currentFrameTrapF =0;
+            case FlamethrowerLeft:
+            case FlamethrowerRight:
+            case FlamethrowerUp:
+            case FlamethrowerDown:
+                currentFrameTrapF = 0;
                 break;
             case Spikes:
-                currentFrameTrapS =0;
-                break;
-            default:
+                currentFrameTrapS = 0;
                 break;
             }
+
         }
     }
 }
@@ -104,7 +110,8 @@ bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemie
     }
 
     // Flamethrower actif (frames 0–3)
-    if (type == Flamethrower && currentFrameTrapF < 4)
+    if ((type == FlamethrowerLeft || type == FlamethrowerRight ||
+         type == FlamethrowerUp || type == FlamethrowerDown) && currentFrameTrapF < 4)
     {
         if (trapRect.intersects(playerRect)) {
             player.life -= damage;
