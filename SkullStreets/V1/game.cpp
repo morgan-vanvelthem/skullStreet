@@ -362,9 +362,12 @@ void Game::gameLoop()
 
 
     loopCounter++;
-
-    if (loopCounter >= 20) { // toutes les 1 seconde (10 x 100ms)
-        computeScore();
-        loopCounter = 0;
+    if (!isGameOver and !isGameWon)
+    {
+        if (loopCounter >= 20)
+        { // toutes les 1 seconde (10 x 100ms)
+            computeScore();
+            loopCounter = 0;
+        }
     }
 }
