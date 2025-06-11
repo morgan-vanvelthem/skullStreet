@@ -77,3 +77,4 @@ Barrel 1000 150
 
 Win 20 0
 
+PlayerSpawn 400 200
