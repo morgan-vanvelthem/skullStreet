@@ -280,16 +280,22 @@ void Game::nextLevel()
 
                 if (!nextMapPath.isEmpty())
                 {
+                    Player* oldPlayer = itsPlayer; // pour conserver les infos avant le passage niveau
+
                     resetEntities();
                     delete map;
                     map = new Map(nextMapPath);
 
+                    // création dynamique
                     itsEnemy = &(map->itsEnemys);
                     itsTraps = &(map->itsTraps);
                     itsObstacle = &(map->itsObstacles);
-
                     itsPlayer = (map->itsPlayer);
-                    itsPlayer->moveSpeed = 15;
+
+                    // Transfert des stats importantes
+                    itsPlayer->life = oldPlayer->life;
+                    itsPlayer->moveSpeed = oldPlayer->moveSpeed;
+                    itsPlayer->damage = oldPlayer->damage;
                     itsPlayer->HitBoxAtk = QRect(itsPlayer->playerCoordinates.coordinateX,itsPlayer->playerCoordinates.coordinateY,0,0);
                     itsPlayer->PLayerkey = false;
 
