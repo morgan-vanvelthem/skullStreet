@@ -168,7 +168,7 @@ void GUI::mousePressEvent(QMouseEvent *event) {
         case 3:
             if(game->itsPlayer->damage >=3)
             {
-                 game->itsPlayer->sprite.load(":/divers/perso/aveccasque/grand/aveccasque_grand_poing.png");
+                 game->itsPlayer->sprite.load(":/divers/perso/aveccasque/grand/aveccasque_grand_sword.png");
             }
             else
             {
@@ -178,7 +178,7 @@ void GUI::mousePressEvent(QMouseEvent *event) {
         case 2:
             if(game->itsPlayer->damage >=3)
             {
-                game->itsPlayer->sprite.load(":/divers/perso/sanscasque/grand/sanscasque_grand_poing.png");
+                game->itsPlayer->sprite.load(":/divers/perso/sanscasque/grand/sanscasque_grand_sword.png");
             }
             else {
                 game->itsPlayer->sprite.load(":/divers/perso/sanscasque/grand/sanscasque_grand_poing.png");}
