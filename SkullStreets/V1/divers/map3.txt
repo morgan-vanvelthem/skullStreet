@@ -120,12 +120,6 @@ Barrel 1750 100
 Barrel 1750 950
 Barrel 325 400
 
-Spike 1000 700
-Spike 1100 700
-Spike 1050 750
-Spike 1150 750
-Spike 1000 850
-
 Enemy1 950 200
 Enemy1 1150 200
 Enemy1 1350 250
