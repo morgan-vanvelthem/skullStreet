@@ -293,7 +293,7 @@ void GUI::drawEnemies(QPainter* painter)
             }
             else if (enemy->type == Boss)
             {
-                spriteSheet.load(":/divers/images/Carnoboss.png");
+                spriteSheet.load(":/divers/images/Spriteboss.png");
             }
             int frameWidth = enemy->width;
             int frameHeight = enemy->height;

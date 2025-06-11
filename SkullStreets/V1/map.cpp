@@ -96,7 +96,7 @@ void Map::initMapFromFile(const QString& filePath)
         }
         else if (id == "Boss")
         {
-            Enemy* e = new Enemy({x, y}, 80, 80, Boss);
+            Enemy* e = new Enemy({x, y}, 50, 50, Boss);
             e->damage = 3;
             e->life = 30;
             itsEnemys.push_back(e);
