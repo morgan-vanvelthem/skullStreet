@@ -85,38 +85,38 @@ void Map::initMapFromFile(const QString& filePath)
         else if (id == "Enemy1")
         {
             Enemy* e = new Enemy({x, y}, 16, 22, Enemy1);
-            itsEnemys.push_back(e);
+            itsEnemys->push_back(e);
             nbEnemys++;
         }
         else if (id == "Enemy2")
         {
             Enemy* e = new Enemy({x, y}, 60, 60, Enemy2);
-            itsEnemys.push_back(e);
+            itsEnemys->push_back(e);
             nbEnemys++;
         }
         else if (id == "Boss")
         {
             Enemy* e = new Enemy({x, y}, 100, 100, Boss);
-            itsEnemys.push_back(e);
+            itsEnemys->push_back(e);
             nbEnemys++;
         }
         // ----- TRAPS -----
         else if (id == "Spikes")
         {
             Trap* t = new Trap(x, y, 100, 100, Spikes, 1, 15);
-            itsTraps.push_back(t);
+            itsTraps->push_back(t);
             nbTrap++;
         }
         else if (id == "Flamethrower")
         {
             Trap* t = new Trap(x, y, 100, 100, Flamethrower, 1, 8);
-            itsTraps.push_back(t);
+            itsTraps->push_back(t);
             nbTrap++;
         }
         else if (id == "Trapdoor")
         {
             Trap* t = new Trap(x, y, 40, 40, Trapdoor, 20, 60);
-            itsTraps.push_back(t);
+            itsTraps->push_back(t);
             nbTrap++;
         }
         else if (id == "PlayerSpawn")

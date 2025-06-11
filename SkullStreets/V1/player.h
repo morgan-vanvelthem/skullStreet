@@ -38,7 +38,6 @@ public:
 
     void move(Direction direction, vector<Obstacle*> someObstacles);
     void attack(vector<Enemy*>* enemies);
-    void attackEnemy(Enemy *enemy);
     void updatePlayer(Enemy* enemy);
     void SpritePlayer(QPixmap sprite);
     void updateLives();

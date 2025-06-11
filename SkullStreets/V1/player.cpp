@@ -122,20 +122,17 @@ void Player::attack(std::vector<Enemy*>* enemies) {
         if (this->HitBoxAtk.intersects(enemy->getRect()))
         {  // getHitBox() doit retourner la hitbox de l'ennemi
             qDebug() << "Collision attaque";
-            attackEnemy(enemy);
+            enemy->life -= this->damage;
+            qDebug() << "Ennemi vie" << enemy->life;
+            if (enemy->life <= 0) {
+                enemy->life = 0;
+                enemy->isDead = true;
+                cout << "mort" << endl;
+            }
         }
     }
 }
 
-void Player::attackEnemy(Enemy* enemy) {
-    enemy->life -= this->damage;
-    qDebug() << "Ennemi vie" << enemy->life;
-    if (enemy->life <= 0) {
-        enemy->life = 0;
-        enemy->isDead = true;
-        cout << "mort" << endl;
-    }
-}
 
 void Player::updatePlayer(Enemy* enemy) {
     // Mise à jour de la position du rectangle selon les coordonnées (sprite complet)

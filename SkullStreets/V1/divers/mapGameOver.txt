@@ -1,4 +1,4 @@
-Wall 0 0
+zWall 0 0
 Wall 100 0
 Wall 200 0
 Wall 300 0
