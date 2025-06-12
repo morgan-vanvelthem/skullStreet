@@ -445,9 +445,10 @@ void GUI::drawTraps(QPainter* painter)
         }
         else if (trap->type == Spikes)
         {
+            QRect destS(trap->trapCoordinatesX, trap->trapCoordinatesY, 100, 100);
             QRect src(trap->currentFrameTrapS * frameWidth, 0, frameWidth, frameHeight);
-            QPixmap frame = trap->sprite.copy(src).scaled(dest.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(dest.topLeft(), frame);
+            QPixmap frame = trap->sprite.copy(src).scaled(destS.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(destS.topLeft(), frame);
         }
         else
         {
