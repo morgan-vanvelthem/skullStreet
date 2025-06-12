@@ -53,6 +53,7 @@ Game::Game(QObject *parent)
     itsObstacle = &(map->itsObstacles);
 
     itsPlayer = (map->itsPlayer);
+    itsPlayer->life = 20;
     itsPlayer->moveSpeed = 15;
     itsPlayer->PLayerkey = false;
     itsPlayer->HitBoxAtk = QRect(itsPlayer->playerCoordinates.coordinateX,itsPlayer->playerCoordinates.coordinateY,0,0);
