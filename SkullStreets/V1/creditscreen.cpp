@@ -4,6 +4,7 @@
 //================================================================================
 
 #include "creditscreen.h"
+#include "settingsmanager.h"
 #include <QMessageBox>
 #include <QApplication>
 #include <QPainter>
@@ -107,7 +108,11 @@ creditScreen::creditScreen(QWidget* parent)
     audioOutput = new QAudioOutput(this);
     player->setAudioOutput(audioOutput);
     player->setSource(QUrl("qrc:/divers/sfx/menuMusic.mp3"));
-    audioOutput->setVolume(0.5);
+
+    // Volume initial
+    int vol = SettingsManager::instance().volume();
+    audioOutput->setVolume(vol / 100.0);
+
     player->play();
 
     connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
@@ -117,7 +122,16 @@ creditScreen::creditScreen(QWidget* parent)
         }
     });
 
+    connect(&SettingsManager::instance(), &SettingsManager::volumeChanged,
+            this, &creditScreen::updateVolume);
+
     connect(menuButton, &QPushButton::clicked, this, &creditScreen::handleMenuClicked);
+}
+
+void creditScreen::updateVolume(int newVolume) {
+    if (audioOutput) {
+        audioOutput->setVolume(newVolume / 100.0);
+    }
 }
 
 void creditScreen::setupButtons() {

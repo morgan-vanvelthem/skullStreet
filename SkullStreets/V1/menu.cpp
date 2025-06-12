@@ -4,6 +4,7 @@
 //================================================================================
 
 #include "menu.h"
+#include "settingsmanager.h"
 #include <QMessageBox>
 #include <QApplication>
 #include <QPainter>
@@ -145,7 +146,10 @@ Menu::Menu(QWidget* parent)
     audioOutput = new QAudioOutput(this);
     player->setAudioOutput(audioOutput);
     player->setSource(QUrl("qrc:/divers/sfx/menuMusic.mp3"));
-    audioOutput->setVolume(0.5);
+
+    int vol = SettingsManager::instance().volume();
+    audioOutput->setVolume(vol / 100.0);
+
     player->play();
 
     connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
@@ -155,6 +159,9 @@ Menu::Menu(QWidget* parent)
         }
     });
 
+    connect(&SettingsManager::instance(), &SettingsManager::volumeChanged,
+            this, &Menu::updateVolume);
+
     connect(startButton, &QPushButton::clicked, this, &Menu::handleStartClicked);
     connect(quitButton, &QPushButton::clicked, this, &Menu::handleQuitClicked);
     connect(settingsButton, &QPushButton::clicked, this, &Menu::handleSettingsClicked);
@@ -163,6 +170,11 @@ Menu::Menu(QWidget* parent)
 
 }
 
+void Menu::updateVolume(int newVolume) {
+    if (audioOutput) {
+        audioOutput->setVolume(newVolume / 100.0);
+    }
+}
 
 
 void Menu::setupButtons() {

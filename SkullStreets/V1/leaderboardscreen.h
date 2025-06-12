@@ -54,6 +54,7 @@ public:
 public slots:
     void handleRegisterClicked();
     void handleMenuClicked();
+    void updateVolume(int newVolume);
 
 private:
     int score;

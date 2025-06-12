@@ -4,6 +4,7 @@
 //================================================================================
 
 #include "winscreen.h"
+#include "settingsmanager.h"
 #include <QMessageBox>
 #include <QApplication>
 #include <QPainter>
@@ -30,7 +31,6 @@ void ImageButton3::leaveEvent(QEvent* event) {
     setIcon(normalIcon);
     QPushButton::leaveEvent(event);
 }
-
 
 WinScreen::WinScreen(int finalScore, QWidget* parent)
     : QWidget(parent), score(finalScore)
@@ -92,7 +92,10 @@ WinScreen::WinScreen(int finalScore, QWidget* parent)
     audioOutput = new QAudioOutput(this);
     player->setAudioOutput(audioOutput);
     player->setSource(QUrl("qrc:/divers/sfx/winMusic.mp3"));
-    audioOutput->setVolume(0.5);
+
+    int vol = SettingsManager::instance().volume();
+    audioOutput->setVolume(vol / 100.0);
+
     player->play();
 
     connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
@@ -102,6 +105,9 @@ WinScreen::WinScreen(int finalScore, QWidget* parent)
         }
     });
 
+    connect(&SettingsManager::instance(), &SettingsManager::volumeChanged,
+            this, &WinScreen::updateVolume);
+
     connect(leaderboardButton, &QPushButton::clicked, this, &WinScreen::handleLeaderboardClicked);
     connect(menuButton, &QPushButton::clicked, this, &WinScreen::handleMenuClicked);
     connect(quitButton, &QPushButton::clicked, this, &WinScreen::handleQuitClicked);
@@ -109,6 +115,10 @@ WinScreen::WinScreen(int finalScore, QWidget* parent)
 
 }
 
+void WinScreen::updateVolume(int newVolume) {
+    if (audioOutput)
+        audioOutput->setVolume(newVolume / 100.0);
+}
 
 
 void WinScreen::setupButtons() {

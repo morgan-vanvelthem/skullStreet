@@ -4,6 +4,7 @@
 //================================================================================
 
 #include "leaderboardscreen.h"
+#include "settingsmanager.h"
 
 #include <QFile>
 #include <QTextStream>
@@ -93,8 +94,11 @@ leaderboardScreen::leaderboardScreen(int score, QWidget* parent)
     player = new QMediaPlayer(this);
     audioOutput = new QAudioOutput(this);
     player->setAudioOutput(audioOutput);
-    player->setSource(QUrl("qrc:/divers/sfx/menuMusic.mp3"));
-    audioOutput->setVolume(0.5);
+    player->setSource(QUrl("qrc:/divers/sfx/winMusic.mp3"));
+
+    int vol = SettingsManager::instance().volume();
+    audioOutput->setVolume(vol / 100.0);
+
     player->play();
 
     connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
@@ -104,8 +108,16 @@ leaderboardScreen::leaderboardScreen(int score, QWidget* parent)
         }
     });
 
+    connect(&SettingsManager::instance(), &SettingsManager::volumeChanged,
+            this, &leaderboardScreen::updateVolume);
+
     connect(menuButton, &QPushButton::clicked, this, &leaderboardScreen::handleMenuClicked);
     connect(registerButton, &QPushButton::clicked, this, &leaderboardScreen::handleRegisterClicked);
+}
+
+void leaderboardScreen::updateVolume(int newVolume) {
+    if (audioOutput)
+        audioOutput->setVolume(newVolume / 100.0);
 }
 
 void leaderboardScreen::setupButtons() {

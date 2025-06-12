@@ -33,10 +33,8 @@ class settingScreen: public QWidget {
 public:
     ImageButton5* volumeUpButton;
     ImageButton5* volumeDownButton;
+    ImageButton5* menuButton;
     QLabel* settingsImage;
-    QLabel* volumeTitle;
-    QLabel* volumeBar;
-    QLabel* volumePoint;
 
     explicit settingScreen(QWidget* parent = nullptr);
     ~settingScreen(); // Important pour arrêter la musique
@@ -44,12 +42,22 @@ public:
     void setupButtons();
     void paintEvent(QPaintEvent *event) override;
     void applyButtonStyle(QPushButton* button, const QString& iconPath);
+
+private:
+    int currentVolume = 50;
+    QLabel* volumeBar;
+    QLabel* volumePoint;
     QMediaPlayer* player;
     QAudioOutput* audioOutput;
+    void updateVolumePointPosition();
+
+
 
 public slots:
+    void handleVolumeUpClicked();
+    void handleVolumeDownClicked();
+    void updateVolume(int newVolume);
     void handleMenuClicked();
-    void handleQuitClicked();
 
 };
 

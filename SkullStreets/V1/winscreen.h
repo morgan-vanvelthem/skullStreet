@@ -54,6 +54,7 @@ public slots:
     void handleMenuClicked();
     void handleLeaderboardClicked();
     void handleQuitClicked();
+    void updateVolume(int newVolume);
 
 private:
     int score;

@@ -50,6 +50,8 @@ public:
 
 public slots:
     void handleMenuClicked();
+    void updateVolume(int newVolume);
+
 };
 
 #endif // CREDITSCREEN_H

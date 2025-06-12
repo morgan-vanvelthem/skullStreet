@@ -78,5 +78,9 @@
         <file>divers/names/NaitBrahimBayane.png</file>
         <file>divers/names/VanvelthemMorgan.png</file>
         <file>divers/names/ZidaneSalim.png</file>
+        <file>divers/settings/VolumeBar.png</file>
+        <file>divers/settings/VolumeDownHolding.png</file>
+        <file>divers/settings/VolumePoint.png</file>
+        <file>divers/settings/VolumeUpHolding.png</file>
     </qresource>
 </RCC>
