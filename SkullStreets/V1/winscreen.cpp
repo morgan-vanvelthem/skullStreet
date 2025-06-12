@@ -37,15 +37,13 @@ WinScreen::WinScreen(QWidget* parent)
 {
     QVBoxLayout* layout = new QVBoxLayout(this);
 
-
-    // Création et ajout du titre (image)
-    gameOverImage = new QLabel(this);
+    winnerImage = new QLabel(this);
     QPixmap pixmap(":/divers/gameOverWin/YouWin.png");
-    gameOverImage->setPixmap(pixmap);
-    gameOverImage->setAlignment(Qt::AlignCenter);
-    gameOverImage->adjustSize();
+    winnerImage->setPixmap(pixmap);
+    winnerImage->setAlignment(Qt::AlignCenter);
+    winnerImage->adjustSize();
 
-    layout->addWidget(gameOverImage, 0, Qt::AlignHCenter);
+    layout->addWidget(winnerImage, 0, Qt::AlignHCenter);
 
     // Création des boutons custom
     leaderboardButton = new ImageButton3(this);
@@ -124,7 +122,7 @@ void WinScreen::setupButtons() {
 void WinScreen::applyButtonStyle(QPushButton* button, const QString& iconPath) {
     QIcon icon(iconPath);
     button->setIcon(icon);
-    button->setIconSize(QSize(400, 200));
+    button->setIconSize(this->size());
     button->setFlat(true);
 
     button->setStyleSheet(R"(
@@ -137,7 +135,6 @@ void WinScreen::handleMenuClicked() {
     if (player) {
         player->stop();
     }
-
     this->close();
     Menu *menu = new Menu();
     menu->show();
@@ -147,8 +144,9 @@ void WinScreen::handleMenuClicked() {
 void WinScreen::paintEvent(QPaintEvent* event) {
     QWidget::paintEvent(event);
     QPainter painter(this);
-    QPixmap background(":/divers/gameOverWin/WinBackground.png");
-    painter.drawPixmap(rect(), background);
+    QPixmap background(":/divers/backgrounds/WinBackground.png");
+    painter.drawPixmap(this->rect(), background.scaled(this->size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation));
+
 }
 
 

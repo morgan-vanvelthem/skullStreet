@@ -19,7 +19,6 @@
 #include <game.h>
 #include <gui.h>
 #include <map.h>
-#include <level.h>
 
 // ----------- ImageButton : QPushButton personnalisé avec changement d'icône au hover --------------
 class ImageButton : public QPushButton {
@@ -50,6 +49,7 @@ public:
     ImageButton* startButton;
     ImageButton* quitButton;
     ImageButton* creditsButton;
+    ImageButton* settingsButton;
     QLabel* titleImage;
 
     void setupButtons();

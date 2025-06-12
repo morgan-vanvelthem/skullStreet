@@ -58,11 +58,11 @@ void GUI::paintEvent(QPaintEvent *event)
     if (translateY > game->itsLevelBottom - 2 * halfHeight)
         translateY = game->itsLevelBottom - 2 * halfHeight;
 
-    // 📦 APPLIQUE LE ZOOM + DEPLACEMENT
+    // APPLIQUE LE ZOOM + DEPLACEMENT
     painter.translate(-translateX * zoomFactor, -translateY * zoomFactor);
     painter.scale(zoomFactor, zoomFactor);
 
-    QPixmap background(":/divers/screenTitle/background_sol.png");
+    QPixmap background(":/divers/backgrounds/background_sol.png");
 
     // Réduit la taille du fond par 4
     // QPixmap scaledBackground = background.scaled(
@@ -79,7 +79,7 @@ void GUI::paintEvent(QPaintEvent *event)
         }
     }
 
-    // 🕹️ DESSIN DE LA SCÈNE
+    // DESSIN DE LA SCÈNE
     drawObstacles(&painter);
 
     drawTraps(&painter);
@@ -90,7 +90,7 @@ void GUI::paintEvent(QPaintEvent *event)
     drawPlayer(&painter);
     painter.restore();
 
-    // 🧾 HUD (sans zoom)
+    // HUD (sans zoom)
     drawLevel(&painter);
     drawHealthPlayer(&painter);
     drawPlayerScore(&painter);

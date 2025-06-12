@@ -79,7 +79,7 @@ GameOver::GameOver(QWidget* parent)
 
     setLayout(layout);
     setStyleSheet("background: transparent;");
-    show(); // test avec show() au lieu de showFullScreen()
+    showFullScreen(); // test avec show() au lieu de showFullScreen()
 
     player = new QMediaPlayer(this);
     audioOutput = new QAudioOutput(this);
@@ -140,7 +140,7 @@ void GameOver::handleMenuClicked() {
 void GameOver::paintEvent(QPaintEvent* event) {
     QWidget::paintEvent(event);
     QPainter painter(this);
-    QPixmap background(":/divers/gameOverWin/LoseBackground.png");
+    QPixmap background(":/divers/backgrounds/LoseBackground.png");
     painter.drawPixmap(rect(), background);
 }
 

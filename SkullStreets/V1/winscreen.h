@@ -11,7 +11,6 @@
 #include <game.h>
 #include <gui.h>
 #include <map.h>
-#include <level.h>
 #include <menu.h>
 
 
@@ -39,7 +38,7 @@ public:
     ImageButton3* leaderboardButton;
     ImageButton3* menuButton;
     ImageButton3* quitButton;
-    QLabel* gameOverImage;
+    QLabel* winnerImage;
 
     explicit WinScreen(QWidget* parent = nullptr);
     ~WinScreen(); // Important pour arrêter la musique
