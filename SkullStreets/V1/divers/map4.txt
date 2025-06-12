@@ -17,6 +17,17 @@ Wall 1500 0
 Wall 1600 0
 Wall 1700 0
 Wall 1800 0
+Wall 1900 0
+Wall 2000 0
+Wall 2100 0
+Wall 2200 0
+Wall 2300 0
+Wall 2400 0
+Wall 2500 0
+Wall 2600 0
+Wall 2700 0
+Wall 2800 0
+Wall 2900 0
 
 Wall 0 1700
 Wall 100 1700
@@ -30,13 +41,6 @@ Wall 800 1700
 Wall 900 1700
 Wall 1000 1700
 Wall 1100 1700
-Wall 1200 1700
-Wall 1300 1700
-Wall 1400 1700
-Wall 1500 1700
-Wall 1600 1700
-Wall 1700 1700
-Wall 1800 1700
 
 Wall 0 100
 Wall 0 200
@@ -53,7 +57,6 @@ Wall 0 1200
 Wall 0 1300
 Wall 0 1400
 
-Wall 200 200
 Wall 300 200
 Wall 400 200
 Wall 500 200
@@ -63,6 +66,69 @@ Wall 800 200
 Wall 900 200
 Wall 1000 200
 Wall 1100 200
+Wall 1200 200
+Wall 1300 200
+Wall 1400 200
+Wall 1500 200
+
+Wall 1500 300
+Wall 1500 400
+Wall 1500 500
+Wall 1500 600
+
+Wall 1800 300
+Wall 1800 400
+Wall 1800 500
+Wall 1800 600
+
+Wall 1300 700
+Wall 1400 700
+Wall 1500 700
+
+Wall 1800 700
+Wall 1900 700
+Wall 2000 700
+
+Wall 1800 200
+Wall 1900 200
+Wall 2000 200
+Wall 2100 200
+Wall 2200 200
+
+Wall 2200 300
+Wall 2200 400
+Wall 2200 500
+Wall 2200 600
+Wall 2200 700
+Wall 2200 800
+
+Wall 1200 900
+Wall 1300 900
+Wall 1400 900
+Wall 1500 900
+Wall 1600 900
+Wall 1700 900
+Wall 1800 900
+Wall 1900 900
+Wall 2000 900
+Wall 2100 900
+Wall 2200 900
+
+Wall 2300 900
+Wall 2400 900
+Wall 2500 900
+Wall 2600 900
+Wall 2700 900
+Wall 2800 900
+Wall 2900 900
+
+Wall 2900 100
+Wall 2900 200
+Wall 2900 300
+Wall 2900 500
+Wall 2900 600
+Wall 2900 700
+Wall 2900 800
 
 Wall 300 400
 Wall 400 400
@@ -109,6 +175,8 @@ Wall 1100 1400
 Wall 1100 1500
 Wall 1100 1600
 
-Door 1800 400
+Barrel 450 1225
 
-PlayerSpawn 100 900
+Door 2900 400
+
+PlayerSpawn 100 1500

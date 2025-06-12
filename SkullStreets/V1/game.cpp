@@ -19,7 +19,7 @@ Game::Game(QObject *parent)
 
     itsTimer(new QTimer(this)),
     currentLevel(0),
-    itsLevelWidth(2000),
+    itsLevelWidth(3000),
     itsLevelBottom(2000),
     itsPlayerScore(300),
     itsPlayer(nullptr),
