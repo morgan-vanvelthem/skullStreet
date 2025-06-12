@@ -56,6 +56,7 @@ Game::Game(QObject *parent)
     itsPlayer->moveSpeed = 15;
     itsPlayer->PLayerkey = false;
     itsPlayer->HitBoxAtk = QRect(itsPlayer->playerCoordinates.coordinateX,itsPlayer->playerCoordinates.coordinateY,0,0);
+    itsPlayer->ScoreDeadEnemy = 0;
 
 
 
@@ -341,6 +342,8 @@ void Game::computeScore()
 
 void Game::gameLoop()
 {
+    itsPlayerScore += itsPlayer->ScoreDeadEnemy;
+    itsPlayer->ScoreDeadEnemy = 0;
     if (currentLevel == 5 && itsEnemy && itsObstacle)
     {
         for (Enemy *enemy : *itsEnemy)

@@ -33,6 +33,7 @@ public:
     bool swordGiven = false;
     Direction direction;
     QRect hitbox;      // Hitbox réduite pour collision
+    int ScoreDeadEnemy = 0;
 
     int marginLeft;    // Marges pour réduire la hitbox
     int marginRight;

@@ -132,6 +132,22 @@ void Player::attack(std::vector<Enemy*>* enemies) {
 
             if (enemy->life <= 0) {
                 enemy->life = 0;
+                switch (enemy->type) {
+                case EnemyType::Boss:
+                    ScoreDeadEnemy = 20;
+                    break;
+                case EnemyType::Enemy1:
+                    ScoreDeadEnemy = 1;
+                    break;
+                case EnemyType::Enemy2:
+                    ScoreDeadEnemy = 5;
+                    break;
+                case EnemyType::Enemy3:
+                    ScoreDeadEnemy = 10;
+                    break;
+                default:
+                    break;
+                }
                 enemy->isDead = true;
                 qDebug() << "Ennemi mort";
             }
