@@ -28,6 +28,9 @@ public:
     int width;
     int height;
     bool PLayerkey = false;
+    bool helmetGiven = false;
+    bool speedGiven = false;
+    bool swordGiven = false;
     Direction direction;
     QRect hitbox;      // Hitbox réduite pour collision
 

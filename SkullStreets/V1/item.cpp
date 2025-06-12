@@ -6,6 +6,7 @@
 #include "player.h"
 #include <iostream>
 #include <qdebug.h>
+
 using namespace std;
 
 #include "item.h"
@@ -54,6 +55,7 @@ void Item::use(Player& player) {
             player.damage += damage;
             cout << "You have gained " << damage << " point of damage from the sword. You now have "
                  << player.damage << " points of damage." << endl;
+            //player.game->swordGiven = true;
         }
         else
         {
@@ -70,6 +72,8 @@ void Item::use(Player& player) {
                 player.moveSpeed = 25;  // Limite la vitesse à 3.0
             }
             cout << "You got faster! Your new speed is " << player.moveSpeed << endl;
+            //player.game->speedGiven = true;
+
         } else {
             cout << "Your speed is already at maximum." << endl;
         }
@@ -79,6 +83,7 @@ void Item::use(Player& player) {
         damage = 0;
         moveSpeed = 0;
         cout << "You used the key" << endl;
+        //player.game->keyGiven = true;
         break;
     }
 
@@ -90,6 +95,14 @@ void Item::CollisionPlayer(Player& player) {
         if(type == ItemType::Key)
         {
             player.PLayerkey = true;
+        }
+        else if(type == ItemType::Sword)
+        {
+            player.swordGiven = true;
+        }
+        else if(type == ItemType::SpeedBuff)
+        {
+            player.speedGiven = true;
         }
         this->use(player);
         // Marque l'item comme "utilisé" pour suppression

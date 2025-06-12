@@ -81,19 +81,19 @@ GameOver::GameOver(QWidget* parent)
     setStyleSheet("background: transparent;");
     show(); // test avec show() au lieu de showFullScreen()
 
-    player = new QMediaPlayer(this);
-    audioOutput = new QAudioOutput(this);
-    player->setAudioOutput(audioOutput);
-    player->setSource(QUrl("qrc:/divers/sfx/gameOverMusic.mp3"));
-    audioOutput->setVolume(0.5);
-    player->play();
+    // player = new QMediaPlayer(this);
+    // audioOutput = new QAudioOutput(this);
+    // player->setAudioOutput(audioOutput);
+    // player->setSource(QUrl("qrc:/divers/sfx/gameOverMusic.mp3"));
+    // audioOutput->setVolume(0.5);
+    // player->play();
 
-    connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
-        if (status == QMediaPlayer::EndOfMedia) {
-            player->setPosition(0);
-            player->play();
-        }
-    });
+    // connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
+    //     if (status == QMediaPlayer::EndOfMedia) {
+    //         player->setPosition(0);
+    //         player->play();
+    //     }
+    // });
 
     connect(menuButton, &QPushButton::clicked, this, &GameOver::handleMenuClicked);
     connect(quitButton, &QPushButton::clicked, this, &GameOver::handleQuitClicked);

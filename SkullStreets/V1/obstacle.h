@@ -16,6 +16,7 @@ class Obstacle {
 public:
     QRect obstacle;
     QPixmap sprite;
+    ItemType contenu = None;
     int obstacleCoordinatesX;
     int obstacleCoordinatesY;
     ObstacleType itsType;
