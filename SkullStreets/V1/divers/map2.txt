@@ -17,10 +17,6 @@ Wall 1500 0
 Wall 1600 0
 Wall 1700 0
 Wall 1800 0
-Wall 1900 0
-Wall 2000 0
-Wall 2100 0
-Wall 2200 0
 
 Wall 0 1000
 Wall 100 1000
@@ -69,9 +65,6 @@ Wall 600 400
 Wall 700 400
 Wall 800 400
 
-Spikes 200 400
-Spikes 200 450
-
 Wall 100 700
 Wall 200 700
 Wall 300 700
@@ -79,9 +72,6 @@ Wall 400 700
 Wall 500 700
 Wall 600 700
 Wall 700 700
-
-Spikes 600 300
-Spikes 400 200
 
 Wall 900 100
 Wall 900 300
@@ -91,10 +81,6 @@ Wall 900 600
 Wall 900 700
 Wall 900 800
 Wall 900 900
-
-Spikes 600 900
-
-Spikes 1200 900
 
 Wall 1300 300
 Wall 1400 300
@@ -111,28 +97,49 @@ Wall 1700 700
 Wall 1400 400
 Wall 1400 600
 
-Door 1800 800
+Spikes 200 400
+Spikes 200 450
+
+Spikes 800 700
+Spikes 800 750
+
+Spikes 600 300
+Spikes 400 200
+
+Spikes 600 900
+
+Spikes 1200 900
+
+Spikes 1000 300
+Spikes 1200 350
+
+Spikes 1000 700
+Spikes 1100 750
+
+Spikes 1200 200
 
 Barrel 100 100 Helmet
 Barrel 100 875 Sword
-Barrel 1750 175 SpeedBuff
+Barrel 1750 175 Helmet
 Barrel 1750 525 Key
 
+Enemy1 400 125
+Enemy1 725 300
 
-Enemy1 725 225
-Enemy1 625 525
-Enemy1 625 625
-Enemy1 250 825
-Enemy1 250 925
-Enemy2 1325 425
-Enemy2 1325 625
+Enemy1 625 540
+Enemy1 625 640
+
+Enemy2 250 840
+Enemy2 250 940
+
+Enemy2 1525 440
+Enemy2 1725 640
+
 Enemy1 1325 175
-Enemy1 1525 825
-Enemy1 1525 925
 
-Flamethrower 800 700
+Enemy1 1225 840
+Enemy1 1625 940
+
+Door 1800 800
 
 PlayerSpawn 100 575
-
-
-Spikes 1200 200

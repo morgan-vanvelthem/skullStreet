@@ -94,13 +94,13 @@ FlamethrowerRight 1500 500
 
 Barrel 550 600 Helmet
 Barrel 325 450 Key
-Barrel 1300 100 SpeedBuff
+Barrel 1750 100 SpeedBuff
 
-Enemy1 250 250
-Enemy1 1700 650
+Enemy1 325 300
+Enemy1 1000 350
+Enemy1 850 350
+Enemy1 1400 675
 Enemy1 1700 850
-Enemy1 1000 250
-Enemy1 850 250
 
 Door 1800 700
 
