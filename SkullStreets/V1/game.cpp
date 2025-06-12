@@ -280,6 +280,10 @@ void Game::nextLevel()
                 else if (currentMapPath == ":/divers/map2.txt")
                     nextMapPath = ":/divers/map3.txt";
                 else if (currentMapPath == ":/divers/map3.txt")
+                    nextMapPath = ":/divers/map4.txt";
+                else if (currentMapPath == ":/divers/map4.txt")
+                    nextMapPath = ":/divers/map5.txt";
+                else if (currentMapPath == ":/divers/map5.txt")
                 {
                     for (Enemy* enemy : *itsEnemy)
                     {
