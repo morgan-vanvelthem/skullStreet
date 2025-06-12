@@ -17,11 +17,15 @@
 #include <QDialog>
 #include <QPainter>
 #include <QUrl>
+#include <QCoreApplication>
+#include <QVBoxLayout>
+#include <QDir>
+#include <QLabel>
+#include <QPushButton>
 
 #include <algorithm>
 
-
-
+//========== ImageButton4 ==========//
 ImageButton4::ImageButton4(QWidget* parent)
     : QPushButton(parent)
 {}
@@ -30,7 +34,7 @@ void ImageButton4::setIcons(const QString& normalPath, const QString& hoverPath)
     normalIcon = QIcon(normalPath);
     hoverIcon = QIcon(hoverPath);
     setIcon(normalIcon);
-    setIconSize(QSize(400, 200)); // adapte selon la taille voulue
+    setIconSize(QSize(400, 200));
 }
 
 void ImageButton4::enterEvent(QEnterEvent* event) {
@@ -43,53 +47,45 @@ void ImageButton4::leaveEvent(QEvent* event) {
     QPushButton::leaveEvent(event);
 }
 
-
+//========== leaderboardScreen ==========//
 leaderboardScreen::leaderboardScreen(int score, QWidget* parent)
     : QWidget(parent), score(score)
 {
     QVBoxLayout* layout = new QVBoxLayout(this);
 
-
-    // Création et ajout du titre (image)
     leaderboardImage = new QLabel(this);
     QPixmap pixmap(":/divers/screenTitle/LeaderboardTitle.png");
     leaderboardImage->setPixmap(pixmap);
     leaderboardImage->setAlignment(Qt::AlignCenter);
     leaderboardImage->adjustSize();
-
     layout->addWidget(leaderboardImage, 0, Qt::AlignHCenter);
 
-    // Création des boutons custom
     menuButton = new ImageButton4(this);
     registerButton = new ImageButton4(this);
 
-    // Définir les icônes normal et hover
     menuButton->setIcons(":/divers/screenTitle/MenuButton.png", ":/divers/screenTitle/MenuHolding.png");
     registerButton->setIcons(":/divers/screenTitle/RegisterButton.png", ":/divers/screenTitle/RegisterHolding.png");
 
-    // Fixer la taille des boutons
     menuButton->setFixedSize(170, 90);
     registerButton->setFixedSize(350, 90);
 
-    // Boutons centrés horizontalement
-    QHBoxLayout* menuButtonLayout = new QHBoxLayout();
-    menuButtonLayout->addStretch();
-    menuButtonLayout->addWidget(menuButton);
-    menuButtonLayout->addStretch();
+    QHBoxLayout* registerLayout = new QHBoxLayout();
+    registerLayout->addStretch();
+    registerLayout->addWidget(registerButton);
+    registerLayout->addStretch();
 
-    QHBoxLayout* registerButtonLayout = new QHBoxLayout();
-    registerButtonLayout->addStretch();
-    registerButtonLayout->addWidget(registerButton);
-    registerButtonLayout->addStretch();
+    QHBoxLayout* menuLayout = new QHBoxLayout();
+    menuLayout->addStretch();
+    menuLayout->addWidget(menuButton);
+    menuLayout->addStretch();
 
-    layout->addLayout(registerButtonLayout);
-    layout->addLayout(menuButtonLayout);
+    layout->addLayout(registerLayout);
+    layout->addLayout(menuLayout);
 
     layout->setAlignment(Qt::AlignCenter);
-
     setLayout(layout);
     setStyleSheet("background: transparent;");
-    showFullScreen(); // test avec show() au lieu de showFullScreen()
+    showFullScreen();
 
     player = new QMediaPlayer(this);
     audioOutput = new QAudioOutput(this);
@@ -120,38 +116,22 @@ void leaderboardScreen::updateVolume(int newVolume) {
         audioOutput->setVolume(newVolume / 100.0);
 }
 
-void leaderboardScreen::setupButtons() {
-    // Appliquer une image à chaque bouton
-    applyButtonStyle(menuButton, ":/divers/screenTitle/PlayButton.png");   // Remplace avec ton chemin
-    applyButtonStyle(registerButton, ":/divers/screenTitle/LeaveButton.png");     // Remplace avec ton chemin
-
-    menuButton->setFixedSize(160, 85);
-    registerButton->setFixedSize(185, 85);
-}
-
 void leaderboardScreen::applyButtonStyle(QPushButton* button, const QString& iconPath) {
     QIcon icon(iconPath);
     button->setIcon(icon);
     button->setIconSize(QSize(400, 200));
     button->setFlat(true);
-
-    button->setStyleSheet(R"(
-        QPushButton { background-color: transparent; }
-    )");
+    button->setStyleSheet("QPushButton { background-color: transparent; }");
 }
-
-
-
 
 void leaderboardScreen::handleMenuClicked() {
-    if (player) {
+    if (player)
         player->stop();
-    }
+
     this->close();
-    Menu *menu = new Menu();
+    Menu* menu = new Menu();
     menu->show();
 }
-
 
 void leaderboardScreen::paintEvent(QPaintEvent* event) {
     QWidget::paintEvent(event);
@@ -161,6 +141,7 @@ void leaderboardScreen::paintEvent(QPaintEvent* event) {
 }
 
 
+#include <QDebug> // ajoute en haut
 
 void leaderboardScreen::handleRegisterClicked() {
     QDialog* dialog = new QDialog(this);
@@ -168,8 +149,10 @@ void leaderboardScreen::handleRegisterClicked() {
     dialog->setModal(true);
     dialog->setFixedSize(300, 200);
 
-    QLabel* scoreLabel = new QLabel(QString("Your score : %1").arg(score), dialog);
-    QLabel* pseudoLabel = new QLabel("Enter your username :", dialog);
+    dialog->setStyleSheet("background-color: white;");
+
+    QLabel* scoreLabel = new QLabel(QString("Your score: %1").arg(score), dialog);
+    QLabel* pseudoLabel = new QLabel("Enter your username:", dialog);
     QLineEdit* lineEdit = new QLineEdit(dialog);
     QPushButton* validateButton = new QPushButton("Confirm", dialog);
 
@@ -183,56 +166,69 @@ void leaderboardScreen::handleRegisterClicked() {
     connect(validateButton, &QPushButton::clicked, dialog, [=]() {
         QString pseudo = lineEdit->text().trimmed();
         if (pseudo.isEmpty()) {
-            QMessageBox::warning(dialog, "Error", "Enter an username");
+            QMessageBox::warning(dialog, "Error", "Enter a username");
             return;
         }
 
-        QFile file("leaderboard.txt");
-        if (!file.open(QIODevice::ReadWrite | QIODevice::Text)) {
-            QMessageBox::warning(dialog, "Error", "Unable to open leaderboard.txt");
-            return;
-        }
 
-        QTextStream in(&file);
+        QString filePath = "C:/Users/admin/skullstreetsv2/SkullStreets/V1/divers/leaderboard.txt";
+        qDebug() << "Leaderboard file path:" << filePath;
+
+        QFile file(filePath);
         QList<QPair<QString, int>> entries;
 
-        // Lecture de toutes les lignes
-        while (!in.atEnd()) {
-            QString line = in.readLine();
-            QStringList parts = line.split(',');
-            if (parts.size() == 2) {
-                QString name = parts[0].trimmed();
-                int sc = parts[1].trimmed().toInt();
-                entries.append(qMakePair(name, sc));
+        // Lire les scores existants
+        if (file.exists()) {
+            if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+                QMessageBox::warning(dialog, "Error", "Unable to open leaderboard.txt for reading");
+                return;
             }
+            QTextStream in(&file);
+            while (!in.atEnd()) {
+                QString line = in.readLine();
+                QStringList parts = line.split(',');
+                if (parts.size() == 2) {
+                    QString name = parts[0].trimmed();
+                    int sc = parts[1].trimmed().toInt();
+                    entries.append(qMakePair(name, sc));
+                }
+            }
+            file.close();
         }
 
-        // Ajout de la nouvelle entrée
+        // Ajouter le nouveau score
         entries.append(qMakePair(pseudo, score));
 
-        // Tri décroissant
-        std::sort(entries.begin(), entries.end(), [](const auto &a, const auto &b) {
+        // Trier les scores décroissants
+        std::sort(entries.begin(), entries.end(), [](const QPair<QString,int> &a, const QPair<QString,int> &b) {
             return a.second > b.second;
         });
 
-        // Repositionne au début et vide le fichier
-        file.seek(0);
-        file.resize(0);
-
-        QTextStream out(&file);
-        for (const auto &entry : entries) {
-            out << entry.first << ", " << entry.second << "\n";
+        // Ouvrir le fichier en écriture (écrase le fichier)
+        if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
+            QMessageBox::warning(dialog, "Error", "Unable to open leaderboard.txt for writing");
+            return;
         }
 
+        // Réécrire tout le fichier trié
+        QTextStream out(&file);
+        for (const auto& entry : entries) {
+            out << entry.first << ", " << entry.second << "\n";
+        }
+        out.flush();
         file.close();
+
+        qDebug() << "Leaderboard updated with:" << pseudo << score;
+
         dialog->accept();
     });
-};
 
-
+    dialog->exec();
+}
 
 
 
 leaderboardScreen::~leaderboardScreen() {
-    if (player) player->stop();
+    if (player)
+        player->stop();
 }

@@ -85,5 +85,6 @@
         <file>divers/settings/VolumePoint.png</file>
         <file>divers/settings/VolumeUpHolding.png</file>
         <file>divers/images/invisbleWall.png</file>
+        <file>divers/leaderboard.txt</file>
     </qresource>
 </RCC>

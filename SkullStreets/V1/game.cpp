@@ -282,15 +282,15 @@ void Game::nextLevel()
                 QString currentMapPath = map->getMapPath();
                 QString nextMapPath;
 
-                if (currentMapPath == ":/divers/map1.txt")
-                    nextMapPath = ":/divers/map2.txt";
-                else if (currentMapPath == ":/divers/map2.txt")
-                    nextMapPath = ":/divers/map3.txt";
-                else if (currentMapPath == ":/divers/map3.txt")
-                    nextMapPath = ":/divers/map4.txt";
-                else if (currentMapPath == ":/divers/map4.txt")
-                    nextMapPath = ":/divers/map5.txt";
-                else if (currentMapPath == ":/divers/map5.txt")
+                // if (currentMapPath == ":/divers/map1.txt")
+                //     nextMapPath = ":/divers/map2.txt";
+                // else if (currentMapPath == ":/divers/map2.txt")
+                //     nextMapPath = ":/divers/map3.txt";
+                // else if (currentMapPath == ":/divers/map3.txt")
+                //     nextMapPath = ":/divers/map4.txt";
+                // else if (currentMapPath == ":/divers/map4.txt")
+                //     nextMapPath = ":/divers/map5.txt";
+                /*else*/ if (currentMapPath == ":/divers/map1.txt")
                 {
                     nextMapPath = ":/divers/mapWin.txt";
                     if (gui && !gui->gameOverShown) {
