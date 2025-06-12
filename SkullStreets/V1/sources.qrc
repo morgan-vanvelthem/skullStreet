@@ -62,5 +62,7 @@
         <file>divers/screenTitle/SettingsHolding.png</file>
         <file>divers/gameOverWin/WinBackground.png</file>
         <file>divers/sfx/winMusic.mp3</file>
+        <file>divers/images/skeleton2.png</file>
+        <file>divers/images/skeleton3.png</file>
     </qresource>
 </RCC>

@@ -90,7 +90,13 @@ void Map::initMapFromFile(const QString& filePath)
         }
         else if (id == "Enemy2")
         {
-            Enemy* e = new Enemy({x, y}, 60, 60, Enemy2);
+            Enemy* e = new Enemy({x, y}, 16, 22, Enemy2);
+            itsEnemys.push_back(e);
+            nbEnemys++;
+        }
+        else if (id == "Enemy3")
+        {
+            Enemy* e = new Enemy({x, y}, 16, 22, Enemy3);
             itsEnemys.push_back(e);
             nbEnemys++;
         }
@@ -105,7 +111,7 @@ void Map::initMapFromFile(const QString& filePath)
         // ----- TRAPS -----
         else if (id == "Spikes")
         {
-            Trap* t = new Trap(x, y, 100, 100, Spikes, 1, 15);
+            Trap* t = new Trap(x, y, 30, 40, Spikes, 1, 15);
             itsTraps.push_back(t);
             nbTrap++;
         }

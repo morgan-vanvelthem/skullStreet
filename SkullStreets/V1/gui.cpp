@@ -301,6 +301,14 @@ void GUI::drawEnemies(QPainter* painter)
             {
                 spriteSheet.load(":/divers/images/skeleton.png");
             }
+            else if (enemy->type == Enemy2)
+            {
+                spriteSheet.load(":/divers/images/skeleton2.png");
+            }
+            else if (enemy->type == Enemy3)
+            {
+                spriteSheet.load(":/divers/images/skeleton3.png");
+            }
             else if (enemy->type == Boss)
             {
                 spriteSheet.load(":/divers/images/Spriteboss.png");
@@ -415,9 +423,10 @@ void GUI::drawTraps(QPainter* painter)
         }
         else if (trap->type == Spikes)
         {
+            QRect destS(trap->trapCoordinatesX, trap->trapCoordinatesY, 100, 100);
             QRect src(trap->currentFrameTrapS * frameWidth, 0, frameWidth, frameHeight);
-            QPixmap frame = trap->sprite.copy(src).scaled(dest.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(dest.topLeft(), frame);
+            QPixmap frame = trap->sprite.copy(src).scaled(destS.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(destS.topLeft(), frame);
         }
         else
         {
