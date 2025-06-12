@@ -54,7 +54,7 @@ Game::Game(QObject *parent)
 
     itsPlayer = (map->itsPlayer);
     itsPlayer->life = 20;
-    itsPlayer->moveSpeed = 15;
+    itsPlayer->moveSpeed = 9;
     itsPlayer->PLayerkey = false;
     itsPlayer->HitBoxAtk = QRect(itsPlayer->playerCoordinates.coordinateX,itsPlayer->playerCoordinates.coordinateY,0,0);
     itsPlayer->ScoreDeadEnemy = 0;

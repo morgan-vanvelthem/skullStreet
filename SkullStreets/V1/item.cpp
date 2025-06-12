@@ -65,7 +65,7 @@ void Item::use(Player& player) {
     case ItemType::SpeedBuff:
         health = 0;
         damage = 0;
-        moveSpeed = 5;
+        moveSpeed = 2;
         if (player.moveSpeed < 25) {
             player.moveSpeed += moveSpeed;
             if (player.moveSpeed > 25) {
