@@ -46,7 +46,7 @@ Game::Game(QObject *parent)
     itsEnemy = new std::vector<Enemy *>();
 
 
-    map = new Map(":/divers/map1.txt");
+    map = new Map(":/divers/map3.txt");
     itsEnemy = &(map->itsEnemys);
     itsTraps = &(map->itsTraps);
     itsObstacle = &(map->itsObstacles);

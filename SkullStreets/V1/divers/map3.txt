@@ -76,17 +76,6 @@ Wall 1200 600
 Wall 1300 600
 Wall 1400 600
 
-Spikes 900 500
-Spikes 1000 550
-Spikes 1200 550
-Spikes 1200 500
-Spikes 1300 500
-
-
-Spikes 1200 700
-Spikes 1200 750
-
-
 Wall 1400 500
 Wall 1400 400
 Wall 1400 300
@@ -112,6 +101,41 @@ Wall 1400 800
 Wall 1400 900
 
 Wall 1000 800
+
+FlamethrowerLeft 700 400
+FlamethrowerLeft 700 500
+
+FlamethrowerRight 1300 400
+FlamethrowerRight 1300 500
+
+FlamethrowerLeft 1100 800
+FlamethrowerRight 900 800
+FlamethrowerDown 1000 700
+FlamethrowerUp 1000 900
+
+Spikes 900 500
+Spikes 1000 500
+Spikes 1100 500
+Spikes 900 550
+Spikes 1000 550
+Spikes 1100 550
+
+Spikes 1500 300
+Spikes 1500 350
+
+Spikes 1500 600
+Spikes 1500 650
+
+Spikes 1400 700
+Spikes 1400 750
+
+Spikes 700 700
+Spikes 1300 900
+
+Spikes 100 850
+Spikes 200 850
+Spikes 400 850
+Spikes 500 850
 
 Door 1800 400
 
