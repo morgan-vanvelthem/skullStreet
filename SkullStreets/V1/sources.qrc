@@ -58,5 +58,7 @@
         <file>divers/perso/sanscasque/grand/sanscasque_grand_sword.png</file>
         <file>divers/map4.txt</file>
         <file>divers/map5.txt</file>
+        <file>divers/images/skeleton2.png</file>
+        <file>divers/images/skeleton3.png</file>
     </qresource>
 </RCC>

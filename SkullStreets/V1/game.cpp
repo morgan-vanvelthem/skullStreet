@@ -20,7 +20,7 @@ Game::Game(QObject *parent)
     itsTimer(new QTimer(this)),
     currentLevel(0),
     itsLevelWidth(3000),
-    itsLevelBottom(2000),
+    itsLevelBottom(1800),
     itsPlayerScore(300),
     itsPlayer(nullptr),
     itsEnemy(nullptr),
@@ -46,7 +46,7 @@ Game::Game(QObject *parent)
     itsEnemy = new std::vector<Enemy *>();
 
 
-    map = new Map(":/divers/map4.txt"); // initial map
+    map = new Map(":/divers/map1.txt"); // initial map
     itsEnemy = &(map->itsEnemys);
     itsTraps = &(map->itsTraps);
     itsObstacle = &(map->itsObstacles);
@@ -61,11 +61,11 @@ Game::Game(QObject *parent)
     currentLevel = 1;
 
 
-    audioPlayer->setAudioOutput(audioOutput);
-    audioPlayer->setSource(QUrl("qrc:/divers/sfx/mossySewer.mp3"));
-    audioOutput->setVolume(0.5);
-    audioPlayer->setLoops(QMediaPlayer::Infinite);
-    audioPlayer->play();
+    // audioPlayer->setAudioOutput(audioOutput);
+    // audioPlayer->setSource(QUrl("qrc:/divers/sfx/mossySewer.mp3"));
+    // audioOutput->setVolume(0.5);
+    // audioPlayer->setLoops(QMediaPlayer::Infinite);
+    // audioPlayer->play();
 
     connect(itsTimer, &QTimer::timeout, this, &Game::gameLoop);
     itsTimer->start(50);
@@ -95,45 +95,26 @@ void Game::replaceBarilItem() {
                              obst->itsWidth + 20,
                              obst->itsHeight + 20);
 
-            if (itsPlayer->HitBoxAtk.intersects(barrelRect)) {
-                ItemType itemType = NoItem;
-                qDebug() << "baril chétou";
-                if (!helmetGiven) {
-                    itemType = Helmet;
-                    helmetGiven = true;
-                } else if (!keyGiven) {
-                    itemType = Key;
-                    keyGiven = true;
-                } else if (!speedGiven) {
-                    itemType = SpeedBuff;
-                    speedGiven = true;
-                }
-                else if(!swordGiven)
-                {
-                    itemType = Sword;
-                    swordGiven = true;
-                }
-                else {
-                    helmetGiven = false;
-                    speedGiven = false;
-                    swordGiven = false;
-                    return;
-                }
-
-
+            if (itsPlayer->HitBoxAtk.intersects(barrelRect))
+            {
                 // Sauvegarder la position du baril avant suppression
                 int barrelX = obst->obstacleCoordinatesX;
                 int barrelY = obst->obstacleCoordinatesY;
 
+                ItemType itemType = obst->contenu;
+
+                // Supprimer le baril
                 delete obst;
                 map->itsObstacles.erase(map->itsObstacles.begin() + i);
 
-                // Ajouter l’item à l’endroit du baril
+                // Même si c'est None ou NoItem, on crée l'item (il sera ignoré après collision si besoin)
                 itsItems->push_back(new Item(barrelX, barrelY, itemType, 0, 0, 0.0));
 
-                // Repousser le joueur dans la direction opposée
+
+                // Repousser le joueur
                 const int pushAmount = 15;
-                switch (itsPlayer->direction) {
+                switch (itsPlayer->direction)
+                {
                 case Left:
                     itsPlayer->playerCoordinates.coordinateX += pushAmount;
                     break;
@@ -155,7 +136,6 @@ void Game::replaceBarilItem() {
 
                 break;
             }
-
         }
     }
 }
@@ -321,10 +301,6 @@ void Game::nextLevel()
                     itsPlayer->HitBoxAtk = QRect(itsPlayer->playerCoordinates.coordinateX,itsPlayer->playerCoordinates.coordinateY,0,0);
                     itsPlayer->PLayerkey = false;
 
-                    helmetGiven = false;
-                    keyGiven = false;
-                    speedGiven = false;
-                    swordGiven = false;
                     currentLevel++;
                 }
 
@@ -392,12 +368,10 @@ void Game::gameLoop()
         QPointF playerCenter = itsPlayer->player.center();
         trap->use(playerCenter, *itsPlayer,itsEnemy);
     }
-    /*
     for (Enemy* enemy : *itsEnemy)
     {
         enemy->updateEnemy(itsObstacle, itsPlayer);
     }
-    */
     updateItems(*itsPlayer);
 
     itsPlayer->updateLives();

@@ -38,6 +38,7 @@ void Map::initMapFromFile(const QString& filePath)
         QStringList tokens = line.split(' ');
         if (tokens.size() < 3) continue;
 
+
         QString id = tokens[0];
         int x = tokens[1].toInt();
         int y = tokens[2].toInt();
@@ -50,7 +51,21 @@ void Map::initMapFromFile(const QString& filePath)
         }
         else if (id == "Barrel")
         {
+            ItemType item = None;
+            if (tokens.size() >= 4)
+            {
+                itemStr = tokens[3];
+
+                if (itemStr == "Helmet") item = Helmet;
+                else if (itemStr == "HealthBuff") item = HealthBuff;
+                else if (itemStr == "Key") item = Key;
+                else if (itemStr == "Sword") item = Sword;
+                else if (itemStr == "SpeedBuff") item = SpeedBuff;
+                else item = None; // Inconnu ou vide
+            }
+
             Obstacle* obs = new Obstacle(x, y, 50, 50, Barrel);
+            obs->contenu = item;
             itsObstacles.push_back(obs);
             nbObstacles++;
         }
@@ -125,7 +140,13 @@ void Map::initMapFromFile(const QString& filePath)
         }
         else if (id == "Enemy2")
         {
-            Enemy* e = new Enemy({x, y}, 60, 60, Enemy2);
+            Enemy* e = new Enemy({x, y}, 16, 22, Enemy2);
+            itsEnemys.push_back(e);
+            nbEnemys++;
+        }
+        else if (id == "Enemy3")
+        {
+            Enemy* e = new Enemy({x, y}, 16, 22, Enemy3);
             itsEnemys.push_back(e);
             nbEnemys++;
         }
@@ -140,7 +161,7 @@ void Map::initMapFromFile(const QString& filePath)
         // ----- TRAPS -----
         else if (id == "Spikes")
         {
-            Trap* t = new Trap(x, y, 100, 100, Spikes, 1, 15);
+            Trap* t = new Trap(x, y, 30, 40, Spikes, 1, 15);
             itsTraps.push_back(t);
             nbTrap++;
         }

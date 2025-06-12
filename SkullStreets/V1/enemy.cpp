@@ -39,6 +39,30 @@ Enemy::Enemy(Coordinates enemyCoordinates, int width, int height, EnemyType type
         2 * detectionRadius + height
         );
 
+    switch (type)
+    {
+    case EnemyType::Enemy1:
+        moveSpeed = 4.0f;
+        life = 5;
+        damage = 1;
+        attackCooldownMs = 1000;
+        break;
+    case EnemyType::Enemy2:
+        moveSpeed = 5.0f;
+        life = 10;
+        damage = 2;
+        attackCooldownMs = 800;
+        break;
+    case EnemyType::Enemy3:
+        moveSpeed = 3.0f;
+        life = 20;
+        damage = 2;
+        attackCooldownMs = 400;
+        break;
+    default:
+        break;
+    }
+
     // Lancement du timer d'attaque
     lastAttackTimer.start();
 }

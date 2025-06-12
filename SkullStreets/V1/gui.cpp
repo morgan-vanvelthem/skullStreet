@@ -331,6 +331,14 @@ void GUI::drawEnemies(QPainter* painter)
             {
                 spriteSheet.load(":/divers/images/skeleton.png");
             }
+            else if (enemy->type == Enemy2)
+            {
+                spriteSheet.load(":/divers/images/skeleton2.png");
+            }
+            else if (enemy->type == Enemy3)
+            {
+                spriteSheet.load(":/divers/images/skeleton3.png");
+            }
             else if (enemy->type == Boss)
             {
                 spriteSheet.load(":/divers/images/Spriteboss.png");
@@ -445,9 +453,10 @@ void GUI::drawTraps(QPainter* painter)
         }
         else if (trap->type == Spikes)
         {
+            QRect destS(trap->trapCoordinatesX, trap->trapCoordinatesY, 100, 100);
             QRect src(trap->currentFrameTrapS * frameWidth, 0, frameWidth, frameHeight);
-            QPixmap frame = trap->sprite.copy(src).scaled(dest.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(dest.topLeft(), frame);
+            QPixmap frame = trap->sprite.copy(src).scaled(destS.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(destS.topLeft(), frame);
         }
         else
         {
@@ -462,7 +471,8 @@ void GUI::drawTraps(QPainter* painter)
 
 
 
-void GUI::drawHealthPlayer(QPainter* painter) {
+void GUI::drawHealthPlayer(QPainter* painter)
+{
     if (!game || !game->itsPlayer)
         return;
 
@@ -475,7 +485,8 @@ void GUI::drawHealthPlayer(QPainter* painter) {
 
     // dessiner les cœurs
     int lives = game->itsPlayer->life;
-    for (int i = 0; i < lives; ++i) {
+    for (int i = 0; i < lives; ++i)
+    {
         int x = startX + i * (iconSize + spacing);
         painter->drawPixmap(QRect(x, startY, iconSize, iconSize), heartPixmap);
     }
@@ -483,30 +494,36 @@ void GUI::drawHealthPlayer(QPainter* painter) {
     int iconX = startX;
     int iconY = startY + iconSize + spacing;
 
-    if (game->keyGiven) {
-        static QPixmap keyPixmap(":/divers/images/Key.png");
-        if (!keyPixmap.isNull()) {
-            painter->drawPixmap(QRect(iconX, iconY, iconSize, iconSize), keyPixmap);
-        }
-        iconY += iconSize + spacing;
-    }
 
-    if (game->speedGiven) {
-        static QPixmap speedPixmap(":/divers/images/Nike.png");
-        if (!speedPixmap.isNull()) {
-            painter->drawPixmap(QRect(iconX, iconY, iconSize, iconSize), speedPixmap);
+        if (game->itsPlayer->PLayerkey)
+        {
+            static QPixmap keyPixmap(":/divers/images/Key.png");
+            if (!keyPixmap.isNull())
+            {
+                painter->drawPixmap(QRect(iconX, iconY, iconSize, iconSize), keyPixmap);
+            }
+            iconY += iconSize + spacing;
         }
-        iconY += iconSize + spacing;
-    }
 
-    if (game->swordGiven) {
-        static QPixmap swordPixmap(":/divers/images/sword.png");
-        if (!swordPixmap.isNull()) {
-            painter->drawPixmap(QRect(iconX, iconY, iconSize, iconSize), swordPixmap);
+        if (game->itsPlayer->speedGiven)
+        {
+            static QPixmap speedPixmap(":/divers/images/Nike.png");
+            if (!speedPixmap.isNull())
+            {
+                painter->drawPixmap(QRect(iconX, iconY, iconSize, iconSize), speedPixmap);
+            }
+            iconY += iconSize + spacing;
         }
-    }
+
+        if (game->itsPlayer->swordGiven)
+        {
+            static QPixmap swordPixmap(":/divers/images/sword.png");
+            if (!swordPixmap.isNull())
+            {
+                painter->drawPixmap(QRect(iconX, iconY, iconSize, iconSize), swordPixmap);
+            }
+        }
 }
-
 
 void GUI::drawPlayerScore(QPainter* painter) {
     if (!game)
@@ -570,32 +587,50 @@ void GUI::drawLevel(QPainter* painter) {
 }
 
 
-void GUI::drawTestitem(QPainter *painter) {
-    for (Item* item : *game->itsItems) {
+void GUI::drawTestitem(QPainter *painter)
+{
+    for (Item* item : *game->itsItems)
+    {
         QPixmap pixmap;
 
-        switch (item->type) {
-        case Key:
+        qDebug() << "Item trouvé avec type =" << item->type;
+
+
+        switch (item->type)
+        {
+        case 0:
+            pixmap.load(":/divers/images/helmet.png");
+            qDebug() << "pixmap helmet";
+            break;
+        case 4:
             pixmap.load(":/divers/images/Key.png");
             break;
-        case Helmet:
-            pixmap.load(":/divers/images/helmet.png");
-            break;
-        case SpeedBuff:
+        case 3:
             pixmap.load(":/divers/images/Nike.png");
             break;
-        case Sword:
+        case 2:
             pixmap.load(":/divers/images/sword.png");
             break;
+        case 1:
+            pixmap.load(":/divers/images/health.png"); // à toi de mettre l’image si tu veux
+            break;
         default:
-            continue; // Ne rien dessiner pour NoItem ou inconnu
+            continue; // si item inconnu, on ne dessine rien
         }
-
-        QRect itemRect(item->Ix, item->Iy, 50, 50);
-        QPixmap scaled = pixmap.scaled(itemRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-        painter->drawPixmap(itemRect.topLeft(), scaled);
+        if (!pixmap.isNull())
+        {
+            QRect itemRect(item->Ix, item->Iy, 50, 50);
+            QPixmap scaled = pixmap.scaled(itemRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(itemRect.topLeft(), scaled);
+            qDebug() << "[DEBUG] Dessin item en" << item->Ix << item->Iy;
+        }
+        else
+        {
+            qDebug() << "[DEBUG] ERREUR : image non chargée pour type" << item->type;
+        }
     }
 }
+
 
 void GUI::updateScreen()
 {
@@ -616,13 +651,15 @@ void GUI::updateScreen()
     else
         return;
 
-    for (Item* item : *game->itsItems) {
+    for (Item* item : *game->itsItems)
+    {
         item->CollisionPlayer(*game->itsPlayer);
     }
 
     game->itsPlayer->move(game->itsPlayer->direction, game->map->itsObstacles);
 
-    switch (game->itsPlayer->direction) {
+    switch (game->itsPlayer->direction)
+    {
     case Left: currentDirectionPlayer = 2; break;
     case Right: currentDirectionPlayer = 3; break;
     case Up: currentDirectionPlayer = 1; break;
@@ -641,7 +678,8 @@ void GUI::updateScreen()
     int x = game->itsPlayer->playerCoordinates.coordinateX;
     int y = game->itsPlayer->playerCoordinates.coordinateY;
 
-    switch (game->itsPlayer->direction) {
+    switch (game->itsPlayer->direction)
+    {
     case Left:
         game->itsPlayer->HitBoxAtk = QRect(x, y, 0, 0);
         break;
@@ -660,5 +698,4 @@ void GUI::updateScreen()
 
 
     game->nextLevel();
-
 }

@@ -34,16 +34,14 @@ public:
     vector<Trap *> *itsTraps;
     vector<Item *> *itsItems;
     Map *map;
-    bool helmetGiven = false;
-    bool keyGiven = false;
-    bool speedGiven = false;
-    bool swordGiven = false;
     QMediaPlayer* audioPlayer;
     QAudioOutput* audioOutput;
     bool isGameOver;
     bool isGameWon;
     QWidget* uiParent = nullptr;
     GUI* gui = nullptr;
+    QPixmap item;
+    string itemS;
 
 
     vector<Obstacle * >* itsObstacle;
