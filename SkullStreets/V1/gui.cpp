@@ -58,11 +58,11 @@ void GUI::paintEvent(QPaintEvent *event)
     if (translateY > game->itsLevelBottom - 2 * halfHeight)
         translateY = game->itsLevelBottom - 2 * halfHeight;
 
-    // 📦 APPLIQUE LE ZOOM + DEPLACEMENT
+    // APPLIQUE LE ZOOM + DEPLACEMENT
     painter.translate(-translateX * zoomFactor, -translateY * zoomFactor);
     painter.scale(zoomFactor, zoomFactor);
 
-    QPixmap background(":/divers/screenTitle/background_sol.png");
+    QPixmap background(":/divers/backgrounds/background_sol.png");
 
     // Réduit la taille du fond par 4
     // QPixmap scaledBackground = background.scaled(
@@ -79,7 +79,7 @@ void GUI::paintEvent(QPaintEvent *event)
         }
     }
 
-    // 🕹️ DESSIN DE LA SCÈNE
+    // DESSIN DE LA SCÈNE
     drawObstacles(&painter);
 
     drawTraps(&painter);
@@ -90,7 +90,7 @@ void GUI::paintEvent(QPaintEvent *event)
     drawPlayer(&painter);
     painter.restore();
 
-    // 🧾 HUD (sans zoom)
+    // HUD (sans zoom)
     drawLevel(&painter);
     drawHealthPlayer(&painter);
     drawPlayerScore(&painter);
@@ -276,36 +276,6 @@ void GUI::drawObstacles(QPainter* painter)
             QRect reversedFinalDoorRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 100, 200);
             QPixmap scaled = obst->sprite.scaled(reversedFinalDoorRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
             painter->drawPixmap(reversedFinalDoorRect.topLeft(), scaled);
-        }
-        else if(obst->itsType == Win)
-        {
-            QRect youWinRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1920, 1080);
-            QPixmap scaled = obst->sprite.scaled(youWinRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(youWinRect.topLeft(), scaled);
-        }
-        else if(obst->itsType == Lose)
-        {
-            QRect youLoseRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1920, 1080);
-            QPixmap scaled = obst->sprite.scaled(youLoseRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(youLoseRect.topLeft(), scaled);
-        }
-        else if(obst->itsType == LeaderboardArrow)
-        {
-            QRect leaderboardArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
-            QPixmap scaled = obst->sprite.scaled(leaderboardArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(leaderboardArrowRect.topLeft(), scaled);
-        }
-        else if(obst->itsType == MenuArrow)
-        {
-            QRect menuArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
-            QPixmap scaled = obst->sprite.scaled(menuArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(menuArrowRect.topLeft(), scaled);
-        }
-        else if(obst->itsType == EndScreenArrow)
-        {
-            QRect endScreenArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
-            QPixmap scaled = obst->sprite.scaled(endScreenArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(endScreenArrowRect.topLeft(), scaled);
         }
     }
 }

@@ -17,7 +17,6 @@
 #include <game.h>
 #include <gui.h>
 #include <map.h>
-#include <level.h>
 #include <menu.h>
 
 
