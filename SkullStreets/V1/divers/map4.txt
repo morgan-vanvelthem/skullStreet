@@ -1,0 +1,275 @@
+Wall 0 0
+Wall 100 0
+Wall 200 0
+Wall 300 0
+Wall 400 0
+Wall 500 0
+Wall 600 0
+Wall 700 0
+Wall 800 0
+Wall 900 0
+Wall 1000 0
+Wall 1100 0
+Wall 1200 0
+Wall 1300 0
+Wall 1400 0
+Wall 1500 0
+Wall 1600 0
+Wall 1700 0
+Wall 1800 0
+Wall 1900 0
+Wall 2000 0
+Wall 2100 0
+Wall 2200 0
+Wall 2300 0
+Wall 2400 0
+Wall 2500 0
+Wall 2600 0
+Wall 2700 0
+Wall 2800 0
+Wall 2900 0
+
+Wall 0 1700
+Wall 100 1700
+Wall 200 1700
+Wall 300 1700
+Wall 400 1700
+Wall 500 1700
+Wall 600 1700
+Wall 700 1700
+Wall 800 1700
+Wall 900 1700
+Wall 1000 1700
+Wall 1100 1700
+
+Wall 0 100
+Wall 0 200
+Wall 0 300
+Wall 0 400
+Wall 0 500
+Wall 0 600
+Wall 0 700
+Wall 0 800
+Wall 0 900
+Wall 0 1000
+Wall 0 1100
+Wall 0 1200
+Wall 0 1300
+Wall 0 1400
+invisibleWall 0 1500
+
+Wall 300 200
+Wall 400 200
+Wall 500 200
+Wall 600 200
+Wall 700 200
+Wall 800 200
+Wall 900 200
+Wall 1000 200
+Wall 1100 200
+Wall 1200 200
+Wall 1300 200
+Wall 1400 200
+Wall 1500 200
+
+Wall 1500 300
+Wall 1500 400
+Wall 1500 500
+Wall 1500 600
+
+Wall 1800 300
+Wall 1800 400
+Wall 1800 500
+Wall 1800 600
+
+Wall 1300 700
+Wall 1400 700
+Wall 1500 700
+
+Wall 1800 700
+Wall 1900 700
+Wall 2000 700
+
+Wall 1800 200
+Wall 1900 200
+Wall 2000 200
+Wall 2100 200
+Wall 2200 200
+
+Wall 2200 300
+Wall 2200 400
+Wall 2200 500
+Wall 2200 600
+Wall 2200 700
+Wall 2200 800
+
+Wall 1200 900
+Wall 1300 900
+Wall 1400 900
+Wall 1500 900
+Wall 1600 900
+Wall 1700 900
+Wall 1800 900
+Wall 1900 900
+Wall 2000 900
+Wall 2100 900
+Wall 2200 900
+
+Wall 2300 900
+Wall 2400 900
+Wall 2500 900
+Wall 2600 900
+Wall 2700 900
+Wall 2800 900
+Wall 2900 900
+
+Wall 2900 100
+Wall 2900 200
+Wall 2900 300
+Wall 2900 500
+Wall 2900 600
+Wall 2900 700
+Wall 2900 800
+
+Wall 300 400
+Wall 400 400
+Wall 600 400
+
+Wall 100 700
+Wall 200 700
+
+Wall 300 1000
+Wall 400 1000
+
+Wall 100 1400
+Wall 200 1400
+Wall 300 1400
+Wall 400 1400
+Wall 500 1400
+Wall 600 1400
+Wall 1000 1400
+
+Wall 500 400
+Wall 500 500
+Wall 500 600
+Wall 500 700
+Wall 500 800
+Wall 500 900
+Wall 500 1000
+Wall 500 1100
+Wall 500 1200
+Wall 500 1300
+
+Wall 1100 300
+Wall 1100 400
+Wall 1100 500
+Wall 1100 600
+Wall 1100 700
+Wall 1100 800
+Wall 1100 900
+Wall 1100 1000
+Wall 1100 1100
+Wall 1100 1200
+Wall 1100 1300
+Wall 1100 1400
+Wall 1100 1500
+Wall 1100 1600
+
+Wall 800 800
+Wall 800 900
+Wall 800 1000
+
+FlamethrowerUp 500 1500
+FlamethrowerDown 500 1600
+
+FlamethrowerUp 600 300
+FlamethrowerDown 500 300
+FlamethrowerUp 400 300
+FlamethrowerDown 300 300
+
+FlamethrowerRight 400 500
+FlamethrowerLeft 100 600
+FlamethrowerRight 400 900
+FlamethrowerLeft 100 800
+
+FlamethrowerUp 300 100
+FlamethrowerDown 400 100
+FlamethrowerUp 500 100
+FlamethrowerDown 600 100
+FlamethrowerUp 700 100
+FlamethrowerDown 800 100
+FlamethrowerDown 1000 100
+FlamethrowerUp 1100 100
+FlamethrowerDown 1200 100
+FlamethrowerUp 1300 100
+FlamethrowerDown 1400 100
+FlamethrowerUp 1500 100
+
+FlamethrowerUp 1200 300
+FlamethrowerUp 1400 300
+FlamethrowerUp 1900 300
+FlamethrowerUp 2100 300
+
+FlamethrowerLeft 2300 400
+FlamethrowerLeft 2300 500
+
+Spikes 600 800
+Spikes 700 1050
+Spikes 1000 800
+Spikes 900 1050
+
+Spikes 700 1400
+Spikes 700 1450
+Spikes 800 1400
+Spikes 800 1450
+Spikes 900 1400
+Spikes 900 1450
+
+Spikes 900 425
+Spikes 1000 425
+
+Spikes 100 425
+Spikes 200 425
+
+Spikes 100 1025
+Spikes 200 1025
+
+Spikes 1600 225
+Spikes 1700 225
+Spikes 1600 725
+Spikes 1700 725
+
+Spikes 2300 225
+Spikes 2400 225
+Spikes 2700 225
+Spikes 2800 225
+Spikes 2300 725
+Spikes 2400 725
+Spikes 2700 725
+Spikes 2800 725
+
+Barrel 450 1225 Key
+Barrel 1050 325 Helmet
+Barrel 1325 300 Helmet
+Barrel 2025 300 SpeedBuff
+Barrel 2575 850 Sword
+
+Enemy2 700 700
+Enemy2 1000 700
+Enemy2 700 1150
+Enemy2 1000 1150
+
+Enemy3 800 600
+Enemy3 400 725
+Enemy3 200 1225
+
+Enemy3 1325 500
+Enemy3 2025 500
+Enemy3 1700 840
+
+Enemy3 2550 340
+Enemy3 2340 640
+
+Door 2900 400
+
+PlayerSpawn 100 1500

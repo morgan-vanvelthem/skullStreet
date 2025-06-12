@@ -54,9 +54,9 @@ Enemy::Enemy(Coordinates enemyCoordinates, int width, int height, EnemyType type
         attackCooldownMs = 800;
         break;
     case EnemyType::Enemy3:
-        moveSpeed = 3.0f;
+        moveSpeed = 6.0f;
         life = 20;
-        damage = 2;
+        damage = 3;
         attackCooldownMs = 400;
         break;
     default:

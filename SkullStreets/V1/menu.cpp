@@ -152,13 +152,6 @@ Menu::Menu(QWidget* parent)
 
     player->play();
 
-    connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
-        if (status == QMediaPlayer::EndOfMedia) {
-            player->setPosition(0);
-            player->play();
-        }
-    });
-
     connect(&SettingsManager::instance(), &SettingsManager::volumeChanged,
             this, &Menu::updateVolume);
 
@@ -201,9 +194,9 @@ void Menu::applyButtonStyle(QPushButton* button, const QString& iconPath) {
 
 
 void Menu::handleStartClicked() {
-    if (player) {
-        player->stop();
-    }
+    // if (player) {
+    //     player->stop();
+    // }
 
     this->close();
     Game *game = new Game(this);

@@ -38,6 +38,7 @@ void Map::initMapFromFile(const QString& filePath)
         QStringList tokens = line.split(' ');
         if (tokens.size() < 3) continue;
 
+
         QString id = tokens[0];
         int x = tokens[1].toInt();
         int y = tokens[2].toInt();
@@ -50,7 +51,21 @@ void Map::initMapFromFile(const QString& filePath)
         }
         else if (id == "Barrel")
         {
+            ItemType item = None;
+            if (tokens.size() >= 4)
+            {
+                itemStr = tokens[3];
+
+                if (itemStr == "Helmet") item = Helmet;
+                else if (itemStr == "HealthBuff") item = HealthBuff;
+                else if (itemStr == "Key") item = Key;
+                else if (itemStr == "Sword") item = Sword;
+                else if (itemStr == "SpeedBuff") item = SpeedBuff;
+                else item = None; // Inconnu ou vide
+            }
+
             Obstacle* obs = new Obstacle(x, y, 50, 50, Barrel);
+            obs->contenu = item;
             itsObstacles.push_back(obs);
             nbObstacles++;
         }
@@ -72,6 +87,13 @@ void Map::initMapFromFile(const QString& filePath)
         {
             Obstacle* obs = new Obstacle(x, y, 100, 200, ReversedFDoor);
             obs->sprite.load(":/divers/images/spriteFinalReversedDoorOpened.png");
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
+        else if (id == "invisibleWall")
+        {
+            Obstacle* obs = new Obstacle(x, y, 100, 200, doorExit);
+            obs->sprite.load(":/divers/images/invisibleWall.png");
             itsObstacles.push_back(obs);
             nbObstacles++;
         }
@@ -111,7 +133,7 @@ void Map::initMapFromFile(const QString& filePath)
         // ----- TRAPS -----
         else if (id == "Spikes")
         {
-            Trap* t = new Trap(x, y, 30, 40, Spikes, 1, 15);
+            Trap* t = new Trap(x, y, 40, 90, Spikes, 1, 15);
             itsTraps.push_back(t);
             nbTrap++;
         }

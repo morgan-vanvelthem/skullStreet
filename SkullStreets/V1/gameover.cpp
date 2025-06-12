@@ -92,13 +92,6 @@ GameOver::GameOver(QWidget* parent)
 
     player->play();
 
-    connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
-        if (status == QMediaPlayer::EndOfMedia) {
-            player->setPosition(0);
-            player->play();
-        }
-    });
-
     connect(&SettingsManager::instance(), &SettingsManager::volumeChanged,
             this, &GameOver::updateVolume);
 
@@ -138,9 +131,9 @@ void GameOver::applyButtonStyle(QPushButton* button, const QString& iconPath) {
 
 
 void GameOver::handleMenuClicked() {
-    if (player) {
-        player->stop();
-    }
+    // if (player) {
+    //     player->stop();
+    // }
 
     this->close();
     Menu *menu = new Menu();
