@@ -62,16 +62,40 @@ Game::Game(QObject *parent)
     currentLevel = 1;
 
 
+    audioPlayer = new QMediaPlayer(this);
+    audioOutput = new QAudioOutput(this);
     audioPlayer->setAudioOutput(audioOutput);
     audioPlayer->setSource(QUrl("qrc:/divers/sfx/mossySewer.mp3"));
-    audioOutput->setVolume(0.5);
-    audioPlayer->setLoops(QMediaPlayer::Infinite);
+
+    int vol = SettingsManager::instance().volume();
+    audioOutput->setVolume(vol / 100.0);
+
     audioPlayer->play();
+
+    connect(audioPlayer, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
+        if (status == QMediaPlayer::EndOfMedia) {
+            audioPlayer->setPosition(0);
+            audioPlayer->play();
+        }
+    });
+
+    connect(&SettingsManager::instance(), &SettingsManager::volumeChanged,
+            this, &Game::updateVolume);
+
+
+
+
 
     connect(itsTimer, &QTimer::timeout, this, &Game::gameLoop);
     itsTimer->start(50);
 
 }
+
+void Game::updateVolume(int newVolume) {
+    if (audioOutput)
+        audioOutput->setVolume(newVolume / 100.0);
+}
+
 
 void Game::setGUI(GUI* aGui) {
     gui = aGui;
