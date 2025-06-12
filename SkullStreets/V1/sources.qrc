@@ -56,9 +56,7 @@
         <file>divers/perso/aveccasque/grand/aveccasque_grand_sword.png</file>
         <file>divers/perso/aveccasque/petit/aveccasque_petit_sword-3.png</file>
         <file>divers/perso/sanscasque/grand/sanscasque_grand_sword.png</file>
+        <file>divers/images/skeleton2.png</file>
+        <file>divers/images/skeleton3.png</file>
     </qresource>
 </RCC>
-
-
-
-

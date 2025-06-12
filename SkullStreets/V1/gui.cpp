@@ -331,6 +331,14 @@ void GUI::drawEnemies(QPainter* painter)
             {
                 spriteSheet.load(":/divers/images/skeleton.png");
             }
+            else if (enemy->type == Enemy2)
+            {
+                spriteSheet.load(":/divers/images/skeleton2.png");
+            }
+            else if (enemy->type == Enemy3)
+            {
+                spriteSheet.load(":/divers/images/skeleton3.png");
+            }
             else if (enemy->type == Boss)
             {
                 spriteSheet.load(":/divers/images/Spriteboss.png");
