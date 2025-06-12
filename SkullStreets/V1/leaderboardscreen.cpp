@@ -171,8 +171,11 @@ void leaderboardScreen::handleRegisterClicked() {
         }
 
 
-        QString filePath = "C:/Users/admin/skullstreetsv2/SkullStreets/V1/divers/leaderboard.txt";
-        qDebug() << "Leaderboard file path:" << filePath;
+        QString baseDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+        QString fullDir = baseDir + "/SkullStreets/V1/divers";
+        QDir().mkpath(fullDir);
+
+        QString filePath = fullDir + "/leaderboard.txt";
 
         QFile file(filePath);
         QList<QPair<QString, int>> entries;
