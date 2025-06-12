@@ -38,6 +38,7 @@ Wall 1600 1000
 Wall 1700 1000
 Wall 1800 1000
 
+invisibleWall 0 100
 Wall 0 300
 Wall 0 400
 Wall 0 500
@@ -113,6 +114,10 @@ FlamethrowerRight 900 800
 FlamethrowerDown 1000 700
 FlamethrowerUp 1000 900
 
+Spikes 300 100
+Spikes 450 250
+Spikes 550 100
+
 Spikes 900 500
 Spikes 1000 500
 Spikes 1100 500
@@ -130,26 +135,29 @@ Spikes 1400 700
 Spikes 1400 750
 
 Spikes 700 700
-Spikes 1300 900
+Spikes 1300 950
 
 Spikes 100 850
 Spikes 200 850
 Spikes 400 850
 Spikes 500 850
 
-Door 1800 400
-
 Barrel 900 225 Helmet
-Barrel 1750 100 None
+Barrel 1750 100 SpeedBuff
 Barrel 1750 950 Helmet
 Barrel 325 400 Key
 
-Enemy1 950 200
-Enemy1 1150 200
-Enemy2 1350 250
-Enemy3 1450 700
-Enemy3 1100 850
+Enemy1 980 140
+Enemy1 1150 340
 
-Boss 450 550
+Enemy2 1350 140
+Enemy2 1550 840
+Enemy2 700 940
+
+Enemy3 325 700
+Enemy3 225 600
+Enemy3 425 600
+
+Door 1800 400
 
 PlayerSpawn 100 200

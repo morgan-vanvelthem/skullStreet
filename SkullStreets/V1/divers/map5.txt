@@ -38,9 +38,10 @@ Wall 1600 1000
 Wall 1700 1000
 Wall 1800 1000
 
+Wall 0 100
+Wall 0 200
 Wall 0 300
-Wall 0 400
-Wall 0 500
+invisibleWall 0 400
 Wall 0 600
 Wall 0 700
 Wall 0 800
@@ -54,102 +55,18 @@ Wall 1800 700
 Wall 1800 800
 Wall 1800 900
 
-Wall 100 300
-Wall 200 300
-Wall 300 300
-Wall 400 300
-Wall 500 300
-Wall 600 300
-
-Wall 600 400
-Wall 600 500
-Wall 600 600
-Wall 600 700
-Wall 600 800
-
-Wall 700 600
-Wall 800 600
-Wall 900 600
-Wall 1000 600
-Wall 1100 600
-Wall 1200 600
-Wall 1300 600
-Wall 1400 600
-
-Wall 1400 500
-Wall 1400 400
-Wall 1400 300
-
-Wall 800 100
-Wall 800 200
-Wall 800 300
-Wall 800 400
-Wall 900 400
-Wall 1000 400
-Wall 1100 400
-Wall 1200 400
-Wall 1200 300
-Wall 1200 100
-
-Wall 1600 300
 Wall 1700 300
-
+Wall 1600 300
+Wall 1600 400
+Wall 1600 500
 Wall 1600 600
-Wall 1700 600
-
-Wall 1400 800
-Wall 1400 900
-
-Wall 1000 800
-
-FlamethrowerLeft 700 400
-FlamethrowerLeft 700 500
-
-FlamethrowerRight 1300 400
-FlamethrowerRight 1300 500
-
-FlamethrowerLeft 1100 800
-FlamethrowerRight 900 800
-FlamethrowerDown 1000 700
-FlamethrowerUp 1000 900
-
-Spikes 900 500
-Spikes 1000 500
-Spikes 1100 500
-Spikes 900 550
-Spikes 1000 550
-Spikes 1100 550
-
-Spikes 1500 300
-Spikes 1500 350
-
-Spikes 1500 600
-Spikes 1500 650
-
-Spikes 1400 700
-Spikes 1400 750
-
-Spikes 700 700
-Spikes 1300 900
-
-Spikes 100 850
-Spikes 200 850
-Spikes 400 850
-Spikes 500 850
+Wall 1600 700
+Wall 1700 700
 
 Door 1800 400
 
-Barrel 900 225
-Barrel 1750 100 Key
-Barrel 1750 950
-Barrel 325 400
+Barrel 1750 625 Key
 
-Enemy1 950 200
-Enemy1 1150 200
-Enemy1 1350 250
-Enemy1 1450 700
-Enemy1 1100 850
+Boss 900 500
 
-Boss 450 550
-
-PlayerSpawn 100 200
+PlayerSpawn 100 500

@@ -71,5 +71,6 @@
         <file>divers/screenTitle/SettingsTitle.png</file>
         <file>divers/screenTitle/RegisterButton.png</file>
         <file>divers/screenTitle/RegisterHolding.png</file>
+        <file>divers/images/invisbleWall.png</file>
     </qresource>
 </RCC>

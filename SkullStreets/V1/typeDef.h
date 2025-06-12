@@ -44,6 +44,7 @@ enum ObstacleType
     Door,
     FDoor,
     ReversedFDoor,
+    doorExit,
     NoObstacle
 };
 

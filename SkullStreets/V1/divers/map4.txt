@@ -56,6 +56,7 @@ Wall 0 1100
 Wall 0 1200
 Wall 0 1300
 Wall 0 1400
+invisibleWall 0 1500
 
 Wall 300 200
 Wall 400 200
@@ -178,14 +179,6 @@ Wall 800 800
 Wall 800 900
 Wall 800 1000
 
-Door 2900 400
-
-Barrel 450 1225 Key
-Barrel 1050 325 Helmet
-Barrel 1325 300 Helmet
-Barrel 2025 300 SpeedBuff
-Barrel 2575 850 Sword
-
 FlamethrowerUp 500 1500
 FlamethrowerDown 500 1600
 
@@ -216,6 +209,9 @@ FlamethrowerUp 1200 300
 FlamethrowerUp 1400 300
 FlamethrowerUp 1900 300
 FlamethrowerUp 2100 300
+
+FlamethrowerLeft 2300 400
+FlamethrowerLeft 2300 500
 
 Spikes 600 800
 Spikes 700 1050
@@ -252,11 +248,28 @@ Spikes 2400 725
 Spikes 2700 725
 Spikes 2800 725
 
-Enemy1 700 700
-Enemy1 1000 700
-Enemy1 700 1150
-Enemy1 1000 1150
+Barrel 450 1225 Key
+Barrel 1050 325 Helmet
+Barrel 1325 300 Helmet
+Barrel 2025 300 SpeedBuff
+Barrel 2575 850 Sword
 
-Boss 2550 400
+Enemy2 700 700
+Enemy2 1000 700
+Enemy2 700 1150
+Enemy2 1000 1150
+
+Enemy3 800 600
+Enemy3 400 725
+Enemy3 200 1225
+
+Enemy3 1325 500
+Enemy3 2025 500
+Enemy3 1700 840
+
+Enemy3 2550 340
+Enemy3 2340 640
+
+Door 2900 400
 
 PlayerSpawn 100 1500
