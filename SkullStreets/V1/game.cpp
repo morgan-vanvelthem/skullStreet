@@ -20,8 +20,8 @@ Game::Game(QObject *parent)
 
     itsTimer(new QTimer(this)),
     currentLevel(0),
-    itsLevelWidth(2000),
-    itsLevelBottom(1200),
+    itsLevelWidth(3000),
+    itsLevelBottom(1800),
     itsPlayerScore(300),
     itsPlayer(nullptr),
     itsEnemy(nullptr),
@@ -47,7 +47,7 @@ Game::Game(QObject *parent)
     itsEnemy = new std::vector<Enemy *>();
 
 
-    map = new Map(":/divers/map1.txt");
+    map = new Map(":/divers/map1.txt"); // initial map
     itsEnemy = &(map->itsEnemys);
     itsTraps = &(map->itsTraps);
     itsObstacle = &(map->itsObstacles);
@@ -261,6 +261,10 @@ void Game::nextLevel()
                 else if (currentMapPath == ":/divers/map2.txt")
                     nextMapPath = ":/divers/map3.txt";
                 else if (currentMapPath == ":/divers/map3.txt")
+                    nextMapPath = ":/divers/map4.txt";
+                else if (currentMapPath == ":/divers/map4.txt")
+                    nextMapPath = ":/divers/map5.txt";
+                else if (currentMapPath == ":/divers/map5.txt")
                 {
                     nextMapPath = ":/divers/mapWin.txt";
                     if (gui && !gui->gameOverShown) {
@@ -396,7 +400,6 @@ void Game::gameLoop()
     {
         enemy->updateEnemy(itsObstacle, itsPlayer);
     }
-
     updateItems(*itsPlayer);
 
     itsPlayer->updateLives();

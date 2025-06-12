@@ -73,8 +73,8 @@ void GUI::paintEvent(QPaintEvent *event)
     //     );
 
     // Remplit l'écran avec le fond (fixe, non affecté par le zoom)
-    for (int x = 0; x < width(); x += background.width()) {
-        for (int y = 0; y < height(); y += background.height()) {
+    for (int x = 0; x < game->itsLevelWidth; x += background.width()) {
+        for (int y = 0; y < game->itsLevelBottom; y += background.height()) {
             painter.drawPixmap(x, y, background);
         }
     }
