@@ -9,6 +9,7 @@
 #include <QAudioOutput>
 
 #include <game.h>
+#include <leaderboardscreen.h>
 #include <gui.h>
 #include <map.h>
 #include <menu.h>
@@ -51,6 +52,7 @@ public:
 
 public slots:
     void handleMenuClicked();
+    void handleLeaderboardClicked();
     void handleQuitClicked();
 };
 #endif // WINSCREEN_H

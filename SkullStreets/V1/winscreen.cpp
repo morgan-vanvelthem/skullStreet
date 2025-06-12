@@ -102,6 +102,7 @@ WinScreen::WinScreen(QWidget* parent)
         }
     });
 
+    connect(leaderboardButton, &QPushButton::clicked, this, &WinScreen::handleLeaderboardClicked);
     connect(menuButton, &QPushButton::clicked, this, &WinScreen::handleMenuClicked);
     connect(quitButton, &QPushButton::clicked, this, &WinScreen::handleQuitClicked);
 
@@ -114,9 +115,12 @@ void WinScreen::setupButtons() {
     // Appliquer une image à chaque bouton
     applyButtonStyle(menuButton, ":/divers/screenTitle/PlayButton.png");   // Remplace avec ton chemin
     applyButtonStyle(quitButton, ":/divers/screenTitle/LeaveButton.png");     // Remplace avec ton chemin
+    applyButtonStyle(leaderboardButton, ":/divers/screenTitle/LeaderboardButton.png");     // Remplace avec ton chemin
 
     menuButton->setFixedSize(160, 85);
     quitButton->setFixedSize(185, 85);
+    leaderboardButton->setFixedSize(350, 90);
+
 }
 
 void WinScreen::applyButtonStyle(QPushButton* button, const QString& iconPath) {
@@ -138,6 +142,15 @@ void WinScreen::handleMenuClicked() {
     this->close();
     Menu *menu = new Menu();
     menu->show();
+}
+
+void WinScreen::handleLeaderboardClicked() {
+    if (player) {
+        player->stop();
+    }
+    this->close();
+    leaderboardScreen *leaderboardscreen = new leaderboardScreen();
+    leaderboardscreen->show();
 }
 
 

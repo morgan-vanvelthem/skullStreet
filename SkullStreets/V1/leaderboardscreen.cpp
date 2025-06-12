@@ -49,6 +49,7 @@ leaderboardScreen::leaderboardScreen(QWidget* parent)
 
     // Création des boutons custom
     menuButton = new ImageButton4(this);
+    registerButton = new ImageButton4(this);
 
     // Définir les icônes normal et hover
     menuButton->setIcons(":/divers/screenTitle/MenuButton.png", ":/divers/screenTitle/MenuHolding.png");
@@ -69,6 +70,7 @@ leaderboardScreen::leaderboardScreen(QWidget* parent)
     registerButtonLayout->addWidget(registerButton);
     registerButtonLayout->addStretch();
 
+    layout->addLayout(registerButtonLayout);
     layout->addLayout(menuButtonLayout);
 
     layout->setAlignment(Qt::AlignCenter);

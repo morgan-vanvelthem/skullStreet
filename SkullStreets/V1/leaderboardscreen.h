@@ -10,7 +10,6 @@
 #include <QAudioOutput>
 
 #include <game.h>
-#include <winscreen.h>
 #include <gui.h>
 #include <map.h>
 #include <menu.h>
@@ -41,7 +40,7 @@ public:
     QLabel* leaderboardImage;
 
     explicit leaderboardScreen(QWidget* parent = nullptr);
-    ~leaderboardScreen(); // Important pour arrêter la musique
+    ~leaderboardScreen();
 
     void setupButtons();
     void paintEvent(QPaintEvent *event) override;
