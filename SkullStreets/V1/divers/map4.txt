@@ -132,6 +132,7 @@ Wall 2900 800
 
 Wall 300 400
 Wall 400 400
+Wall 600 400
 
 Wall 100 700
 Wall 200 700
@@ -145,8 +146,6 @@ Wall 300 1400
 Wall 400 1400
 Wall 500 1400
 Wall 600 1400
-Wall 700 1400
-Wall 900 1400
 Wall 1000 1400
 
 Wall 500 400
@@ -175,8 +174,89 @@ Wall 1100 1400
 Wall 1100 1500
 Wall 1100 1600
 
-Barrel 450 1225
+Wall 800 800
+Wall 800 900
+Wall 800 1000
 
 Door 2900 400
+
+Barrel 450 1225
+Barrel 1050 325
+Barrel 1325 300
+Barrel 2025 300
+Barrel 2575 850
+
+FlamethrowerUp 500 1500
+FlamethrowerDown 500 1600
+
+FlamethrowerUp 600 300
+FlamethrowerDown 500 300
+FlamethrowerUp 400 300
+FlamethrowerDown 300 300
+
+FlamethrowerRight 400 500
+FlamethrowerLeft 100 600
+FlamethrowerRight 400 900
+FlamethrowerLeft 100 800
+
+FlamethrowerUp 300 100
+FlamethrowerDown 400 100
+FlamethrowerUp 500 100
+FlamethrowerDown 600 100
+FlamethrowerUp 700 100
+FlamethrowerDown 800 100
+FlamethrowerDown 1000 100
+FlamethrowerUp 1100 100
+FlamethrowerDown 1200 100
+FlamethrowerUp 1300 100
+FlamethrowerDown 1400 100
+FlamethrowerUp 1500 100
+
+FlamethrowerUp 1200 300
+FlamethrowerUp 1400 300
+FlamethrowerUp 1900 300
+FlamethrowerUp 2100 300
+
+Spikes 600 800
+Spikes 700 1050
+Spikes 1000 800
+Spikes 900 1050
+
+Spikes 700 1400
+Spikes 700 1450
+Spikes 800 1400
+Spikes 800 1450
+Spikes 900 1400
+Spikes 900 1450
+
+Spikes 900 425
+Spikes 1000 425
+
+Spikes 100 425
+Spikes 200 425
+
+Spikes 100 1025
+Spikes 200 1025
+
+Spikes 1600 225
+Spikes 1700 225
+Spikes 1600 725
+Spikes 1700 725
+
+Spikes 2300 225
+Spikes 2400 225
+Spikes 2700 225
+Spikes 2800 225
+Spikes 2300 725
+Spikes 2400 725
+Spikes 2700 725
+Spikes 2800 725
+
+Enemy1 700 700
+Enemy1 1000 700
+Enemy1 700 1150
+Enemy1 1000 1150
+
+Boss 2550 400
 
 PlayerSpawn 100 1500

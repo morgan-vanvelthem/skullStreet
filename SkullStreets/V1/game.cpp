@@ -392,11 +392,12 @@ void Game::gameLoop()
         QPointF playerCenter = itsPlayer->player.center();
         trap->use(playerCenter, *itsPlayer,itsEnemy);
     }
+    /*
     for (Enemy* enemy : *itsEnemy)
     {
         enemy->updateEnemy(itsObstacle, itsPlayer);
     }
-
+    */
     updateItems(*itsPlayer);
 
     itsPlayer->updateLives();
