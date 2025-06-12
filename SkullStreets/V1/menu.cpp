@@ -90,18 +90,22 @@ Menu::Menu(QWidget* parent)
     startButton = new ImageButton(this);
     quitButton = new ImageButton(this);
     creditsButton = new ImageButton(this);
+    settingsButton = new ImageButton(this);
+
 
 
     // Définir les icônes normal et hover
     startButton->setIcons(":/divers/screenTitle/PlayButton.png", ":/divers/screenTitle/PlayHolding.png");
     quitButton->setIcons(":/divers/screenTitle/LeaveButton.png", ":/divers/screenTitle/LeaveHolding.png");
     creditsButton->setIcons(":/divers/screenTitle/CreditsButton.png", ":/divers/screenTitle/CreditsHolding.png");
+    settingsButton->setIcons(":/divers/screenTitle/SettingsButton.png", ":/divers/screenTitle/SettingsHolding.png");
 
 
     // Fixer la taille des boutons
     startButton->setFixedSize(170, 90);
     quitButton->setFixedSize(180, 90);
     creditsButton->setFixedSize(240, 90);
+    settingsButton->setFixedSize(350, 90);
 
     // Boutons centrés horizontalement
     QHBoxLayout* startButtonLayout = new QHBoxLayout();
@@ -119,7 +123,13 @@ Menu::Menu(QWidget* parent)
     creditsButtonLayout->addWidget(creditsButton);
     creditsButtonLayout->addStretch();
 
+    QHBoxLayout* settingsButtonLayout = new QHBoxLayout();
+    settingsButtonLayout->addStretch();
+    settingsButtonLayout->addWidget(settingsButton);
+    settingsButtonLayout->addStretch();
+
     layout->addLayout(startButtonLayout);
+    layout->addLayout(settingsButtonLayout);
     layout->addLayout(creditsButtonLayout);
     layout->addLayout(quitButtonLayout);
 
@@ -190,7 +200,7 @@ void Menu::handleStartClicked() {
 
 void Menu::paintEvent(QPaintEvent* event) {
     QPainter painter(this);
-    QPixmap background(":/divers/screenTitle/background.png");
+    QPixmap background(":/divers/backgrounds/background.png");
     painter.drawPixmap(rect(), background);
     QWidget::paintEvent(event);
 }

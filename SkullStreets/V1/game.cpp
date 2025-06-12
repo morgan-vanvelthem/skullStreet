@@ -1,6 +1,7 @@
 #include "game.h"
 #include "gui.h"
 #include "gameover.h"
+#include "winscreen.h"
 #include "qdialog.h"
 // #include <string>
 // #include <fstream>
@@ -265,20 +266,40 @@ void Game::nextLevel()
                     nextMapPath = ":/divers/map5.txt";
                 else if (currentMapPath == ":/divers/map5.txt")
                 {
-                    for (Enemy* enemy : *itsEnemy)
-                    {
-                        delete enemy;
-                        itsEnemy->clear();
-                    }
-                    for (Trap* trap : *itsTraps) {
-                         delete trap;
-                         itsTraps->clear();
-                    }
                     nextMapPath = ":/divers/mapWin.txt";
-                    isGameWon = true;
+                    if (gui && !gui->gameOverShown) {
+                        gui->gameOverShown = true;
+
+                        audioPlayer->stop();
+
+                        qDebug() << "Début destruction map";
+                        if (map) {
+                            delete map;
+                            map = nullptr;
+                        }
+
+                        qDebug() << "Début destruction enemies";
+                        if (itsEnemy) {
+                            for (Enemy* enemy : *itsEnemy) {
+                                delete enemy;
+                            }
+                            itsEnemy->clear();
+                            itsEnemy = nullptr;
+
+                        }
+                        qDebug() << "Fin destruction enemies";
+
+                        QTimer::singleShot(100, this, [this](){
+                            WinScreen* winScreen = new WinScreen();
+                            winScreen->show();
+                            if (gui) {
+                                gui->close();  // ferme la fenêtre principale du jeu
+                            }
+                        });
+
+                        return;
+                    }
                 }
-                else if (currentMapPath == ":/divers/mapWin.txt")
-                    nextMapPath = ":/divers/mapLeaderboard.txt";
 
                 if (!nextMapPath.isEmpty())
                 {
@@ -336,6 +357,8 @@ void Game::gameLoop()
         if (gui && !gui->gameOverShown) {
             gui->gameOverShown = true;
 
+            audioPlayer->stop();
+
             qDebug() << "Début destruction map";
             if (map) {
                 delete map;
@@ -348,12 +371,17 @@ void Game::gameLoop()
                     if (enemy) delete enemy;
                 }
                 itsEnemy->clear();
+                itsEnemy = nullptr;
+
             }
             qDebug() << "Fin destruction enemies";
 
-            QTimer::singleShot(100, this, [](){
+            QTimer::singleShot(100, this, [this](){
                 GameOver* gameOver = new GameOver();
                 gameOver->show();
+                if (gui) {
+                    gui->close();  // ferme la fenêtre principale du jeu
+                }
             });
 
             return;

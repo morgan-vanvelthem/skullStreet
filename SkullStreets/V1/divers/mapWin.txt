@@ -93,10 +93,5 @@ Wall 1900 1100
 
 FDoor 1800 100
 
-
-
-Win 20 0
-LeaderboardArrow 550 20
-
 PlayerSpawn 900 450
 
