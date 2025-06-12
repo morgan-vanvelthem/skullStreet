@@ -306,7 +306,7 @@ void Game::nextLevel()
                         qDebug() << "Fin destruction enemies";
 
                         QTimer::singleShot(100, this, [this](){
-                            WinScreen* winScreen = new WinScreen();
+                            WinScreen* winScreen = new WinScreen(itsPlayerScore);
                             winScreen->show();
                             if (gui) {
                                 gui->close();  // ferme la fenêtre principale du jeu
@@ -394,7 +394,7 @@ void Game::gameLoop()
                 itsEnemy = nullptr;
 
             }
-            qDebug() << "Fin destruction enemies";
+            qDebug() << "Fin destruction enemies";            
 
             QTimer::singleShot(100, this, [this](){
                 GameOver* gameOver = new GameOver();

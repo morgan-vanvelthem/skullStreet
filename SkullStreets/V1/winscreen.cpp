@@ -32,8 +32,8 @@ void ImageButton3::leaveEvent(QEvent* event) {
 }
 
 
-WinScreen::WinScreen(QWidget* parent)
-    : QWidget(parent)
+WinScreen::WinScreen(int finalScore, QWidget* parent)
+    : QWidget(parent), score(finalScore)
 {
     QVBoxLayout* layout = new QVBoxLayout(this);
 
@@ -149,7 +149,7 @@ void WinScreen::handleLeaderboardClicked() {
         player->stop();
     }
     this->close();
-    leaderboardScreen *leaderboardscreen = new leaderboardScreen();
+    leaderboardScreen *leaderboardscreen = new leaderboardScreen(score);
     leaderboardscreen->show();
 }
 

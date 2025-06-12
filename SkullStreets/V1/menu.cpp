@@ -8,6 +8,8 @@
 #include <QApplication>
 #include <QPainter>
 #include <QSoundEffect>
+#include "settingscreen.h"
+#include "creditscreen.h"
 
 
 ImageButton::ImageButton(QWidget* parent)
@@ -155,6 +157,8 @@ Menu::Menu(QWidget* parent)
 
     connect(startButton, &QPushButton::clicked, this, &Menu::handleStartClicked);
     connect(quitButton, &QPushButton::clicked, this, &Menu::handleQuitClicked);
+    connect(settingsButton, &QPushButton::clicked, this, &Menu::handleSettingsClicked);
+    connect(creditsButton, &QPushButton::clicked, this, &Menu::handleCreditClicked);
 
 
 }
@@ -196,6 +200,27 @@ void Menu::handleStartClicked() {
     gui->show();
 
 }
+
+void Menu::handleSettingsClicked() {
+    if (player) {
+        player->stop();
+    }
+
+    this->close();
+    settingScreen *settings = new settingScreen();
+    settings->show();
+
+}
+
+void Menu::handleCreditClicked(){
+    if (player) {
+        player->stop();
+    }
+
+    this->close();
+    creditScreen *credits = new creditScreen();
+    credits->show();
+};
 
 
 void Menu::paintEvent(QPaintEvent* event) {

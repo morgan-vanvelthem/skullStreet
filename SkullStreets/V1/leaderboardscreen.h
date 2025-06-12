@@ -14,6 +14,9 @@
 #include <map.h>
 #include <menu.h>
 
+class Game;
+
+
 class ImageButton4 : public QPushButton {
     Q_OBJECT
 public:
@@ -39,7 +42,7 @@ public:
     ImageButton4* menuButton;
     QLabel* leaderboardImage;
 
-    explicit leaderboardScreen(QWidget* parent = nullptr);
+    explicit leaderboardScreen(int score, QWidget* parent = nullptr);
     ~leaderboardScreen();
 
     void setupButtons();
@@ -51,6 +54,10 @@ public:
 public slots:
     void handleRegisterClicked();
     void handleMenuClicked();
+
+private:
+    int score;
+
 };
 
 

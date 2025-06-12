@@ -4,10 +4,21 @@
 //================================================================================
 
 #include "leaderboardscreen.h"
+
+#include <QFile>
+#include <QTextStream>
 #include <QMessageBox>
-#include <QApplication>
+#include <QStandardPaths>
+#include <QPair>
+#include <QList>
+#include <QIcon>
+#include <QLineEdit>
+#include <QDialog>
 #include <QPainter>
-#include <QSoundEffect>
+#include <QUrl>
+
+#include <algorithm>
+
 
 
 ImageButton4::ImageButton4(QWidget* parent)
@@ -32,8 +43,8 @@ void ImageButton4::leaveEvent(QEvent* event) {
 }
 
 
-leaderboardScreen::leaderboardScreen(QWidget* parent)
-    : QWidget(parent)
+leaderboardScreen::leaderboardScreen(int score, QWidget* parent)
+    : QWidget(parent), score(score)
 {
     QVBoxLayout* layout = new QVBoxLayout(this);
 
@@ -53,11 +64,11 @@ leaderboardScreen::leaderboardScreen(QWidget* parent)
 
     // Définir les icônes normal et hover
     menuButton->setIcons(":/divers/screenTitle/MenuButton.png", ":/divers/screenTitle/MenuHolding.png");
-    registerButton->setIcons(":/divers/screenTitle/MenuButton.png", ":/divers/screenTitle/MenuHolding.png");
+    registerButton->setIcons(":/divers/screenTitle/RegisterButton.png", ":/divers/screenTitle/RegisterHolding.png");
 
     // Fixer la taille des boutons
     menuButton->setFixedSize(170, 90);
-    registerButton->setFixedSize(180, 90);
+    registerButton->setFixedSize(350, 90);
 
     // Boutons centrés horizontalement
     QHBoxLayout* menuButtonLayout = new QHBoxLayout();
@@ -95,11 +106,7 @@ leaderboardScreen::leaderboardScreen(QWidget* parent)
 
     connect(menuButton, &QPushButton::clicked, this, &leaderboardScreen::handleMenuClicked);
     connect(registerButton, &QPushButton::clicked, this, &leaderboardScreen::handleRegisterClicked);
-
-
 }
-
-
 
 void leaderboardScreen::setupButtons() {
     // Appliquer une image à chaque bouton
@@ -141,9 +148,77 @@ void leaderboardScreen::paintEvent(QPaintEvent* event) {
     painter.drawPixmap(rect(), background);
 }
 
+
+
 void leaderboardScreen::handleRegisterClicked() {
-    QApplication::quit();
-}
+    QDialog* dialog = new QDialog(this);
+    dialog->setWindowTitle("Register your score");
+    dialog->setModal(true);
+    dialog->setFixedSize(300, 200);
+
+    QLabel* scoreLabel = new QLabel(QString("Your score : %1").arg(score), dialog);
+    QLabel* pseudoLabel = new QLabel("Enter your username :", dialog);
+    QLineEdit* lineEdit = new QLineEdit(dialog);
+    QPushButton* validateButton = new QPushButton("Confirm", dialog);
+
+    QVBoxLayout* layout = new QVBoxLayout(dialog);
+    layout->addWidget(scoreLabel);
+    layout->addWidget(pseudoLabel);
+    layout->addWidget(lineEdit);
+    layout->addWidget(validateButton);
+    dialog->setLayout(layout);
+
+    connect(validateButton, &QPushButton::clicked, dialog, [=]() {
+        QString pseudo = lineEdit->text().trimmed();
+        if (pseudo.isEmpty()) {
+            QMessageBox::warning(dialog, "Error", "Enter an username");
+            return;
+        }
+
+        QFile file("leaderboard.txt");
+        if (!file.open(QIODevice::ReadWrite | QIODevice::Text)) {
+            QMessageBox::warning(dialog, "Error", "Unable to open leaderboard.txt");
+            return;
+        }
+
+        QTextStream in(&file);
+        QList<QPair<QString, int>> entries;
+
+        // Lecture de toutes les lignes
+        while (!in.atEnd()) {
+            QString line = in.readLine();
+            QStringList parts = line.split(',');
+            if (parts.size() == 2) {
+                QString name = parts[0].trimmed();
+                int sc = parts[1].trimmed().toInt();
+                entries.append(qMakePair(name, sc));
+            }
+        }
+
+        // Ajout de la nouvelle entrée
+        entries.append(qMakePair(pseudo, score));
+
+        // Tri décroissant
+        std::sort(entries.begin(), entries.end(), [](const auto &a, const auto &b) {
+            return a.second > b.second;
+        });
+
+        // Repositionne au début et vide le fichier
+        file.seek(0);
+        file.resize(0);
+
+        QTextStream out(&file);
+        for (const auto &entry : entries) {
+            out << entry.first << ", " << entry.second << "\n";
+        }
+
+        file.close();
+        dialog->accept();
+    });
+};
+
+
+
 
 
 leaderboardScreen::~leaderboardScreen() {

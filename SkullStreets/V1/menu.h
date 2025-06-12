@@ -60,6 +60,8 @@ public:
 
 public slots:
     void handleStartClicked();
+    void handleCreditClicked();
+    void handleSettingsClicked();
     void handleQuitClicked();
 
 };

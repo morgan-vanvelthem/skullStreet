@@ -34,7 +34,7 @@ settingScreen::settingScreen(QWidget* parent)
 
     // Création et ajout du titre (image)
     settingsImage = new QLabel(this);
-    QPixmap pixmap(":/divers/gameOverWin/GameOver.png");
+    QPixmap pixmap(":/divers/screenTitle/SettingsTitle.png");
     settingsImage->setPixmap(pixmap);
     settingsImage->setAlignment(Qt::AlignCenter);
     settingsImage->adjustSize();
@@ -78,7 +78,7 @@ settingScreen::settingScreen(QWidget* parent)
     player = new QMediaPlayer(this);
     audioOutput = new QAudioOutput(this);
     player->setAudioOutput(audioOutput);
-    player->setSource(QUrl("qrc:/divers/sfx/gameOverMusic.mp3"));
+    player->setSource(QUrl("qrc:/divers/sfx/menuMusic.mp3"));
     audioOutput->setVolume(0.5);
     player->play();
 
@@ -134,7 +134,7 @@ void settingScreen::handleMenuClicked() {
 void settingScreen::paintEvent(QPaintEvent* event) {
     QWidget::paintEvent(event);
     QPainter painter(this);
-    QPixmap background(":/divers/backgrounds/LoseBackground.png");
+    QPixmap background(":/divers/backgrounds/settingsBackground.png");
     painter.drawPixmap(rect(), background);
 }
 

@@ -41,7 +41,7 @@ public:
     ImageButton3* quitButton;
     QLabel* winnerImage;
 
-    explicit WinScreen(QWidget* parent = nullptr);
+    explicit WinScreen(int finalScore, QWidget* parent = nullptr);
     ~WinScreen(); // Important pour arrêter la musique
 
     void setupButtons();
@@ -54,5 +54,8 @@ public slots:
     void handleMenuClicked();
     void handleLeaderboardClicked();
     void handleQuitClicked();
+
+private:
+    int score;
 };
 #endif // WINSCREEN_H

@@ -9,9 +9,6 @@
 #include <QMediaPlayer>
 #include <QAudioOutput>
 
-#include <game.h>
-#include <gui.h>
-#include <map.h>
 #include <menu.h>
 
 
@@ -37,6 +34,9 @@ public:
     ImageButton5* volumeUpButton;
     ImageButton5* volumeDownButton;
     QLabel* settingsImage;
+    QLabel* volumeTitle;
+    QLabel* volumeBar;
+    QLabel* volumePoint;
 
     explicit settingScreen(QWidget* parent = nullptr);
     ~settingScreen(); // Important pour arrêter la musique
