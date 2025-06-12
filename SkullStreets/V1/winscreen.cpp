@@ -86,7 +86,7 @@ WinScreen::WinScreen(QWidget* parent)
 
     setLayout(layout);
     setStyleSheet("background: transparent;");
-    show(); // test avec show() au lieu de showFullScreen()
+    showFullScreen(); // test avec show() au lieu de showFullScreen()
 
     player = new QMediaPlayer(this);
     audioOutput = new QAudioOutput(this);

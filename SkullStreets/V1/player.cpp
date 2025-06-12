@@ -98,7 +98,7 @@ void Player::move(Direction direction, std::vector<Obstacle*> someObstacles) {
         }
 
         // Collision normale pour les autres obstacles avec la hitbox réduite
-        if (futureHitbox.intersects(obstacleRect)) {
+        if (futureHitbox.intersects(obstacleRect) && obs->itsType != NoObstacle) {
             collision = true;
             break;
         }

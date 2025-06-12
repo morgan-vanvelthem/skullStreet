@@ -341,6 +341,29 @@ void Game::computeScore()
 
 void Game::gameLoop()
 {
+    if (currentLevel == 5 && itsEnemy && itsObstacle)
+    {
+        for (Enemy *enemy : *itsEnemy)
+        {
+            if (!enemy) continue; // sécurité
+
+            if (enemy->type == Boss && enemy->isDead)
+            {
+                for (Obstacle *obs : *itsObstacle)
+                {
+                    if (!obs) continue; // sécurité
+
+                    int x = 1600;
+                    int y = 400;
+
+                    if (obs->obstacleCoordinatesX == x && obs->obstacleCoordinatesY == y)
+                    {
+                        obs->itsType = NoObstacle;
+                    }
+                }
+            }
+        }
+    }
 
     if (!map || !itsPlayer) return;
 
