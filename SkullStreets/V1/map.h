@@ -25,6 +25,7 @@ public:
     int nbTrap;
     int nbEnemys;
     QString currentMapPath;
+    QString itemStr ;
 
     vector<Obstacle*> itsObstacles;
     vector<Item*> itsItems;

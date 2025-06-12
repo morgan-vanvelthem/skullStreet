@@ -110,7 +110,7 @@ Wall 1400 600
 
 Door 1800 800
 
-Barrel 100 100 HealthBuff
+Barrel 100 100 Helmet
 Barrel 100 875 Sword
 Barrel 1750 175 SpeedBuff
 Barrel 1750 525 Key

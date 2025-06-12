@@ -61,11 +61,11 @@ Game::Game(QObject *parent)
     currentLevel = 1;
 
 
-    audioPlayer->setAudioOutput(audioOutput);
-    audioPlayer->setSource(QUrl("qrc:/divers/sfx/mossySewer.mp3"));
-    audioOutput->setVolume(0.5);
-    audioPlayer->setLoops(QMediaPlayer::Infinite);
-    audioPlayer->play();
+    // audioPlayer->setAudioOutput(audioOutput);
+    // audioPlayer->setSource(QUrl("qrc:/divers/sfx/mossySewer.mp3"));
+    // audioOutput->setVolume(0.5);
+    // audioPlayer->setLoops(QMediaPlayer::Infinite);
+    // audioPlayer->play();
 
     connect(itsTimer, &QTimer::timeout, this, &Game::gameLoop);
     itsTimer->start(50);
@@ -109,6 +109,7 @@ void Game::replaceBarilItem() {
 
                 // Même si c'est None ou NoItem, on crée l'item (il sera ignoré après collision si besoin)
                 itsItems->push_back(new Item(barrelX, barrelY, itemType, 0, 0, 0.0));
+
 
                 // Repousser le joueur
                 const int pushAmount = 15;
@@ -296,10 +297,6 @@ void Game::nextLevel()
                     itsPlayer->HitBoxAtk = QRect(itsPlayer->playerCoordinates.coordinateX,itsPlayer->playerCoordinates.coordinateY,0,0);
                     itsPlayer->PLayerkey = false;
 
-                    helmetGiven = false;
-                    keyGiven = false;
-                    speedGiven = false;
-                    swordGiven = false;
                     currentLevel++;
                 }
 

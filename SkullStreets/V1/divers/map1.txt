@@ -89,7 +89,7 @@ Wall 1200 900
 
 Door 1800 700
 
-Barrel 550 600 HealthBuff
+Barrel 550 600 Helmet
 Barrel 700 600 None
 Barrel 325 450 Key
 Barrel 1300 100 SpeedBuff

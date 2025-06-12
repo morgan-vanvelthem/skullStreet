@@ -54,13 +54,13 @@ void Map::initMapFromFile(const QString& filePath)
             ItemType item = None;
             if (tokens.size() >= 4)
             {
-                QString itemStr = tokens[3];
+                itemStr = tokens[3];
 
                 if (itemStr == "Helmet") item = Helmet;
                 else if (itemStr == "HealthBuff") item = HealthBuff;
+                else if (itemStr == "Key") item = Key;
                 else if (itemStr == "Sword") item = Sword;
                 else if (itemStr == "SpeedBuff") item = SpeedBuff;
-                else if (itemStr == "Key") item = Key;
                 else item = None; // Inconnu ou vide
             }
 

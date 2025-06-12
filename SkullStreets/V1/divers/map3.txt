@@ -115,9 +115,9 @@ Wall 1000 800
 
 Door 1800 400
 
-Barrel 900 225 HealthBuff
+Barrel 900 225 Helmet
 Barrel 1750 100 None
-Barrel 1750 950 HealthBuff
+Barrel 1750 950 Helmet
 Barrel 325 400 Key
 
 Enemy1 950 200

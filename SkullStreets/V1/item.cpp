@@ -6,6 +6,7 @@
 #include "player.h"
 #include <iostream>
 #include <qdebug.h>
+
 using namespace std;
 
 #include "item.h"
@@ -94,6 +95,14 @@ void Item::CollisionPlayer(Player& player) {
         if(type == ItemType::Key)
         {
             player.PLayerkey = true;
+        }
+        else if(type == ItemType::Sword)
+        {
+            player.swordGiven = true;
+        }
+        else if(type == ItemType::SpeedBuff)
+        {
+            player.speedGiven = true;
         }
         this->use(player);
         // Marque l'item comme "utilisé" pour suppression
