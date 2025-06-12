@@ -71,6 +71,19 @@
         <file>divers/screenTitle/SettingsTitle.png</file>
         <file>divers/screenTitle/RegisterButton.png</file>
         <file>divers/screenTitle/RegisterHolding.png</file>
+        <file>divers/settings/VolumeDownButton.png</file>
+        <file>divers/settings/VolumeUpButton.png</file>
+        <file>divers/sfx/modifyVolume.mp3</file>
+        <file>divers/backgrounds/settingsBackground.png</file>
+        <file>divers/screenTitle/CreditsTitle.png</file>
+        <file>divers/names/CaillaudEvans.png</file>
+        <file>divers/names/NaitBrahimBayane.png</file>
+        <file>divers/names/VanvelthemMorgan.png</file>
+        <file>divers/names/ZidaneSalim.png</file>
+        <file>divers/settings/VolumeBar.png</file>
+        <file>divers/settings/VolumeDownHolding.png</file>
+        <file>divers/settings/VolumePoint.png</file>
+        <file>divers/settings/VolumeUpHolding.png</file>
         <file>divers/images/invisbleWall.png</file>
     </qresource>
 </RCC>

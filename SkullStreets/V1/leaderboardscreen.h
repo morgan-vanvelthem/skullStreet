@@ -10,10 +10,12 @@
 #include <QAudioOutput>
 
 #include <game.h>
-#include <winscreen.h>
 #include <gui.h>
 #include <map.h>
 #include <menu.h>
+
+class Game;
+
 
 class ImageButton4 : public QPushButton {
     Q_OBJECT
@@ -40,8 +42,8 @@ public:
     ImageButton4* menuButton;
     QLabel* leaderboardImage;
 
-    explicit leaderboardScreen(QWidget* parent = nullptr);
-    ~leaderboardScreen(); // Important pour arrêter la musique
+    explicit leaderboardScreen(int score, QWidget* parent = nullptr);
+    ~leaderboardScreen();
 
     void setupButtons();
     void paintEvent(QPaintEvent *event) override;
@@ -52,6 +54,11 @@ public:
 public slots:
     void handleRegisterClicked();
     void handleMenuClicked();
+    void updateVolume(int newVolume);
+
+private:
+    int score;
+
 };
 
 

@@ -67,6 +67,8 @@ public:
 
 public slots:
     void gameLoop();
+    void updateVolume(int newVolume);
+
 
 
 };

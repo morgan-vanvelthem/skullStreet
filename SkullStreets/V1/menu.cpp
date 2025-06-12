@@ -4,10 +4,13 @@
 //================================================================================
 
 #include "menu.h"
+#include "settingsmanager.h"
 #include <QMessageBox>
 #include <QApplication>
 #include <QPainter>
 #include <QSoundEffect>
+#include "settingscreen.h"
+#include "creditscreen.h"
 
 
 ImageButton::ImageButton(QWidget* parent)
@@ -139,26 +142,32 @@ Menu::Menu(QWidget* parent)
     showFullScreen();
     this->setStyleSheet("background: transparent;");
 
-    // player = new QMediaPlayer(this);
-    // audioOutput = new QAudioOutput(this);
-    // player->setAudioOutput(audioOutput);
-    // player->setSource(QUrl("qrc:/divers/sfx/menuMusic.mp3"));
-    // audioOutput->setVolume(0.5);
-    // player->play();
+    player = new QMediaPlayer(this);
+    audioOutput = new QAudioOutput(this);
+    player->setAudioOutput(audioOutput);
+    player->setSource(QUrl("qrc:/divers/sfx/menuMusic.mp3"));
 
-    // connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
-    //     if (status == QMediaPlayer::EndOfMedia) {
-    //         player->setPosition(0);
-    //         player->play();
-    //     }
-    // });
+    int vol = SettingsManager::instance().volume();
+    audioOutput->setVolume(vol / 100.0);
+
+    player->play();
+
+    connect(&SettingsManager::instance(), &SettingsManager::volumeChanged,
+            this, &Menu::updateVolume);
 
     connect(startButton, &QPushButton::clicked, this, &Menu::handleStartClicked);
     connect(quitButton, &QPushButton::clicked, this, &Menu::handleQuitClicked);
+    connect(settingsButton, &QPushButton::clicked, this, &Menu::handleSettingsClicked);
+    connect(creditsButton, &QPushButton::clicked, this, &Menu::handleCreditClicked);
 
 
 }
 
+void Menu::updateVolume(int newVolume) {
+    if (audioOutput) {
+        audioOutput->setVolume(newVolume / 100.0);
+    }
+}
 
 
 void Menu::setupButtons() {
@@ -196,6 +205,27 @@ void Menu::handleStartClicked() {
     gui->show();
 
 }
+
+void Menu::handleSettingsClicked() {
+    if (player) {
+        player->stop();
+    }
+
+    this->close();
+    settingScreen *settings = new settingScreen();
+    settings->show();
+
+}
+
+void Menu::handleCreditClicked(){
+    if (player) {
+        player->stop();
+    }
+
+    this->close();
+    creditScreen *credits = new creditScreen();
+    credits->show();
+};
 
 
 void Menu::paintEvent(QPaintEvent* event) {

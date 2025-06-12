@@ -24,6 +24,7 @@ SOURCES += \
     obstacle.cpp \
     player.cpp \
     settingscreen.cpp \
+    settingsmanager.cpp \
     trap.cpp \
     winscreen.cpp
 
@@ -40,6 +41,7 @@ HEADERS += \
     obstacle.h \
     player.h \
     settingscreen.h \
+    settingsmanager.h \
     trap.h \
     typeDef.h \
     winscreen.h

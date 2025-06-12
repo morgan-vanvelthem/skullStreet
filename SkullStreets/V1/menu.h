@@ -15,7 +15,7 @@
 #include <QMediaPlayer>
 #include <QAudioOutput>
 
-
+#include "settingsmanager.h"
 #include <game.h>
 #include <gui.h>
 #include <map.h>
@@ -60,6 +60,9 @@ public:
 
 public slots:
     void handleStartClicked();
+    void handleCreditClicked();
+    void handleSettingsClicked();
+    void updateVolume(int newVolume);
     void handleQuitClicked();
 
 };

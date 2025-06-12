@@ -57,6 +57,8 @@ public:
 public slots:
     void handleMenuClicked();
     void handleQuitClicked();
+    void updateVolume(int newVolume);
+
 };
 
 #endif // GAMEOVER_H

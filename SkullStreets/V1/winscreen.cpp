@@ -4,6 +4,7 @@
 //================================================================================
 
 #include "winscreen.h"
+#include "settingsmanager.h"
 #include <QMessageBox>
 #include <QApplication>
 #include <QPainter>
@@ -31,9 +32,8 @@ void ImageButton3::leaveEvent(QEvent* event) {
     QPushButton::leaveEvent(event);
 }
 
-
-WinScreen::WinScreen(QWidget* parent)
-    : QWidget(parent)
+WinScreen::WinScreen(int finalScore, QWidget* parent)
+    : QWidget(parent), score(finalScore)
 {
     QVBoxLayout* layout = new QVBoxLayout(this);
 
@@ -92,7 +92,10 @@ WinScreen::WinScreen(QWidget* parent)
     audioOutput = new QAudioOutput(this);
     player->setAudioOutput(audioOutput);
     player->setSource(QUrl("qrc:/divers/sfx/winMusic.mp3"));
-    audioOutput->setVolume(0.5);
+
+    int vol = SettingsManager::instance().volume();
+    audioOutput->setVolume(vol / 100.0);
+
     player->play();
 
     connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
@@ -102,21 +105,32 @@ WinScreen::WinScreen(QWidget* parent)
         }
     });
 
+    connect(&SettingsManager::instance(), &SettingsManager::volumeChanged,
+            this, &WinScreen::updateVolume);
+
+    connect(leaderboardButton, &QPushButton::clicked, this, &WinScreen::handleLeaderboardClicked);
     connect(menuButton, &QPushButton::clicked, this, &WinScreen::handleMenuClicked);
     connect(quitButton, &QPushButton::clicked, this, &WinScreen::handleQuitClicked);
 
 
 }
 
+void WinScreen::updateVolume(int newVolume) {
+    if (audioOutput)
+        audioOutput->setVolume(newVolume / 100.0);
+}
 
 
 void WinScreen::setupButtons() {
     // Appliquer une image à chaque bouton
     applyButtonStyle(menuButton, ":/divers/screenTitle/PlayButton.png");   // Remplace avec ton chemin
     applyButtonStyle(quitButton, ":/divers/screenTitle/LeaveButton.png");     // Remplace avec ton chemin
+    applyButtonStyle(leaderboardButton, ":/divers/screenTitle/LeaderboardButton.png");     // Remplace avec ton chemin
 
     menuButton->setFixedSize(160, 85);
     quitButton->setFixedSize(185, 85);
+    leaderboardButton->setFixedSize(350, 90);
+
 }
 
 void WinScreen::applyButtonStyle(QPushButton* button, const QString& iconPath) {
@@ -138,6 +152,15 @@ void WinScreen::handleMenuClicked() {
     this->close();
     Menu *menu = new Menu();
     menu->show();
+}
+
+void WinScreen::handleLeaderboardClicked() {
+    if (player) {
+        player->stop();
+    }
+    this->close();
+    leaderboardScreen *leaderboardscreen = new leaderboardScreen(score);
+    leaderboardscreen->show();
 }
 
 

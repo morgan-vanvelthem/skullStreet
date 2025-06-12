@@ -4,6 +4,7 @@
 //================================================================================
 
 #include "gameover.h"
+#include "settingsmanager.h"
 #include <QMessageBox>
 #include <QApplication>
 #include <QPainter>
@@ -81,19 +82,18 @@ GameOver::GameOver(QWidget* parent)
     setStyleSheet("background: transparent;");
     showFullScreen(); // test avec show() au lieu de showFullScreen()
 
-    // player = new QMediaPlayer(this);
-    // audioOutput = new QAudioOutput(this);
-    // player->setAudioOutput(audioOutput);
-    // player->setSource(QUrl("qrc:/divers/sfx/gameOverMusic.mp3"));
-    // audioOutput->setVolume(0.5);
-    // player->play();
+    player = new QMediaPlayer(this);
+    audioOutput = new QAudioOutput(this);
+    player->setAudioOutput(audioOutput);
+    player->setSource(QUrl("qrc:/divers/sfx/gameOverMusic.mp3"));
 
-    // connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
-    //     if (status == QMediaPlayer::EndOfMedia) {
-    //         player->setPosition(0);
-    //         player->play();
-    //     }
-    // });
+    int vol = SettingsManager::instance().volume();
+    audioOutput->setVolume(vol / 100.0);
+
+    player->play();
+
+    connect(&SettingsManager::instance(), &SettingsManager::volumeChanged,
+            this, &GameOver::updateVolume);
 
     connect(menuButton, &QPushButton::clicked, this, &GameOver::handleMenuClicked);
     connect(quitButton, &QPushButton::clicked, this, &GameOver::handleQuitClicked);
@@ -102,6 +102,10 @@ GameOver::GameOver(QWidget* parent)
 }
 
 
+void GameOver::updateVolume(int newVolume) {
+    if (audioOutput)
+        audioOutput->setVolume(newVolume / 100.0);
+}
 
 void GameOver::setupButtons() {
     // Appliquer une image à chaque bouton

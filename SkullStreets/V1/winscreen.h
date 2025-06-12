@@ -9,6 +9,7 @@
 #include <QAudioOutput>
 
 #include <game.h>
+#include <leaderboardscreen.h>
 #include <gui.h>
 #include <map.h>
 #include <menu.h>
@@ -40,7 +41,7 @@ public:
     ImageButton3* quitButton;
     QLabel* winnerImage;
 
-    explicit WinScreen(QWidget* parent = nullptr);
+    explicit WinScreen(int finalScore, QWidget* parent = nullptr);
     ~WinScreen(); // Important pour arrêter la musique
 
     void setupButtons();
@@ -51,6 +52,11 @@ public:
 
 public slots:
     void handleMenuClicked();
+    void handleLeaderboardClicked();
     void handleQuitClicked();
+    void updateVolume(int newVolume);
+
+private:
+    int score;
 };
 #endif // WINSCREEN_H

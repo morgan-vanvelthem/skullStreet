@@ -9,9 +9,6 @@
 #include <QMediaPlayer>
 #include <QAudioOutput>
 
-#include <game.h>
-#include <gui.h>
-#include <map.h>
 #include <menu.h>
 
 
@@ -36,6 +33,7 @@ class settingScreen: public QWidget {
 public:
     ImageButton5* volumeUpButton;
     ImageButton5* volumeDownButton;
+    ImageButton5* menuButton;
     QLabel* settingsImage;
 
     explicit settingScreen(QWidget* parent = nullptr);
@@ -44,12 +42,22 @@ public:
     void setupButtons();
     void paintEvent(QPaintEvent *event) override;
     void applyButtonStyle(QPushButton* button, const QString& iconPath);
+
+private:
+    int currentVolume = 50;
+    QLabel* volumeBar;
+    QLabel* volumePoint;
     QMediaPlayer* player;
     QAudioOutput* audioOutput;
+    void updateVolumePointPosition();
+
+
 
 public slots:
+    void handleVolumeUpClicked();
+    void handleVolumeDownClicked();
+    void updateVolume(int newVolume);
     void handleMenuClicked();
-    void handleQuitClicked();
 
 };
 
