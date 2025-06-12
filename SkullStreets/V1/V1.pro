@@ -22,7 +22,8 @@ SOURCES += \
     menu.cpp \
     obstacle.cpp \
     player.cpp \
-    trap.cpp
+    trap.cpp \
+    winscreen.cpp
 
 HEADERS += \
     enemy.h \
@@ -36,7 +37,8 @@ HEADERS += \
     obstacle.h \
     player.h \
     trap.h \
-    typeDef.h
+    typeDef.h \
+    winscreen.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

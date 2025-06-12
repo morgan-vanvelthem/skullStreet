@@ -277,36 +277,6 @@ void GUI::drawObstacles(QPainter* painter)
             QPixmap scaled = obst->sprite.scaled(reversedFinalDoorRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
             painter->drawPixmap(reversedFinalDoorRect.topLeft(), scaled);
         }
-        else if(obst->itsType == Win)
-        {
-            QRect youWinRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1920, 1080);
-            QPixmap scaled = obst->sprite.scaled(youWinRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(youWinRect.topLeft(), scaled);
-        }
-        else if(obst->itsType == Lose)
-        {
-            QRect youLoseRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1920, 1080);
-            QPixmap scaled = obst->sprite.scaled(youLoseRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(youLoseRect.topLeft(), scaled);
-        }
-        else if(obst->itsType == LeaderboardArrow)
-        {
-            QRect leaderboardArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
-            QPixmap scaled = obst->sprite.scaled(leaderboardArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(leaderboardArrowRect.topLeft(), scaled);
-        }
-        else if(obst->itsType == MenuArrow)
-        {
-            QRect menuArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
-            QPixmap scaled = obst->sprite.scaled(menuArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(menuArrowRect.topLeft(), scaled);
-        }
-        else if(obst->itsType == EndScreenArrow)
-        {
-            QRect endScreenArrowRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 1280, 720);
-            QPixmap scaled = obst->sprite.scaled(endScreenArrowRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(endScreenArrowRect.topLeft(), scaled);
-        }
     }
 }
 

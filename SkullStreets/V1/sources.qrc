@@ -56,9 +56,11 @@
         <file>divers/perso/aveccasque/grand/aveccasque_grand_sword.png</file>
         <file>divers/perso/aveccasque/petit/aveccasque_petit_sword-3.png</file>
         <file>divers/perso/sanscasque/grand/sanscasque_grand_sword.png</file>
+        <file>divers/screenTitle/LeaderboardButton.png</file>
+        <file>divers/screenTitle/LeaderboardHolding.png</file>
+        <file>divers/screenTitle/SettingsButton.png</file>
+        <file>divers/screenTitle/SettingsHolding.png</file>
+        <file>divers/gameOverWin/WinBackground.png</file>
+        <file>divers/sfx/winMusic.mp3</file>
     </qresource>
 </RCC>
-
-
-
-

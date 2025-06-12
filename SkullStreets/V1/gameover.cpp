@@ -138,15 +138,11 @@ void GameOver::handleMenuClicked() {
 
 
 void GameOver::paintEvent(QPaintEvent* event) {
-    QWidget::paintEvent(event);  // <-- d'abord la base (dessine enfants et fond)
+    QWidget::paintEvent(event);
     QPainter painter(this);
     QPixmap background(":/divers/gameOverWin/LoseBackground.png");
     painter.drawPixmap(rect(), background);
 }
-
-
-
-
 
 void GameOver::handleQuitClicked() {
     QApplication::quit();
