@@ -47,7 +47,7 @@ Game::Game(QObject *parent)
     itsEnemy = new std::vector<Enemy *>();
 
 
-    map = new Map(":/divers/map5.txt"); // initial map
+    map = new Map(":/divers/map1.txt"); // initial map
     itsEnemy = &(map->itsEnemys);
     itsTraps = &(map->itsTraps);
     itsObstacle = &(map->itsObstacles);
@@ -266,20 +266,6 @@ void Game::nextLevel()
                     nextMapPath = ":/divers/map5.txt";
                 else if (currentMapPath == ":/divers/map5.txt")
                 {
-                    /*
-                    for(Enemy *enemy : *itsEnemy)
-                    {
-                        if(enemy->type != Boss)
-                            {
-                            for (Obstacle *obs : *itsObstacle)
-                            {
-                                if()
-                            }
-                            }
-                    }
-                    */
-
-                    qDebug("Qeiugbegbegbegbiuegb");
                     nextMapPath = ":/divers/mapWin.txt";
                     if (gui && !gui->gameOverShown) {
                         gui->gameOverShown = true;

@@ -90,6 +90,13 @@ void Map::initMapFromFile(const QString& filePath)
             itsObstacles.push_back(obs);
             nbObstacles++;
         }
+        else if (id == "invisibleWall")
+        {
+            Obstacle* obs = new Obstacle(x, y, 100, 200, doorExit);
+            obs->sprite.load(":/divers/images/invisibleWall.png");
+            itsObstacles.push_back(obs);
+            nbObstacles++;
+        }
         else if (id == "NoObstacle")
         {
             Obstacle* obs = new Obstacle(x, y, 0, 0, NoObstacle);

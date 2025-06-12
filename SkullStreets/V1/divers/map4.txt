@@ -56,6 +56,7 @@ Wall 0 1100
 Wall 0 1200
 Wall 0 1300
 Wall 0 1400
+invisibleWall 0 1500
 
 Wall 300 200
 Wall 400 200

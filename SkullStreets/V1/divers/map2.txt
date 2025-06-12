@@ -46,6 +46,9 @@ Wall 0 100
 Wall 0 200
 Wall 0 300
 Wall 0 400
+
+invisibleWall 0 500
+
 Wall 0 700
 Wall 0 800
 Wall 0 900
