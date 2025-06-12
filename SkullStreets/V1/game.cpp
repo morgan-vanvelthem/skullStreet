@@ -20,7 +20,7 @@ Game::Game(QObject *parent)
     itsTimer(new QTimer(this)),
     currentLevel(0),
     itsLevelWidth(2000),
-    itsLevelBottom(1200),
+    itsLevelBottom(2000),
     itsPlayerScore(300),
     itsPlayer(nullptr),
     itsEnemy(nullptr),
@@ -46,7 +46,7 @@ Game::Game(QObject *parent)
     itsEnemy = new std::vector<Enemy *>();
 
 
-    map = new Map(":/divers/map3.txt");
+    map = new Map(":/divers/map4.txt"); // initial map
     itsEnemy = &(map->itsEnemys);
     itsTraps = &(map->itsTraps);
     itsObstacle = &(map->itsObstacles);
