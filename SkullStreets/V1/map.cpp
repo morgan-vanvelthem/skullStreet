@@ -125,7 +125,13 @@ void Map::initMapFromFile(const QString& filePath)
         }
         else if (id == "Enemy2")
         {
-            Enemy* e = new Enemy({x, y}, 60, 60, Enemy2);
+            Enemy* e = new Enemy({x, y}, 16, 22, Enemy2);
+            itsEnemys.push_back(e);
+            nbEnemys++;
+        }
+        else if (id == "Enemy3")
+        {
+            Enemy* e = new Enemy({x, y}, 16, 22, Enemy3);
             itsEnemys.push_back(e);
             nbEnemys++;
         }
