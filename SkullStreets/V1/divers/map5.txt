@@ -140,7 +140,7 @@ Spikes 500 850
 Door 1800 400
 
 Barrel 900 225
-Barrel 1750 100
+Barrel 1750 100 Key
 Barrel 1750 950
 Barrel 325 400
 

@@ -180,11 +180,11 @@ Wall 800 1000
 
 Door 2900 400
 
-Barrel 450 1225
-Barrel 1050 325
-Barrel 1325 300
-Barrel 2025 300
-Barrel 2575 850
+Barrel 450 1225 Key
+Barrel 1050 325 Helmet
+Barrel 1325 300 Helmet
+Barrel 2025 300 SpeedBuff
+Barrel 2575 850 Sword
 
 FlamethrowerUp 500 1500
 FlamethrowerDown 500 1600

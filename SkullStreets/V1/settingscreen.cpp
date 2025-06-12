@@ -102,8 +102,8 @@ void settingScreen::setupButtons() {
     applyButtonStyle(volumeUpButton, ":/divers/screenTitle/PlayButton.png");   // Remplace avec ton chemin
     applyButtonStyle(volumeDownButton, ":/divers/screenTitle/LeaveButton.png");     // Remplace avec ton chemin
 
-    menuButton->setFixedSize(160, 85);
-    quitButton->setFixedSize(185, 85);
+    volumeUpButton->setFixedSize(160, 85);
+    volumeDownButton->setFixedSize(185, 85);
 }
 
 void settingScreen::applyButtonStyle(QPushButton* button, const QString& iconPath) {
