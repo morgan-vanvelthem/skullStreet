@@ -34,44 +34,6 @@ void ImageButton::leaveEvent(QEvent* event) {
     QPushButton::leaveEvent(event);
 }
 
-
-/*
-
-
-Menu::Menu(QWidget* parent)
-    : QWidget(parent)
-{
-    startButton = new QPushButton("Jouer", this);
-    quitButton = new QPushButton("Quitter", this);
-    QVBoxLayout* layout = new QVBoxLayout(this);
-    layout->addWidget(startButton);
-    layout->addWidget(quitButton);
-
-    setLayout(layout);
-
-    connect(startButton, &QPushButton::clicked, this, &Menu::handleStartClicked);
-    connect(quitButton, &QPushButton::clicked, this, &Menu::handleQuitClicked);
-}
-
-
-
-void Menu::handleStartClicked() {
-    // Exemple d'action : afficher un message
-    this->close();
-    Game *game = new Game();    // Création de l’instance
-    GUI *gui = new GUI(game);   // On passe l’instance à GUI
-    gui->show();
-    // Ici tu peux lancer ta logique de démarrage de jeu/app
-}
-
-void Menu::handleQuitClicked() {
-    QApplication::quit();
-}
-
-
-*/
-
-
 // template préparé menu avec image par boutton
 
 Menu::Menu(QWidget* parent)
@@ -193,11 +155,8 @@ void Menu::applyButtonStyle(QPushButton* button, const QString& iconPath) {
 
 
 
-void Menu::handleStartClicked() {
-    // if (player) {
-    //     player->stop();
-    // }
-
+void Menu::handleStartClicked()
+{
     this->close();
     Game *game = new Game(this);
     GUI *gui = new GUI(game);

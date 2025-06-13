@@ -21,7 +21,6 @@ class GUI : public QWidget{
 public:
     Game* game;
     QTimer* timer;
-    // QWidget* window; // ou QWidget
     QSet<int> keysPressed;
     Map *istMap;
     int currentFramePlayer;

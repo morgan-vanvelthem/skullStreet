@@ -2,11 +2,6 @@
 #include "gui.h"
 #include "gameover.h"
 #include "winscreen.h"
-#include "qdialog.h"
-// #include <string>
-// #include <fstream>
-// #include <iostream>
-// #include <sstream>
 #include <QDebug>
 #include <QSoundEffect>
 
@@ -34,16 +29,8 @@ Game::Game(QObject *parent)
 
     uiParent = qobject_cast<QWidget*>(parent); // safe cast vers QWidget
     itsItems = new std::vector<Item *>();
-    // //itsItems->push_back(new Item(300, 300, Helmet, 1, 0, 0.0));
     itsItems->push_back(new Item(-1, -1, None, 0, 0, 0.0));
 
-
-    // Coordinates PosEnemy(150 , 150);
-    // itsEnemy = new std::vector<Enemy * >();
-    // itsEnemy->push_back(new Enemy(PosEnemy,50,50,Enemy1));
-
-    // itsTraps = new std::vector<Trap *>();
-    // itsTraps->push_back(new Trap(900,500,100,100,Flamethrower,1,2));
     itsEnemy = new std::vector<Enemy *>();
 
 
@@ -58,10 +45,7 @@ Game::Game(QObject *parent)
     itsPlayer->HitBoxAtk = QRect(itsPlayer->playerCoordinates.coordinateX,itsPlayer->playerCoordinates.coordinateY,0,0);
     itsPlayer->ScoreDeadEnemy = 0;
 
-
-
     currentLevel = 1;
-
 
     audioPlayer = new QMediaPlayer(this);
     audioOutput = new QAudioOutput(this);
@@ -73,8 +57,10 @@ Game::Game(QObject *parent)
 
     audioPlayer->play();
 
-    connect(audioPlayer, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
-        if (status == QMediaPlayer::EndOfMedia) {
+    connect(audioPlayer, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status)
+            {
+        if (status == QMediaPlayer::EndOfMedia)
+        {
             audioPlayer->setPosition(0);
             audioPlayer->play();
         }
@@ -92,17 +78,20 @@ Game::Game(QObject *parent)
 
 }
 
-void Game::updateVolume(int newVolume) {
+void Game::updateVolume(int newVolume)
+{
     if (audioOutput)
         audioOutput->setVolume(newVolume / 100.0);
 }
 
 
-void Game::setGUI(GUI* aGui) {
+void Game::setGUI(GUI* aGui)
+{
     gui = aGui;
 }
 
-void Game::replaceBarilItem() {
+void Game::replaceBarilItem()
+{
 
     if (!map || map->itsObstacles.empty() || !itsPlayer) return;
 
@@ -111,11 +100,13 @@ void Game::replaceBarilItem() {
                      itsPlayer->width,
                      itsPlayer->height);
 
-    for (size_t i = 0; i < map->itsObstacles.size(); ++i) {
+    for (size_t i = 0; i < map->itsObstacles.size(); ++i)
+    {
         Obstacle* obst = map->itsObstacles[i];
         if (!obst) continue;
 
-        if (obst->itsType == Barrel) {
+        if (obst->itsType == Barrel)
+        {
             QRect barrelRect(obst->obstacleCoordinatesX - 10,
                              obst->obstacleCoordinatesY - 10,
                              obst->itsWidth + 20,
@@ -159,7 +150,6 @@ void Game::replaceBarilItem() {
 
                 itsPlayer->player.moveTo(itsPlayer->playerCoordinates.coordinateX,
                                          itsPlayer->playerCoordinates.coordinateY);
-
                 break;
             }
         }
@@ -169,69 +159,25 @@ void Game::replaceBarilItem() {
 
 
 
-void Game::updateItems(Player& player) {
-    for (size_t i = 0; i < itsItems->size(); /* pas d'incrément ici */) {
+void Game::updateItems(Player& player)
+{
+    for (size_t i = 0; i < itsItems->size(); /* pas d'incrément ici */)
+    {
         Item* item = itsItems->at(i);
         item->CollisionPlayer(player);
 
-        if (item->type == ItemType::NoItem) {
+        if (item->type == ItemType::NoItem)
+        {
             delete item;
             itsItems->erase(itsItems->begin() + i);
             // Pas d'incrément, car on a supprimé l'élément courant, les suivants décalent à gauche
-        } else {
+        }
+        else
+        {
             ++i; // On incrémente seulement si on n'a pas supprimé
         }
     }
 }
-
-
-/*
-
-void Game::readLeaderboard(const string& filename) {
-    leaderboard.clear();  // on vide avant de lire
-
-    ifstream file(filename);
-    if (!file.is_open()) {
-        cerr << "Erreur ouverture" << endl;
-        return;
-    }
-
-    string line;
-    while (getline(file, line)) {
-        istringstream iss(line);
-        LeaderboardEntry entry;
-        if (iss >> entry.playerName >> entry.score) {
-            leaderboard.push_back(entry);
-        }
-    }
-
-    file.close();
-}
-
-void Game::writeLeaderboard(const string& filename) const {
-    ofstream file(filename);
-    if (!file.is_open()) {
-        cerr << "Erreur écriture" << endl;
-        return;
-    }
-
-    for (const auto& entry : leaderboard) {
-        file << entry.playerName << " " << entry.score << "\n";
-    }
-}
-
-
-void Game::verifName(const vector<LeaderboardEntry>& leaderboard) {
-    for (const auto& entry : leaderboard) {
-        if (entry.playerName.length() != 4) {
-            std::cerr << "Nom invalide : " << entry.playerName
-                      << " (doit faire exactement 4 lettres)" << std::endl;
-        }
-    }
-}
-
-*/
-
 
 void Game::resetEntities()
 {
@@ -292,32 +238,38 @@ void Game::nextLevel()
                 else if (currentMapPath == ":/divers/map5.txt")
                 {
                     nextMapPath = ":/divers/mapWin.txt";
-                    if (gui && !gui->gameOverShown) {
+                    if (gui && !gui->gameOverShown)
+                    {
                         gui->gameOverShown = true;
 
                         audioPlayer->stop();
 
-                        qDebug() << "Début destruction map";
-                        if (map) {
+                        //qDebug() << "Début destruction map";
+                        if (map)
+                        {
                             delete map;
                             map = nullptr;
                         }
 
-                        qDebug() << "Début destruction enemies";
-                        if (itsEnemy) {
-                            for (Enemy* enemy : *itsEnemy) {
+                        //qDebug() << "Début destruction enemies";
+                        if (itsEnemy)
+                        {
+                            for (Enemy* enemy : *itsEnemy)
+                            {
                                 delete enemy;
                             }
                             itsEnemy->clear();
                             itsEnemy = nullptr;
 
                         }
-                        qDebug() << "Fin destruction enemies";
+                        // qDebug() << "Fin destruction enemies";
 
-                        QTimer::singleShot(100, this, [this](){
+                        QTimer::singleShot(100, this, [this]()
+                                           {
                             WinScreen* winScreen = new WinScreen(itsPlayerScore);
                             winScreen->show();
-                            if (gui) {
+                            if (gui)
+                            {
                                 gui->close();  // ferme la fenêtre principale du jeu
                             }
                         });
@@ -349,7 +301,6 @@ void Game::nextLevel()
 
                     currentLevel++;
                 }
-
                 break;
             }
         }
@@ -394,42 +345,47 @@ void Game::gameLoop()
 
     if (!map || !itsPlayer) return;
 
-    if (isGameOver) {
-
-
+    if (isGameOver)
+    {
         // gérer une collision avec l'obstacle LeaderboardTP
         // si une collision s'effectue, téléporter l'utilisateur dans la salle Leaderboard et mettre TRUE le booléen
-
         return;
     }
 
-    if (itsPlayerScore <= 0 || itsPlayer->life <= 0) {
-        if (gui && !gui->gameOverShown) {
+    if (itsPlayerScore <= 0 || itsPlayer->life <= 0)
+    {
+        if (gui && !gui->gameOverShown)
+        {
             gui->gameOverShown = true;
 
             audioPlayer->stop();
 
-            qDebug() << "Début destruction map";
-            if (map) {
+            // qDebug() << "Début destruction map";
+            if (map)
+            {
                 delete map;
                 map = nullptr;
             }
 
-            qDebug() << "Début destruction enemies";
-            if (itsEnemy) {
-                for (Enemy* enemy : *itsEnemy) {
+            // qDebug() << "Début destruction enemies";
+            if (itsEnemy)
+            {
+                for (Enemy* enemy : *itsEnemy)
+                {
                     if (enemy) delete enemy;
                 }
                 itsEnemy->clear();
                 itsEnemy = nullptr;
 
             }
-            qDebug() << "Fin destruction enemies";            
+            // qDebug() << "Fin destruction enemies";
 
-            QTimer::singleShot(100, this, [this](){
+            QTimer::singleShot(100, this, [this]()
+                               {
                 GameOver* gameOver = new GameOver();
                 gameOver->show();
-                if (gui) {
+                if (gui)
+                {
                     gui->close();  // ferme la fenêtre principale du jeu
                 }
             });
@@ -439,7 +395,8 @@ void Game::gameLoop()
     }
 
 
-    for (Trap* trap : *itsTraps) {
+    for (Trap* trap : *itsTraps)
+    {
         trap->updateTrap();  // décrémente le cooldown
 
         // Vérifie si le piège doit faire des dégâts

@@ -14,19 +14,22 @@ ImageButton6::ImageButton6(QWidget* parent)
     : QPushButton(parent)
 {}
 
-void ImageButton6::setIcons(const QString& normalPath, const QString& hoverPath) {
+void ImageButton6::setIcons(const QString& normalPath, const QString& hoverPath)
+{
     normalIcon = QIcon(normalPath);
     hoverIcon = QIcon(hoverPath);
     setIcon(normalIcon);
     setIconSize(QSize(400, 200)); // adapte selon la taille voulue
 }
 
-void ImageButton6::enterEvent(QEnterEvent* event) {
+void ImageButton6::enterEvent(QEnterEvent* event)
+{
     setIcon(hoverIcon);
     QPushButton::enterEvent(event);
 }
 
-void ImageButton6::leaveEvent(QEvent* event) {
+void ImageButton6::leaveEvent(QEvent* event)
+{
     setIcon(normalIcon);
     QPushButton::leaveEvent(event);
 }
@@ -115,8 +118,10 @@ creditScreen::creditScreen(QWidget* parent)
 
     player->play();
 
-    connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
-        if (status == QMediaPlayer::EndOfMedia) {
+    connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status)
+            {
+        if (status == QMediaPlayer::EndOfMedia)
+        {
             player->setPosition(0);
             player->play();
         }
@@ -128,20 +133,23 @@ creditScreen::creditScreen(QWidget* parent)
     connect(menuButton, &QPushButton::clicked, this, &creditScreen::handleMenuClicked);
 }
 
-void creditScreen::updateVolume(int newVolume) {
+void creditScreen::updateVolume(int newVolume)
+{
     if (audioOutput) {
         audioOutput->setVolume(newVolume / 100.0);
     }
 }
 
-void creditScreen::setupButtons() {
+void creditScreen::setupButtons()
+{
     // Appliquer une image à chaque bouton
     applyButtonStyle(menuButton, ":/divers/screenTitle/PlayButton.png");   // Remplace avec ton chemin
 
     menuButton->setFixedSize(160, 85);
 }
 
-void creditScreen::applyButtonStyle(QPushButton* button, const QString& iconPath) {
+void creditScreen::applyButtonStyle(QPushButton* button, const QString& iconPath)
+{
     QIcon icon(iconPath);
     button->setIcon(icon);
     button->setIconSize(QSize(400, 200));
@@ -153,8 +161,10 @@ void creditScreen::applyButtonStyle(QPushButton* button, const QString& iconPath
 }
 
 
-void creditScreen::handleMenuClicked() {
-    if (player) {
+void creditScreen::handleMenuClicked()
+{
+    if (player)
+    {
         player->stop();
     }
     this->close();
@@ -163,13 +173,15 @@ void creditScreen::handleMenuClicked() {
 }
 
 
-void creditScreen::paintEvent(QPaintEvent* event) {
+void creditScreen::paintEvent(QPaintEvent* event)
+{
     QWidget::paintEvent(event);
     QPainter painter(this);
     QPixmap background(":/divers/backgrounds/background.png");
     painter.drawPixmap(rect(), background);
 }
 
-creditScreen::~creditScreen() {
+creditScreen::~creditScreen()
+{
     if (player) player->stop();
 }

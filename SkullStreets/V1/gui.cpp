@@ -8,7 +8,7 @@ GUI::GUI(Game* aGame, QWidget *parent)
 {
     // Au lieu de setFixedSize(), on affiche en plein écran
     this->showFullScreen();
-    qDebug() << "[GUI::GUI] game pointer =" << game;
+    // qDebug() << "[GUI::GUI] game pointer =" << game;
     Q_ASSERT(game != nullptr);
 
 
@@ -20,15 +20,13 @@ GUI::GUI(Game* aGame, QWidget *parent)
 
 void GUI::onTimeout()
 {
-    // Met à jour l’animation des pièges
-    // for (Trap* trap : *game->itsTraps) {
-    //     trap->updateTrap();
-    // }
-
-    if (!keysPressed.isEmpty()) {
+    if (!keysPressed.isEmpty())
+    {
         updateScreen();
         update();
-    } else {
+    }
+    else
+    {
         update(); // redraw même sans déplacement
     }
 }
@@ -64,14 +62,6 @@ void GUI::paintEvent(QPaintEvent *event)
 
     QPixmap background(":/divers/backgrounds/background_sol.png");
 
-    // Réduit la taille du fond par 4
-    // QPixmap scaledBackground = background.scaled(
-    //     background.width() / 1,
-    //     background.height() / 1,
-    //     Qt::IgnoreAspectRatio,
-    //     Qt::SmoothTransformation
-    //     );
-
     // Remplit l'écran avec le fond (fixe, non affecté par le zoom)
     for (int x = 0; x < game->itsLevelWidth; x += background.width()) {
         for (int y = 0; y < game->itsLevelBottom; y += background.height()) {
@@ -99,22 +89,11 @@ void GUI::paintEvent(QPaintEvent *event)
 
 void GUI::keyPressEvent(QKeyEvent *event)
 {
-    if (!keysPressed.contains(event->key())) {
+    if (!keysPressed.contains(event->key()))
+    {
         keysPressed.insert(event->key());
         update();
     }
-
-    if (event->key() == Qt::Key_A) {
-        zoomEnabled = !zoomEnabled;
-        update();
-        return;
-    }
-
-    // if (event->key() == Qt::Key_O) {
-    //     qDebug() << "prochain niveau";
-    //     game->nextLevel();
-    //     return;
-    // }
 
     if (event->key() == Qt::Key_Q)
         game->itsPlayer->direction = Left;
@@ -132,8 +111,10 @@ void GUI::keyReleaseEvent(QKeyEvent *event)
     update();
 }
 
-void GUI::mousePressEvent(QMouseEvent *event) {
-    if (event->button() == Qt::LeftButton) {
+void GUI::mousePressEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton)
+    {
         int offset = 0;
         int x = game->itsPlayer->playerCoordinates.coordinateX;
         int y = game->itsPlayer->playerCoordinates.coordinateY;
@@ -145,7 +126,8 @@ void GUI::mousePressEvent(QMouseEvent *event) {
             offset = 20;
         }
 
-        switch (game->itsPlayer->direction) {
+        switch (game->itsPlayer->direction)
+        {
         case Left:
             game->itsPlayer->HitBoxAtk = QRect(x-30-offset, y+10, w+20+offset, h-10); //(x - offset, y+20, w, h-30);
             break;
@@ -165,9 +147,10 @@ void GUI::mousePressEvent(QMouseEvent *event) {
 
         // Mise à jour affichage
         update();
-        qDebug() << "HitBoxAtk modifiée:" << game->itsPlayer->HitBoxAtk;
+        // qDebug() << "HitBoxAtk modifiée:" << game->itsPlayer->HitBoxAtk;
 
-        switch (game->itsPlayer->life) {
+        switch (game->itsPlayer->life)
+        {
         case 3:
             if(game->itsPlayer->damage >=3)
             {
@@ -200,10 +183,11 @@ void GUI::mousePressEvent(QMouseEvent *event) {
         game->itsPlayer->attack(game->itsEnemy);
 
         // Restaurer après 100 ms (ajuster au besoin)
-        QTimer::singleShot(100, this, [=]() {
+        QTimer::singleShot(100, this, [=]()
+                           {
             game->itsPlayer->HitBoxAtk = QRect(x, y, 0, 0);
             update();
-            qDebug() << "HitBoxAtk restaurée:" << game->itsPlayer->HitBoxAtk;
+            // qDebug() << "HitBoxAtk restaurée:" << game->itsPlayer->HitBoxAtk;
         });
     }
 }
@@ -230,7 +214,8 @@ void GUI::drawPlayer(QPainter* painter)
     painter->drawPixmap(dest.topLeft(), scaled);
 }
 
-void GUI::DrawHitBox(QPainter *painter){
+void GUI::DrawHitBox(QPainter *painter)
+{
     painter->setPen(Qt::transparent);
     painter->setBrush(Qt::SolidPattern);
 
@@ -246,14 +231,17 @@ void GUI::drawObstacles(QPainter* painter)
     if (!game->itsObstacle) return;
     if (!game->map) return;  // <-- Protection supplémentaire
 
-    for (Obstacle* obst : game->map->itsObstacles) {
+    for (Obstacle* obst : game->map->itsObstacles)
+    {
         if (!obst) continue;
-        if (obst->itsType == Wall) {
+        if (obst->itsType == Wall)
+        {
             obst->sprite.load(":/divers/images/spriteWall.png");
             QRect obstacleRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 100, 100);
             painter->drawPixmap(obstacleRect, obst->sprite);
         }
-        else if(obst->itsType == Barrel) {
+        else if(obst->itsType == Barrel)
+        {
             obst->sprite.load(":/divers/images/spriteBarrel.png");
             QRect obstacleRect(obst->obstacleCoordinatesX, obst->obstacleCoordinatesY, 50, 50);
             QPixmap scaled = obst->sprite.scaled(obstacleRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
@@ -285,15 +273,17 @@ void GUI::drawEnemies(QPainter* painter)
     if (!game || !game->itsEnemy || !painter || game->isGameOver || game->itsEnemy->empty())
         return;
 
-    qDebug() << "drawEnemies called with" << game->itsEnemy->size() << "enemies";
+    // qDebug() << "drawEnemies called with" << game->itsEnemy->size() << "enemies";
 
-   for (Enemy* enemy : *game->itsEnemy) {
+   for (Enemy* enemy : *game->itsEnemy)
+    {
         // Vérifie que le pointeur de l'ennemi est valide
         if (!enemy)
             continue;
 
         // Vérifie que c'est bien un ennemi du type Enemy1 et qu'il n'est pas mort
-        if (!enemy->isDead) {
+        if (!enemy->isDead)
+        {
             static QPixmap spriteSheet;
 
             // Chargement du spritesheet (image contenant toutes les animations)
@@ -322,7 +312,8 @@ void GUI::drawEnemies(QPainter* painter)
 
             // Ligne du spritesheet à utiliser selon la direction de l'ennemi
             int row = 0;
-            if (abs(enemy->directionX) > abs(enemy->directionY)) {
+            if (abs(enemy->directionX) > abs(enemy->directionY))
+            {
                 row = (enemy->directionX > 0) ? 3 : 2; // droite ou gauche
             } else {
                 row = (enemy->directionY > 0) ? 0 : 1; // bas ou haut
@@ -495,7 +486,8 @@ void GUI::drawHealthPlayer(QPainter* painter)
         }
 }
 
-void GUI::drawPlayerScore(QPainter* painter) {
+void GUI::drawPlayerScore(QPainter* painter)
+{
     if (!game)
         return;
 
@@ -513,8 +505,10 @@ void GUI::drawPlayerScore(QPainter* painter) {
 
     // Contour noir en dessinant plusieurs fois le texte autour
     painter->setPen(Qt::black);
-    for (int dx = -1; dx <= 1; ++dx) {
-        for (int dy = -1; dy <= 1; ++dy) {
+    for (int dx = -1; dx <= 1; ++dx)
+    {
+        for (int dy = -1; dy <= 1; ++dy)
+        {
             if (dx != 0 || dy != 0)
                 painter->drawText(x + dx, y + dy, scoreText);
         }
@@ -528,7 +522,8 @@ void GUI::drawPlayerScore(QPainter* painter) {
 
 
 
-void GUI::drawLevel(QPainter* painter) {
+void GUI::drawLevel(QPainter* painter)
+{
     if (!game)
         return;
 
@@ -544,8 +539,10 @@ void GUI::drawLevel(QPainter* painter) {
 
     // Contour noir (effet d'ombre/bordure)
     painter->setPen(Qt::black);
-    for (int dx = -1; dx <= 1; ++dx) {
-        for (int dy = -1; dy <= 1; ++dy) {
+    for (int dx = -1; dx <= 1; ++dx)
+    {
+        for (int dy = -1; dy <= 1; ++dy)
+        {
             if (dx != 0 || dy != 0)
                 painter->drawText(x + dx, y + dy, levelText);
         }
@@ -563,14 +560,14 @@ void GUI::drawTestitem(QPainter *painter)
     {
         QPixmap pixmap;
 
-        qDebug() << "Item trouvé avec type =" << item->type;
+        // qDebug() << "Item trouvé avec type =" << item->type;
 
 
         switch (item->type)
         {
         case 0:
             pixmap.load(":/divers/images/helmet.png");
-            qDebug() << "pixmap helmet";
+            // qDebug() << "pixmap helmet";
             break;
         case 4:
             pixmap.load(":/divers/images/Key.png");
@@ -592,11 +589,11 @@ void GUI::drawTestitem(QPainter *painter)
             QRect itemRect(item->Ix, item->Iy, 50, 50);
             QPixmap scaled = pixmap.scaled(itemRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
             painter->drawPixmap(itemRect.topLeft(), scaled);
-            qDebug() << "[DEBUG] Dessin item en" << item->Ix << item->Iy;
+            // qDebug() << "[DEBUG] Dessin item en" << item->Ix << item->Iy;
         }
         else
         {
-            qDebug() << "[DEBUG] ERREUR : image non chargée pour type" << item->type;
+            // qDebug() << "[DEBUG] ERREUR : image non chargée pour type" << item->type;
         }
     }
 }

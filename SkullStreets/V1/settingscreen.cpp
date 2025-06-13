@@ -151,9 +151,9 @@ settingScreen::settingScreen(QWidget* parent)
 
     updateVolumePointPosition();
 
-    qDebug() << "Volume initial:" << currentVolume;
-    qDebug() << "VolumeBar size:" << volumeBar->size();
-    qDebug() << "VolumePoint size:" << volumePoint->size();
+    // qDebug() << "Volume initial:" << currentVolume;
+    // qDebug() << "VolumeBar size:" << volumeBar->size();
+    // qDebug() << "VolumePoint size:" << volumePoint->size();
 
 
 }
@@ -176,12 +176,12 @@ void settingScreen::updateVolumePointPosition() {
     int y = (volumeBar->height() - volumePoint->height()) / 2;
 
     volumePoint->move(x, y);
-
+/*
     qDebug() << "volumeBar width:" << volumeBar->width()
              << ", volumePoint width:" << volumePoint->width()
              << ", margin:" << margin
              << ", maxX:" << maxX
-             << ", x:" << x << ", y:" << y;
+             << ", x:" << x << ", y:" << y;*/
 }
 
 

@@ -126,9 +126,9 @@ void Player::attack(std::vector<Enemy*>* enemies) {
             continue;
 
         if (this->HitBoxAtk.intersects(enemy->getRect())) {
-            qDebug() << "Collision attaque";
+            // qDebug() << "Collision attaque";
             enemy->life -= this->damage;
-            qDebug() << "Ennemi vie" << enemy->life;
+            // qDebug() << "Ennemi vie" << enemy->life;
 
             if (enemy->life <= 0) {
                 enemy->life = 0;
@@ -149,7 +149,7 @@ void Player::attack(std::vector<Enemy*>* enemies) {
                     break;
                 }
                 enemy->isDead = true;
-                qDebug() << "Ennemi mort";
+                // qDebug() << "Ennemi mort";
             }
         }
     }

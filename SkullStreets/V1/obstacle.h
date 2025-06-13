@@ -23,8 +23,6 @@ public:
     int itsWidth;
     int itsHeight;
     Obstacle(int px ,  int py , int height, int width, ObstacleType type);
-    // void SpriteObstacle(QPixmap sprite);
-    // bool lootBarrel(); // fonction déclenchée si le joueur attaque avec un barril en face
     void SpriteObstacle(QPixmap sprite);
     void updateDoor();
     bool loot();

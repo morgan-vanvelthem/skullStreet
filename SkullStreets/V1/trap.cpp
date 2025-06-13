@@ -86,8 +86,10 @@ void Trap::updateTrap()
             case Spikes:
                 currentFrameTrapS = 0;
                 break;
+            case Trapdoor:
+            case NoTrap:
+                break;
             }
-
         }
     }
 }
@@ -115,7 +117,7 @@ bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemie
     {
         if (trapRect.intersects(playerRect)) {
             player.life -= damage;
-            qDebug() << "Dégâts sur joueur par flamethrower. PV restants :" << player.life;
+            // qDebug() << "Dégâts sur joueur par flamethrower. PV restants :" << player.life;
             didDamage = true;
         }
 
@@ -127,7 +129,7 @@ bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemie
                 {
                     enemy->isDead = true;
                 }
-                qDebug() << "Dégâts sur ennemi par flamethrower. PV restants :" << enemy->life;
+                // qDebug() << "Dégâts sur ennemi par flamethrower. PV restants :" << enemy->life;
                 didDamage = true;
             }
         }
@@ -138,7 +140,7 @@ bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemie
     {
         if (trapRect.intersects(playerRect)) {
             player.life -= damage;
-            qDebug() << "Dégâts sur joueur par spikes. PV restants :" << player.life;
+            // qDebug() << "Dégâts sur joueur par spikes. PV restants :" << player.life;
             didDamage = true;
         }
 
@@ -150,7 +152,7 @@ bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemie
                 {
                     enemy->isDead = true;
                 }
-                qDebug() << "Dégâts sur ennemi par spikes. PV restants :" << enemy->life;
+                // qDebug() << "Dégâts sur ennemi par spikes. PV restants :" << enemy->life;
                 didDamage = true;
             }
         }

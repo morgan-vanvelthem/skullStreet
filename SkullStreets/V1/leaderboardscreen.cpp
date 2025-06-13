@@ -221,7 +221,7 @@ void leaderboardScreen::handleRegisterClicked() {
         out.flush();
         file.close();
 
-        qDebug() << "Leaderboard updated with:" << pseudo << score;
+        // qDebug() << "Leaderboard updated with:" << pseudo << score;
 
         dialog->accept();
     });

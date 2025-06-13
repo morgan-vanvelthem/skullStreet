@@ -56,7 +56,7 @@ Enemy::Enemy(Coordinates enemyCoordinates, int width, int height, EnemyType type
     case EnemyType::Enemy3:
         moveSpeed = 6.0f;
         life = 20;
-        damage = 3;
+        damage = 2;
         attackCooldownMs = 400;
         break;
     default:
@@ -110,15 +110,6 @@ void Enemy::behavior(Player* player)
             directionY = (dy == 0) ? 0 : (dy > 0 ? 1 : -1);
         }
     }
-    /*
-    else
-    {
-        // Gérer manuellement déplacement sans le joueur à coté
-        isWaitingBeforeAttack = false;
-        directionX = 0;
-        directionY = 0;
-    }
-    */
 
     enemy.translate(directionX * moveSpeed, directionY * moveSpeed);
 
@@ -136,7 +127,7 @@ void Enemy::updateEnemy(std::vector<Obstacle*>* someObstacles, Player* player)
     {
         if (!someObstacles || someObstacles->empty())
         {
-            qDebug() << "updateEnemy : obstacles est nul ou vide";
+            //qDebug() << "updateEnemy : obstacles est nul ou vide";
             return;
         }
 
@@ -178,7 +169,7 @@ void Enemy::attack(Player* player)
 
         if (distX <= 50 && distY <= 50)
         {
-            qDebug() << "Enemy attaque le joueur !";
+            //qDebug() << "Enemy attaque le joueur !";
             if(player->life > 0)
             {
                 player->life -= damage;

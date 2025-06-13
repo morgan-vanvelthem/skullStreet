@@ -57,9 +57,6 @@ public:
     void computeScore(); // calcul du score
     void setGUI(GUI* aGui);
     const vector<LeaderboardEntry>& getLeaderboard() const { return leaderboard; }
-    /*
-    void checkTime(); // en gros quand le temps atteint 0 game over
-    */
 
     ~Game();
 

@@ -15,19 +15,22 @@ ImageButton2::ImageButton2(QWidget* parent)
     : QPushButton(parent)
 {}
 
-void ImageButton2::setIcons(const QString& normalPath, const QString& hoverPath) {
+void ImageButton2::setIcons(const QString& normalPath, const QString& hoverPath)
+{
     normalIcon = QIcon(normalPath);
     hoverIcon = QIcon(hoverPath);
     setIcon(normalIcon);
     setIconSize(QSize(400, 200)); // adapte selon la taille voulue
 }
 
-void ImageButton2::enterEvent(QEnterEvent* event) {
+void ImageButton2::enterEvent(QEnterEvent* event)
+{
     setIcon(hoverIcon);
     QPushButton::enterEvent(event);
 }
 
-void ImageButton2::leaveEvent(QEvent* event) {
+void ImageButton2::leaveEvent(QEvent* event)
+{
     setIcon(normalIcon);
     QPushButton::leaveEvent(event);
 }
@@ -102,12 +105,14 @@ GameOver::GameOver(QWidget* parent)
 }
 
 
-void GameOver::updateVolume(int newVolume) {
+void GameOver::updateVolume(int newVolume)
+{
     if (audioOutput)
         audioOutput->setVolume(newVolume / 100.0);
 }
 
-void GameOver::setupButtons() {
+void GameOver::setupButtons()
+{
     // Appliquer une image à chaque bouton
     applyButtonStyle(menuButton, ":/divers/screenTitle/PlayButton.png");   // Remplace avec ton chemin
     applyButtonStyle(quitButton, ":/divers/screenTitle/LeaveButton.png");     // Remplace avec ton chemin
@@ -116,7 +121,8 @@ void GameOver::setupButtons() {
     quitButton->setFixedSize(185, 85);
 }
 
-void GameOver::applyButtonStyle(QPushButton* button, const QString& iconPath) {
+void GameOver::applyButtonStyle(QPushButton* button, const QString& iconPath)
+{
     QIcon icon(iconPath);
     button->setIcon(icon);
     button->setIconSize(QSize(400, 200));
@@ -130,29 +136,29 @@ void GameOver::applyButtonStyle(QPushButton* button, const QString& iconPath) {
 
 
 
-void GameOver::handleMenuClicked() {
-    // if (player) {
-    //     player->stop();
-    // }
-
+void GameOver::handleMenuClicked()
+{
     this->close();
     Menu *menu = new Menu();
     menu->show();
 }
 
 
-void GameOver::paintEvent(QPaintEvent* event) {
+void GameOver::paintEvent(QPaintEvent* event)
+{
     QWidget::paintEvent(event);
     QPainter painter(this);
     QPixmap background(":/divers/backgrounds/LoseBackground.png");
     painter.drawPixmap(rect(), background);
 }
 
-void GameOver::handleQuitClicked() {
+void GameOver::handleQuitClicked()
+{
     QApplication::quit();
 }
 
 
-GameOver::~GameOver() {
+GameOver::~GameOver()
+{
     if (player) player->stop();
 }
