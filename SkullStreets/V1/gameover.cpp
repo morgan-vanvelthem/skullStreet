@@ -138,6 +138,10 @@ void GameOver::applyButtonStyle(QPushButton* button, const QString& iconPath)
 
 void GameOver::handleMenuClicked()
 {
+    if (player) {
+        player->stop();
+    }
+
     this->close();
     Menu *menu = new Menu();
     menu->show();
