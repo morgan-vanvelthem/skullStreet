@@ -194,9 +194,9 @@ void Menu::applyButtonStyle(QPushButton* button, const QString& iconPath) {
 
 
 void Menu::handleStartClicked() {
-    // if (player) {
-    //     player->stop();
-    // }
+    if (player) {
+         player->stop();
+    }
 
     this->close();
     Game *game = new Game(this);
