@@ -10,42 +10,64 @@
 #include <QPainter>
 #include <QSoundEffect>
 
+/**
+ * @class ImageButton5
+ * @brief Bouton personnalisé affichant une icône normale et une icône au survol.
+ */
 ImageButton5::ImageButton5(QWidget* parent)
     : QPushButton(parent)
 {}
 
+/**
+ * @brief Définit les icônes normale et au survol du bouton.
+ * @param normalPath Chemin vers l'icône normale.
+ * @param hoverPath Chemin vers l'icône au survol.
+ */
 void ImageButton5::setIcons(const QString& normalPath, const QString& hoverPath) {
     normalIcon = QIcon(normalPath);
     hoverIcon = QIcon(hoverPath);
     setIcon(normalIcon);
-    setIconSize(QSize(400, 200)); // adapte selon la taille voulue
+    setIconSize(QSize(400, 200)); ///< Taille de l'icône affichée
 }
 
+/**
+ * @brief Événement déclenché lorsque le curseur entre sur le bouton.
+ * Change l'icône pour celle de survol.
+ * @param event Événement de type QEnterEvent
+ */
 void ImageButton5::enterEvent(QEnterEvent* event) {
     setIcon(hoverIcon);
     QPushButton::enterEvent(event);
 }
 
+/**
+ * @brief Événement déclenché lorsque le curseur quitte le bouton.
+ * Restaure l'icône normale.
+ * @param event Événement Qt standard
+ */
 void ImageButton5::leaveEvent(QEvent* event) {
     setIcon(normalIcon);
     QPushButton::leaveEvent(event);
 }
 
-
+/**
+ * @class settingScreen
+ * @brief Widget affichant l'écran de réglages du volume et du menu.
+ */
 settingScreen::settingScreen(QWidget* parent)
     : QWidget(parent)
 {
+    // Configuration de la mise en page principale verticale
     QVBoxLayout* layout = new QVBoxLayout(this);
 
-
-    // Création et ajout du titre (image)
+    // Création du titre avec une image
     settingsImage = new QLabel(this);
     QPixmap pixmap(":/divers/screenTitle/SettingsTitle.png");
     settingsImage->setPixmap(pixmap);
     settingsImage->setAlignment(Qt::AlignCenter);
     settingsImage->adjustSize();
 
-
+    // Bouton menu avec icônes normal et survol
     menuButton = new ImageButton5(this);
     menuButton->setIcons(":/divers/screenTitle/MenuButton.png", ":/divers/screenTitle/MenuHolding.png");
     menuButton->setFixedSize(170, 90);
@@ -55,9 +77,11 @@ settingScreen::settingScreen(QWidget* parent)
     menuButtonLayout->addWidget(menuButton);
     menuButtonLayout->addStretch();
 
+    // Barre de volume et point indicateur
     volumeBar = new QLabel(this);
     QPixmap volumeBarPixmap(":/divers/settings/VolumeBar.png");
     volumeBar->setPixmap(volumeBarPixmap);
+
     volumePoint = new QLabel(this);
     QPixmap volumePointPixmap(":/divers/settings/VolumePoint.png");
     volumePoint->setPixmap(volumePointPixmap);
@@ -65,11 +89,10 @@ settingScreen::settingScreen(QWidget* parent)
     volumeBar->setFixedSize(volumeBarPixmap.size());
     volumePoint->setFixedSize(volumePointPixmap.size());
 
-
+    // Widget contenant la barre et le point pour positionner précisément
     QWidget* volumeWidget = new QWidget(this);
     volumeWidget->setFixedSize(volumeBar->pixmap().size());
     volumeWidget->setLayout(nullptr);
-
 
     volumeBar->setParent(volumeWidget);
     volumeBar->move(0, 0);
@@ -78,35 +101,27 @@ settingScreen::settingScreen(QWidget* parent)
     volumePoint->setParent(volumeWidget);
     volumePoint->show();
 
+    // Ajout des éléments à la mise en page principale
     layout->addWidget(settingsImage, 0, Qt::AlignHCenter);
     layout->addWidget(volumeWidget, 0, Qt::AlignHCenter);
 
-
-
-    // Création des boutons custom
+    // Création des boutons volume + et volume -
     volumeUpButton = new ImageButton5(this);
     volumeDownButton = new ImageButton5(this);
 
-    // Définir les icônes normal et hover
     volumeUpButton->setIcons(":/divers/settings/VolumeUpButton.png", ":/divers/settings/VolumeUpHolding.png");
     volumeDownButton->setIcons(":/divers/settings/VolumeDownButton.png", ":/divers/settings/VolumeDownHolding.png");
 
-
-    // Fixer la taille des boutons
     volumeUpButton->setFixedSize(150, 150);
     volumeDownButton->setFixedSize(150, 150);
 
-    // Crée un layout horizontal pour le contrôle du volume
+    // Mise en page horizontale pour contrôle du volume
     QHBoxLayout* volumeControlLayout = new QHBoxLayout();
 
-    // Ajoute le bouton volume bas à gauche
     volumeControlLayout->addWidget(volumeDownButton);
-    // Ajoute la barre de volume au centre
     volumeControlLayout->addWidget(volumeWidget);
-    // Ajoute le bouton volume haut à droite
     volumeControlLayout->addWidget(volumeUpButton);
 
-    // Centrer verticalement les boutons et la barre
     volumeControlLayout->setAlignment(volumeDownButton, Qt::AlignVCenter);
     volumeControlLayout->setAlignment(volumeWidget, Qt::AlignVCenter);
     volumeControlLayout->setAlignment(volumeUpButton, Qt::AlignVCenter);
@@ -115,25 +130,25 @@ settingScreen::settingScreen(QWidget* parent)
     layout->addLayout(volumeControlLayout);
     layout->addLayout(menuButtonLayout);
 
-
     layout->setAlignment(Qt::AlignCenter);
 
     setLayout(layout);
     setStyleSheet("background: transparent;");
     showFullScreen();
 
+    // Initialisation du player audio pour musique de fond
     player = new QMediaPlayer(this);
     audioOutput = new QAudioOutput(this);
     player->setAudioOutput(audioOutput);
     player->setSource(QUrl("qrc:/divers/sfx/menuMusic.mp3"));
 
     int vol = SettingsManager::instance().volume();
-    currentVolume = vol; // Synchronisation du volume interne
+    currentVolume = vol;
     audioOutput->setVolume(vol / 100.0);
-
 
     player->play();
 
+    // Boucle la musique en revenant au début à la fin
     connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
         if (status == QMediaPlayer::EndOfMedia) {
             player->setPosition(0);
@@ -141,34 +156,34 @@ settingScreen::settingScreen(QWidget* parent)
         }
     });
 
+    // Mise à jour du volume en fonction du SettingsManager
     connect(&SettingsManager::instance(), &SettingsManager::volumeChanged,
             this, &settingScreen::updateVolume);
 
+    // Connecte les boutons volume et menu à leurs slots respectifs
     connect(volumeUpButton, &QPushButton::clicked, this, &settingScreen::handleVolumeUpClicked);
     connect(menuButton, &QPushButton::clicked, this, &settingScreen::handleMenuClicked);
     connect(volumeDownButton, &QPushButton::clicked, this, &settingScreen::handleVolumeDownClicked);
 
-
     updateVolumePointPosition();
-
-    // qDebug() << "Volume initial:" << currentVolume;
-    // qDebug() << "VolumeBar size:" << volumeBar->size();
-    // qDebug() << "VolumePoint size:" << volumePoint->size();
-
-
 }
 
-
+/**
+ * @brief Met à jour le volume de sortie audio.
+ * @param newVolume Nouveau volume en pourcentage (0-100).
+ */
 void settingScreen::updateVolume(int newVolume) {
     if (audioOutput)
         audioOutput->setVolume(newVolume / 100.0);
 }
 
+/**
+ * @brief Met à jour la position du point indicateur de volume sur la barre.
+ */
 void settingScreen::updateVolumePointPosition() {
     if (!volumeBar || !volumePoint) return;
 
     int margin = 35;
-
     int maxX = volumeBar->width() - volumePoint->width() - 2 * margin;
     if (maxX < 0) maxX = 0;
 
@@ -176,27 +191,13 @@ void settingScreen::updateVolumePointPosition() {
     int y = (volumeBar->height() - volumePoint->height()) / 2;
 
     volumePoint->move(x, y);
-/*
-    qDebug() << "volumeBar width:" << volumeBar->width()
-             << ", volumePoint width:" << volumePoint->width()
-             << ", margin:" << margin
-             << ", maxX:" << maxX
-             << ", x:" << x << ", y:" << y;*/
 }
 
-
-
-void settingScreen::setupButtons() {
-    // Appliquer une image à chaque bouton
-    applyButtonStyle(menuButton, ":/divers/screenTitle/PlayButton.png");   // Remplace avec ton chemin
-    applyButtonStyle(volumeUpButton, ":/divers/screenTitle/PlayButton.png");   // Remplace avec ton chemin
-    applyButtonStyle(volumeDownButton, ":/divers/screenTitle/LeaveButton.png");     // Remplace avec ton chemin
-
-    menuButton->setFixedSize(160, 85);
-    volumeUpButton->setFixedSize(160, 85);
-    volumeDownButton->setFixedSize(160, 85);
-}
-
+/**
+ * @brief Applique une image d'icône et un style transparent à un bouton.
+ * @param button Bouton à styler.
+ * @param iconPath Chemin vers l'icône à appliquer.
+ */
 void settingScreen::applyButtonStyle(QPushButton* button, const QString& iconPath) {
     QIcon icon(iconPath);
     button->setIcon(icon);
@@ -208,7 +209,10 @@ void settingScreen::applyButtonStyle(QPushButton* button, const QString& iconPat
     )");
 }
 
-
+/**
+ * @brief Événement de peinture pour dessiner le fond d'écran.
+ * @param event Événement de peinture.
+ */
 void settingScreen::paintEvent(QPaintEvent* event) {
     QWidget::paintEvent(event);
     QPainter painter(this);
@@ -216,7 +220,10 @@ void settingScreen::paintEvent(QPaintEvent* event) {
     painter.drawPixmap(rect(), background);
 }
 
-
+/**
+ * @brief Slot appelé lors du clic sur le bouton "volume up".
+ * Augmente le volume de 10, jusqu'à 100.
+ */
 void settingScreen::handleVolumeUpClicked() {
     int vol = SettingsManager::instance().volume();
     if (vol < 100) {
@@ -229,6 +236,10 @@ void settingScreen::handleVolumeUpClicked() {
     }
 }
 
+/**
+ * @brief Slot appelé lors du clic sur le bouton "volume down".
+ * Diminue le volume de 10, jusqu'à 0.
+ */
 void settingScreen::handleVolumeDownClicked() {
     int vol = SettingsManager::instance().volume();
     if (vol > 0) {
@@ -241,7 +252,10 @@ void settingScreen::handleVolumeDownClicked() {
     }
 }
 
-
+/**
+ * @brief Slot appelé lors du clic sur le bouton menu.
+ * Stoppe la musique, ferme l'écran des réglages et ouvre le menu principal.
+ */
 void settingScreen::handleMenuClicked() {
     if (player) {
         player->stop();
@@ -251,7 +265,9 @@ void settingScreen::handleMenuClicked() {
     menu->show();
 }
 
-
+/**
+ * @brief Destructeur qui stoppe la musique de fond si elle joue encore.
+ */
 settingScreen::~settingScreen() {
     if (player) player->stop();
 }

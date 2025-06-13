@@ -1,12 +1,21 @@
-    //================================================================================
-// Titre : map.cpp
-// Description : Constructeur et méthode de Map
+//================================================================================
+/// \file map.cpp
+/// \brief Constructeur et méthode de la classe Map
+///
+/// Ce fichier contient la définition du constructeur de la classe Map ainsi que
+/// la méthode initMapFromFile qui initialise la carte à partir d'un fichier.
+///
 //================================================================================
 
 #include "map.h"
 #include <QFile>
 #include <QTextStream>
 
+/// \brief Constructeur de la classe Map
+/// \param filePath Chemin du fichier contenant la définition de la carte.
+///
+/// Initialise la carte en initialisant le nombre d'obstacles, d'items, de pièges,
+/// et d'ennemis à zéro, puis appelle initMapFromFile pour charger les données du fichier.
 Map::Map(const QString& filePath)
 {
     nbObstacles = 0;
@@ -20,6 +29,12 @@ Map::Map(const QString& filePath)
     initMapFromFile(filePath);
 }
 
+/// \brief Initialise la carte à partir d'un fichier texte.
+/// \param filePath Chemin du fichier contenant les données de la carte.
+///
+/// Ouvre le fichier, lit ligne par ligne, parse les informations et crée les
+/// obstacles, ennemis, pièges, ou joueur correspondants en fonction des identifiants.
+/// Si le fichier ne peut pas être ouvert, un avertissement est affiché.
 void Map::initMapFromFile(const QString& filePath)
 {
     QFile file(filePath);
@@ -38,7 +53,6 @@ void Map::initMapFromFile(const QString& filePath)
         QStringList tokens = line.split(' ');
         if (tokens.size() < 3) continue;
 
-
         QString id = tokens[0];
         int x = tokens[1].toInt();
         int y = tokens[2].toInt();
@@ -54,7 +68,7 @@ void Map::initMapFromFile(const QString& filePath)
             ItemType item = None;
             if (tokens.size() >= 4)
             {
-                itemStr = tokens[3];
+                QString itemStr = tokens[3];
 
                 if (itemStr == "Helmet") item = Helmet;
                 else if (itemStr == "HealthBuff") item = HealthBuff;
@@ -176,4 +190,3 @@ void Map::initMapFromFile(const QString& filePath)
 
     file.close();
 }
-

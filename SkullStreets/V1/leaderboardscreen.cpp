@@ -1,6 +1,6 @@
 //================================================================================
-// Titre : gameover.cpp
-// Description : Constructeur et méthode de GameOver
+// Titre       : gameover.cpp
+// Description : Constructeur et méthodes de la classe leaderboardScreen
 //================================================================================
 
 #include "leaderboardscreen.h"
@@ -25,11 +25,19 @@
 
 #include <algorithm>
 
-//========== ImageButton4 ==========//
+/**
+ * @class ImageButton4
+ * @brief Bouton personnalisé avec changement d'icône au survol.
+ */
 ImageButton4::ImageButton4(QWidget* parent)
     : QPushButton(parent)
 {}
 
+/**
+ * @brief Définit les icônes pour les états normal et hover du bouton.
+ * @param normalPath Chemin vers l'icône normale.
+ * @param hoverPath Chemin vers l'icône au survol.
+ */
 void ImageButton4::setIcons(const QString& normalPath, const QString& hoverPath) {
     normalIcon = QIcon(normalPath);
     hoverIcon = QIcon(hoverPath);
@@ -37,20 +45,34 @@ void ImageButton4::setIcons(const QString& normalPath, const QString& hoverPath)
     setIconSize(QSize(400, 200));
 }
 
+/**
+ * @brief Événement déclenché quand la souris entre sur le bouton.
+ * Change l'icône vers celle de survol.
+ * @param event Événement d'entrée.
+ */
 void ImageButton4::enterEvent(QEnterEvent* event) {
     setIcon(hoverIcon);
     QPushButton::enterEvent(event);
 }
 
+/**
+ * @brief Événement déclenché quand la souris quitte le bouton.
+ * Remet l'icône normale.
+ * @param event Événement de sortie.
+ */
 void ImageButton4::leaveEvent(QEvent* event) {
     setIcon(normalIcon);
     QPushButton::leaveEvent(event);
 }
 
-//========== leaderboardScreen ==========//
+/**
+ * @class leaderboardScreen
+ * @brief Écran affichant le classement et options après la partie.
+ */
 leaderboardScreen::leaderboardScreen(int score, QWidget* parent)
     : QWidget(parent), score(score)
 {
+    // Initialisation interface graphique et sons
     QVBoxLayout* layout = new QVBoxLayout(this);
 
     leaderboardImage = new QLabel(this);
@@ -97,6 +119,7 @@ leaderboardScreen::leaderboardScreen(int score, QWidget* parent)
 
     player->play();
 
+    // Boucle la musique
     connect(player, &QMediaPlayer::mediaStatusChanged, this, [=](QMediaPlayer::MediaStatus status) {
         if (status == QMediaPlayer::EndOfMedia) {
             player->setPosition(0);
@@ -111,11 +134,20 @@ leaderboardScreen::leaderboardScreen(int score, QWidget* parent)
     connect(registerButton, &QPushButton::clicked, this, &leaderboardScreen::handleRegisterClicked);
 }
 
+/**
+ * @brief Met à jour le volume de la musique.
+ * @param newVolume Nouveau volume en pourcentage (0-100).
+ */
 void leaderboardScreen::updateVolume(int newVolume) {
     if (audioOutput)
         audioOutput->setVolume(newVolume / 100.0);
 }
 
+/**
+ * @brief Applique un style et une icône à un bouton.
+ * @param button Bouton à styliser.
+ * @param iconPath Chemin de l'icône.
+ */
 void leaderboardScreen::applyButtonStyle(QPushButton* button, const QString& iconPath) {
     QIcon icon(iconPath);
     button->setIcon(icon);
@@ -124,6 +156,10 @@ void leaderboardScreen::applyButtonStyle(QPushButton* button, const QString& ico
     button->setStyleSheet("QPushButton { background-color: transparent; }");
 }
 
+/**
+ * @brief Gestion du clic sur le bouton Menu.
+ * Arrête la musique, ferme cet écran et ouvre le menu principal.
+ */
 void leaderboardScreen::handleMenuClicked() {
     if (player)
         player->stop();
@@ -133,6 +169,10 @@ void leaderboardScreen::handleMenuClicked() {
     menu->show();
 }
 
+/**
+ * @brief Redessine l'écran, notamment le fond.
+ * @param event Événement de peinture.
+ */
 void leaderboardScreen::paintEvent(QPaintEvent* event) {
     QWidget::paintEvent(event);
     QPainter painter(this);
@@ -140,9 +180,10 @@ void leaderboardScreen::paintEvent(QPaintEvent* event) {
     painter.drawPixmap(rect(), background);
 }
 
-
-#include <QDebug> // ajoute en haut
-
+/**
+ * @brief Gestion du clic sur le bouton d'enregistrement du score.
+ * Ouvre une boîte de dialogue permettant de saisir un pseudo et d'enregistrer le score.
+ */
 void leaderboardScreen::handleRegisterClicked() {
     QDialog* dialog = new QDialog(this);
     dialog->setWindowTitle("Register your score");
@@ -170,7 +211,6 @@ void leaderboardScreen::handleRegisterClicked() {
             return;
         }
 
-
         QString baseDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
         QString fullDir = baseDir + "/SkullStreets/V1/divers";
         QDir().mkpath(fullDir);
@@ -180,7 +220,7 @@ void leaderboardScreen::handleRegisterClicked() {
         QFile file(filePath);
         QList<QPair<QString, int>> entries;
 
-        // Lire les scores existants
+        // Lecture des scores existants
         if (file.exists()) {
             if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
                 QMessageBox::warning(dialog, "Error", "Unable to open leaderboard.txt for reading");
@@ -199,21 +239,20 @@ void leaderboardScreen::handleRegisterClicked() {
             file.close();
         }
 
-        // Ajouter le nouveau score
+        // Ajout du nouveau score
         entries.append(qMakePair(pseudo, score));
 
-        // Trier les scores décroissants
+        // Tri décroissant des scores
         std::sort(entries.begin(), entries.end(), [](const QPair<QString,int> &a, const QPair<QString,int> &b) {
             return a.second > b.second;
         });
 
-        // Ouvrir le fichier en écriture (écrase le fichier)
+        // Réécriture du fichier avec le classement à jour
         if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
             QMessageBox::warning(dialog, "Error", "Unable to open leaderboard.txt for writing");
             return;
         }
 
-        // Réécrire tout le fichier trié
         QTextStream out(&file);
         for (const auto& entry : entries) {
             out << entry.first << ", " << entry.second << "\n";
@@ -221,16 +260,16 @@ void leaderboardScreen::handleRegisterClicked() {
         out.flush();
         file.close();
 
-        // qDebug() << "Leaderboard updated with:" << pseudo << score;
-
         dialog->accept();
     });
 
     dialog->exec();
 }
 
-
-
+/**
+ * @brief Destructeur de la classe leaderboardScreen.
+ * Arrête la musique si elle joue.
+ */
 leaderboardScreen::~leaderboardScreen() {
     if (player)
         player->stop();
