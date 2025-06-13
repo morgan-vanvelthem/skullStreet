@@ -1,6 +1,6 @@
 //================================================================================
-// Titre : item.cpp
-// Description : Constructeur et méthode de Item
+// Titre       : item.cpp
+// Description : Constructeur et méthodes de la classe Item
 //================================================================================
 
 #include "player.h"
@@ -11,14 +11,36 @@ using namespace std;
 
 #include "item.h"
 
-Item::Item(int x , int y,ItemType type, int health, int damage, float moveSpeed): Ix(x),Iy(y),type(type), damage(damage), health(health), moveSpeed(moveSpeed) {
+/**
+ * @brief Constructeur de la classe Item.
+ *
+ * Initialise un item avec ses coordonnées, son type, sa santé, ses dégâts et sa vitesse de déplacement.
+ *
+ * @param x Position en x de l'item.
+ * @param y Position en y de l'item.
+ * @param type Type de l'item (ItemType).
+ * @param health Quantité de santé associée à l'item.
+ * @param damage Dégâts que l'item peut infliger.
+ * @param moveSpeed Vitesse de déplacement donnée par l'item.
+ */
+Item::Item(int x , int y, ItemType type, int health, int damage, float moveSpeed)
+    : type(type), damage(damage), health(health), moveSpeed(moveSpeed), Ix(x), Iy(y)
+{
 }
 
-
-void Item::use(Player& player) {
-    switch(type) {
+/**
+ * @brief Applique l'effet de l'item sur le joueur.
+ *
+ * Selon le type de l'item, modifie la vie, les dégâts ou la vitesse du joueur.
+ *
+ * @param player Référence vers le joueur affecté par l'item.
+ */
+void Item::use(Player& player)
+{
+    switch(type)
+    {
     case ItemType::NoItem:
-        cout << "You don't have any item" << endl;
+        // Aucun effet
         break;
     case ItemType::HealthBuff:
         damage = 0;
@@ -26,11 +48,10 @@ void Item::use(Player& player) {
         health = 1;
         if (player.life == 6)
         {
-            cout << "No healing needed." << endl;
+            // Joueur déjà à vie maximale, pas de soin appliqué
             break;
         }
         player.life += health;
-        cout << "You have gained" << health << " of health, you now have " << player.life << " points of health" << endl;
         health = 0;
         break;
     case ItemType::Helmet:
@@ -38,60 +59,64 @@ void Item::use(Player& player) {
         moveSpeed = 0;
         if (player.life == 3)
         {
-            cout << "No healing needed." << endl;
+            // Vie max atteinte, pas d'effet supplémentaire
             break;
         }
         player.life += 1;
-        cout << "You have gained " << health << " point of health from the helmet. You now have "
-              << player.life << " points of health." << endl;
         health = 0;
         break;
     case ItemType::Sword:
         health = 0;
         damage = 2;
         moveSpeed = 0;
-        if(player.damage <3)
+        if(player.damage < 3)
         {
             player.damage += damage;
-            cout << "You have gained " << damage << " point of damage from the sword. You now have "
-                 << player.damage << " points of damage." << endl;
-            //player.game->swordGiven = true;
         }
         else
         {
-            cout << "Damage max" << endl;
+            // Dégâts max atteints
         }
         break;
     case ItemType::SpeedBuff:
         health = 0;
         damage = 0;
         moveSpeed = 2;
-        if (player.moveSpeed < 25) {
+        if (player.moveSpeed < 25)
+        {
             player.moveSpeed += moveSpeed;
             if (player.moveSpeed > 25) {
-                player.moveSpeed = 25;  // Limite la vitesse à 3.0
+                player.moveSpeed = 25;  // Limite la vitesse max à 25
             }
-            cout << "You got faster! Your new speed is " << player.moveSpeed << endl;
-            //player.game->speedGiven = true;
-
-        } else {
-            cout << "Your speed is already at maximum." << endl;
         }
-    break;
+        else
+        {
+            // Vitesse max atteinte
+        }
+        break;
     case ItemType::Key:
         health = 0;
         damage = 0;
         moveSpeed = 0;
-        cout << "You used the key" << endl;
-        //player.game->keyGiven = true;
+        // Effet de la clé (à définir dans le jeu)
+        break;
+    case None:
+        // Aucun item
         break;
     }
-
 }
 
-void Item::CollisionPlayer(Player& player) {
-    if (player.player.intersects(QRect(Ix, Iy, 50, 50))) {
-        qDebug() << "Collision Item";
+/**
+ * @brief Gère la collision entre le joueur et l'item.
+ *
+ * Vérifie si la zone du joueur intersecte celle de l'item, applique l'effet et marque l'item comme utilisé.
+ *
+ * @param player Référence vers le joueur.
+ */
+void Item::CollisionPlayer(Player& player)
+{
+    if (player.player.intersects(QRect(Ix, Iy, 50, 50)))
+    {
         if(type == ItemType::Key)
         {
             player.PLayerkey = true;
@@ -105,7 +130,7 @@ void Item::CollisionPlayer(Player& player) {
             player.speedGiven = true;
         }
         this->use(player);
-        // Marque l'item comme "utilisé" pour suppression
+        // L'item est consommé et devient inexistant
         this->type = ItemType::NoItem;
     }
 }

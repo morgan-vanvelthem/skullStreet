@@ -1,13 +1,21 @@
 //================================================================================
-// Titre : trap.cpp
-// Description : Constructeur et méthode de Trap
+/// @file trap.cpp
+/// @brief Constructeur et méthodes de la classe Trap (piège)
+///
 //================================================================================
 
 #include "trap.h"
 #include "player.h"
 #include "qdebug.h"
 
-
+/// @brief Constructeur de Trap.
+/// @param Tx Coordonnée X du piège.
+/// @param Ty Coordonnée Y du piège.
+/// @param height Hauteur du piège.
+/// @param width Largeur du piège.
+/// @param type Type du piège (enum TrapType).
+/// @param damage Dégâts infligés par le piège.
+/// @param cooldown Durée du cooldown entre deux dégâts.
 Trap::Trap(int Tx , int Ty, int height , int width, TrapType type , int damage, int cooldown)
     : trapCoordinatesX(Tx),
     trapCoordinatesY(Ty),
@@ -24,12 +32,15 @@ Trap::Trap(int Tx , int Ty, int height , int width, TrapType type , int damage, 
 {
     trap = QRect(trapCoordinatesX, trapCoordinatesY, width, height);
 }
+
+/// @brief Méthode appelée à chaque tick de jeu (actuellement inutilisée).
 void Trap::tick() {
     // if (cooldownDamage > 0) {
     //     cooldownDamage--;
     // }
 }
 
+/// @brief Met à jour l'animation et le cooldown du piège.
 void Trap::updateTrap()
 {
     if (type == NoTrap)
@@ -86,16 +97,19 @@ void Trap::updateTrap()
             case Spikes:
                 currentFrameTrapS = 0;
                 break;
+            case Trapdoor:
+            case NoTrap:
+                break;
             }
-
         }
     }
 }
 
-
-
-
-
+/// @brief Applique les dégâts du piège au joueur et aux ennemis présents.
+/// @param playerCoordinates Position du joueur.
+/// @param player Référence vers l'objet Player à affecter.
+/// @param enemies Pointeur vers un vecteur d'ennemis.
+/// @return true si des dégâts ont été infligés, false sinon.
 bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemies)
 {
     bool didDamage = false;
@@ -115,7 +129,6 @@ bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemie
     {
         if (trapRect.intersects(playerRect)) {
             player.life -= damage;
-            qDebug() << "Dégâts sur joueur par flamethrower. PV restants :" << player.life;
             didDamage = true;
         }
 
@@ -127,7 +140,6 @@ bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemie
                 {
                     enemy->isDead = true;
                 }
-                qDebug() << "Dégâts sur ennemi par flamethrower. PV restants :" << enemy->life;
                 didDamage = true;
             }
         }
@@ -138,7 +150,6 @@ bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemie
     {
         if (trapRect.intersects(playerRect)) {
             player.life -= damage;
-            qDebug() << "Dégâts sur joueur par spikes. PV restants :" << player.life;
             didDamage = true;
         }
 
@@ -150,7 +161,6 @@ bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemie
                 {
                     enemy->isDead = true;
                 }
-                qDebug() << "Dégâts sur ennemi par spikes. PV restants :" << enemy->life;
                 didDamage = true;
             }
         }
@@ -163,13 +173,14 @@ bool Trap::use(QPointF playerCoordinates, Player& player, vector<Enemy*>* enemie
     return didDamage;
 }
 
-
-
+/// @brief Définit le sprite utilisé pour dessiner le piège.
+/// @param sprite Pixmap du sprite.
 void Trap::SpriteTrap(QPixmap sprite) {
     this->sprite = sprite;
 }
 
-
+/// @brief Dessine le piège.
+/// @param painter Pointeur vers le QPainter utilisé pour dessiner.
 void Trap::draw(QPainter* painter) {
     if (!sprite.isNull()) {
         painter->drawPixmap(trap, sprite);

@@ -1,6 +1,9 @@
 //================================================================================
-// Titre : player.cpp
-// Description : Constructeur et méthode de Player avec hitbox réduite pour collision
+/// \file player.cpp
+/// \brief Implémentation de la classe Player avec gestion de la hitbox réduite pour les collisions.
+///
+/// Ce fichier contient le constructeur et les méthodes principales
+/// pour déplacer, attaquer et gérer la vie du joueur ainsi que les collisions.
 //================================================================================
 
 #include "player.h"
@@ -9,33 +12,40 @@
 
 using namespace std;
 
+/// \brief Constructeur de la classe Player.
+///
+/// Initialise les coordonnées, la taille, la vitesse, la hitbox réduite et charge les sprites.
+///
+/// \param player Coordonnées initiales du joueur.
+/// \param width Largeur du sprite du joueur.
+/// \param height Hauteur du sprite du joueur.
 Player::Player(Coordinates player, int width, int height)
     : playerCoordinates(player),
     cooldown(0),
     cooldownDamage(0),
     damage(1),
-    life(1),          // Exemple : 3 vies pour changer sprites
+    life(1),          ///< Nombre de vies initial (exemple : 3 vies pour changer sprite)
     moveSpeed(5.0f),
     width(width),
     height(height),
     direction(NoDirection)
 {
-    // Initialiser le QRect à la bonne position et taille (sprite complet)
+    // Initialiser le QRect du sprite complet
     this->player = QRect(player.coordinateX, player.coordinateY, width, height);
 
-    // Définir les marges pour réduire la hitbox (à ajuster selon le sprite)
+    // Marges pour réduire la hitbox interne au sprite
     marginLeft = 10;
     marginRight = 15;
     marginTop = 15;
     marginBottom = 5;
 
-    // Initialiser la hitbox (plus petite que player QRect)
+    // Initialisation de la hitbox réduite
     hitbox = QRect(playerCoordinates.coordinateX + marginLeft,
                    playerCoordinates.coordinateY + marginTop,
                    width - marginLeft - marginRight,
                    height - marginTop - marginBottom);
 
-    // Charger les sprites selon les états de vie
+    // Chargement des sprites selon l'état de vie
     spriteFull = QPixmap(":/divers/perso/aveccasque/grand/aveccasque_grand.png");
     spriteMidHealth = QPixmap(":/divers/perso/sanscasque/grand/sanscasque_grand.png");
     spriteLowHealth = QPixmap(":/divers/perso/sanscasque/petit/sanscasque_petit.png");
@@ -44,10 +54,14 @@ Player::Player(Coordinates player, int width, int height)
     sprite = spriteFull;
 }
 
+/// \brief Déplace le joueur selon la direction donnée en vérifiant les collisions.
+///
+/// \param direction Direction dans laquelle le joueur doit se déplacer.
+/// \param someObstacles Liste des obstacles à prendre en compte pour les collisions.
 void Player::move(Direction direction, std::vector<Obstacle*> someObstacles) {
     Coordinates newPosition = playerCoordinates;
 
-    // Calcule la nouvelle position selon la direction
+    // Calcul de la nouvelle position selon la direction
     switch (direction) {
     case Right:
         newPosition.coordinateX += static_cast<int>(moveSpeed);
@@ -66,17 +80,17 @@ void Player::move(Direction direction, std::vector<Obstacle*> someObstacles) {
         break;
     }
 
-    // Crée un QRect temporaire avec la future position (sprite complet)
+    // Rectangle futur du sprite complet
     QRect futureRect(newPosition.coordinateX, newPosition.coordinateY, width, height);
 
-    // Crée la hitbox future plus petite, à l'intérieur de futureRect
+    // Hitbox réduite pour la position future
     QRect futureHitbox(futureRect.x() + marginLeft,
                        futureRect.y() + marginTop,
                        width - marginLeft - marginRight,
                        height - marginTop - marginBottom);
 
-    const int blockSize = 50; // taille d’un bloc en pixels (ajuste selon ton jeu)
-    const int activationZoneWidth = 5 * blockSize; // zone d’activation = 40 blocs avant la porte
+    const int blockSize = 50; ///< Taille d’un bloc en pixels (à adapter)
+    const int activationZoneWidth = 5 * blockSize; ///< Zone d’activation avant la porte
 
     bool collision = false;
     for (Obstacle* obs : someObstacles) {
@@ -89,34 +103,33 @@ void Player::move(Direction direction, std::vector<Obstacle*> someObstacles) {
                                    obstacleRect.y(),
                                    obstacleRect.width() + activationZoneWidth,
                                    obstacleRect.height());
-            // Si le joueur est dans la zone, on ouvre la porte
+            // Ouvre la porte si le joueur est dans la zone d’activation
             if (futureHitbox.intersects(activationZone)) {
                 obs->updateDoor();
-                collision = false; // laisser passer
+                collision = false; // Laisse passer
                 continue;
             }
         }
 
-        // Collision normale pour les autres obstacles avec la hitbox réduite
+        // Vérifie collision normale avec obstacles (sauf type NoObstacle)
         if (futureHitbox.intersects(obstacleRect) && obs->itsType != NoObstacle) {
             collision = true;
             break;
         }
     }
 
+    // Si pas de collision, mise à jour de la position et des hitboxes
     if (!collision) {
         playerCoordinates = newPosition;
-
-        // Mise à jour de la position du sprite complet
         player.moveTo(playerCoordinates.coordinateX, playerCoordinates.coordinateY);
-
-        // Mise à jour de la hitbox
         hitbox.moveTo(playerCoordinates.coordinateX + marginLeft,
                       playerCoordinates.coordinateY + marginTop);
     }
 }
 
-
+/// \brief Effectue une attaque sur les ennemis présents dans la zone d'attaque.
+///
+/// \param enemies Pointeur vers la liste des ennemis à attaquer.
 void Player::attack(std::vector<Enemy*>* enemies) {
     if (!enemies || enemies->empty())
         return;
@@ -125,10 +138,9 @@ void Player::attack(std::vector<Enemy*>* enemies) {
         if (!enemy)
             continue;
 
+        // Si la hitbox d'attaque touche l'ennemi
         if (this->HitBoxAtk.intersects(enemy->getRect())) {
-            qDebug() << "Collision attaque";
             enemy->life -= this->damage;
-            qDebug() << "Ennemi vie" << enemy->life;
 
             if (enemy->life <= 0) {
                 enemy->life = 0;
@@ -149,46 +161,45 @@ void Player::attack(std::vector<Enemy*>* enemies) {
                     break;
                 }
                 enemy->isDead = true;
-                qDebug() << "Ennemi mort";
             }
         }
     }
 }
 
-
-
+/// \brief Met à jour l'état du joueur, notamment sa position, hitbox, cooldowns, et gestion de collisions avec un ennemi.
+///
+/// \param enemy Pointeur vers un ennemi à vérifier pour collision.
 void Player::updatePlayer(Enemy* enemy) {
-    // Mise à jour de la position du rectangle selon les coordonnées (sprite complet)
+    // Mise à jour position du rectangle du joueur (sprite complet)
     player.moveTo(playerCoordinates.coordinateX, playerCoordinates.coordinateY);
 
-    // Mise à jour de la hitbox aussi
+    // Mise à jour de la hitbox réduite
     hitbox.moveTo(playerCoordinates.coordinateX + marginLeft,
                   playerCoordinates.coordinateY + marginTop);
 
-    // Gestion du cooldown
+    // Gestion des cooldowns
     if (cooldown > 0) {
         cooldown--;
     }
-
-    // Gestion du cooldown de subissement de dégâts
     if (cooldownDamage > 0) {
         cooldownDamage--;
     }
 
-    // Interaction avec un ennemi
+    // Interaction avec un ennemi (subir des dégâts)
     if (enemy && hitbox.intersects(enemy->getRect())) {
         if (cooldownDamage == 0) {
             life -= 1;
-            updateLives(); // Appelle la fonction reassignant le bon sprite
+            updateLives(); // Change le sprite selon la vie restante
             if (life == 0) {
                 // TODO : gérer la mort du joueur
             }
-            cooldownDamage = 30;
+            cooldownDamage = 30; // Cooldown après dommage reçu
         }
     }
 }
 
-void Player::updateLives() { // Assigne un sprite selon la vie du joueur
+/// \brief Met à jour le sprite du joueur en fonction de sa vie restante.
+void Player::updateLives() {
     switch (life) {
     case 3:
         sprite = spriteFull;
@@ -204,6 +215,9 @@ void Player::updateLives() { // Assigne un sprite selon la vie du joueur
     }
 }
 
+/// \brief Change le sprite actuel du joueur.
+///
+/// \param newSprite Nouveau sprite à utiliser.
 void Player::SpritePlayer(QPixmap newSprite) {
     sprite = newSprite;
 }
